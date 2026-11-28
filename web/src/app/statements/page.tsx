@@ -26,7 +26,7 @@ function Actor({ a }: { a: TopicActor }) {
             {" "}<Src url={i.url} archive={i.archive_url} />
           </li>
         ))}</ul>
-        {a.onSite && <Link className="topic-profile" href={`/node/${a.id}`}>Open full profile</Link>}
+        {a.onSite && <Link className="topic-profile" href={`/node/${a.id}`}>Profile →</Link>}
       </details>
     </li>
   );

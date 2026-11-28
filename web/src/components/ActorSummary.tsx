@@ -18,7 +18,7 @@ export default async function ActorSummary({ id }: { id: string }) {
         <p className="actor-summary-kind">{kind}</p>
         {text ? <p className="actor-summary-desc">{text.headline}</p>
           : node.descriptor && <p className="actor-summary-desc"><Linked parts={s.descriptorParts} text={node.descriptor} /></p>}
-        <p className="panel-open"><Link href={`/node/${node.id}`}>Open the full profile</Link></p>
+        <p className="panel-open"><Link href={`/node/${node.id}`}>Profile →</Link></p>
       </div>
     </section>
   );

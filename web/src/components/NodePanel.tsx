@@ -61,7 +61,7 @@ export default function NodePanel({ id, links, byId, onSelect, onClose }: { id: 
           {headline.text ? <p className="lede"><Linked parts={headline.parts} text={headline.text} /></p> : <p className="profile-meta">{TYPE_LABEL[n.type]}</p>}
         </div>
       </div>
-      <p className="panel-open"><Link href={`/node/${id}`}>Open the full profile</Link></p>
+      <p className="panel-open"><Link href={`/node/${id}`}>Profile →</Link></p>
       {description?.text && <p className="profile-desc"><Linked parts={description.parts} text={description.text} /></p>}
       {s?.keyFacts?.length ? <KeyFacts facts={s.keyFacts} compact inlineSources={false} /> : null}
       {mine.length > 0 && <>
