@@ -42,7 +42,7 @@ export default function Brand() {
       <p className="bk-cap">Point at the mark in the page header to see the dot press.</p>
 
       <h2>Logo</h2>
-      <p>The mark sits to the left of the name, set in Big Shoulders at its heaviest. Use the mark alone where space is tight or the name is already nearby.</p>
+      <p>The mark sits to the left of the name, set in Libre Caslon bold. Use the mark alone where space is tight or the name is already nearby.</p>
       <div className="bk-row">
         <div className="bk-tile"><Lockup size={27} still /><p className="bk-cap">Main logo, on paper or panel</p></div>
         <div className="bk-tile on-ink"><Lockup size={27} still /><p className="bk-cap">Reversed, on ink</p></div>
@@ -87,7 +87,7 @@ export default function Brand() {
 
       <h2>Type</h2>
       <div className="bk-type">
-        <p className="bk-cap">Big Shoulders, weight 900, capitals. Page titles and the name.</p>
+        <p className="bk-cap">Libre Caslon, bold, capitals. Page titles and the name.</p>
         <div className="bk-display">Who funds whom</div>
       </div>
       <div className="bk-type">
