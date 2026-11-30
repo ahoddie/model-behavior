@@ -131,7 +131,7 @@ export default async function Home() {
                 <div key={r.node.id} className="roll-row" role="row">
                   <div className="roll-name" role="rowheader"><Named node={r.node}><Link href={`/node/${r.node.id}`}>{r.node.name}</Link></Named></div>
                   {r.cells.map((c, i) => <div key={ROLL[i].id} className="roll-cell" role="cell">{c
-                    ? <a className={`mark ${c.k}`} href={c.url} target="_blank" rel="noreferrer" title={`${r.node.name} ${MARK[c.k]} ${ROLL[i].name}. Source: ${sourceName(c.url)}`} aria-label={`${r.node.name} ${MARK[c.k]} ${ROLL[i].name}. Open the source.`} />
+                    ? <a className={`mark no-ext ${c.k}`} href={c.url} target="_blank" rel="noreferrer" title={`${r.node.name} ${MARK[c.k]} ${ROLL[i].name}. Source: ${sourceName(c.url)}`} aria-label={`${r.node.name} ${MARK[c.k]} ${ROLL[i].name}. Open the source.`} />
                     : <span className="mark none" aria-label="No position" />}</div>)}
                 </div>
               ))}

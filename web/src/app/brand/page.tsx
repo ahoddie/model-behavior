@@ -42,7 +42,7 @@ export default function Brand() {
       <p className="bk-cap">Point at the mark in the page header to see the dot press.</p>
 
       <h2>Logo</h2>
-      <p>The mark sits to the left of the name, set in Archivo at its narrowest and heaviest. Use the mark alone where space is tight or the name is already nearby.</p>
+      <p>The mark sits to the left of the name, set in Big Shoulders at its heaviest. Use the mark alone where space is tight or the name is already nearby.</p>
       <div className="bk-row">
         <div className="bk-tile"><Lockup size={27} still /><p className="bk-cap">Main logo, on paper or panel</p></div>
         <div className="bk-tile on-ink"><Lockup size={27} still /><p className="bk-cap">Reversed, on ink</p></div>
@@ -54,7 +54,7 @@ export default function Brand() {
             <Lockup size={27} still />
             <p style={{ margin: "6px 0 0", fontSize: 15 }}>{SITE_DESCRIPTOR}</p>
           </div>
-          <p className="bk-cap">With the descriptor, in Literata</p>
+          <p className="bk-cap">With the descriptor, in Brygada 1918</p>
         </div>
         <div className="bk-tile">
           <div className="bk-clear"><Mark size={48} still /></div>
@@ -87,11 +87,11 @@ export default function Brand() {
 
       <h2>Type</h2>
       <div className="bk-type">
-        <p className="bk-cap">Archivo, width 66 to 70, weight 900, capitals. Page titles and the name.</p>
+        <p className="bk-cap">Big Shoulders, weight 900, capitals. Page titles and the name.</p>
         <div className="bk-display">Who funds whom</div>
       </div>
       <div className="bk-type">
-        <p className="bk-cap">Literata. Everything else: body text, labels, tables, and navigation.</p>
+        <p className="bk-cap">Brygada 1918. Everything else: body text, labels, tables, and navigation.</p>
         <p className="bk-body">Numbers are set in tabular figures so columns line up: $1,250,000.</p>
       </div>
 

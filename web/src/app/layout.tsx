@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Literata, JetBrains_Mono } from "next/font/google";
+import { Big_Shoulders, Brygada_1918, Martian_Mono } from "next/font/google";
 import Link from "@/components/Link";
 import { Suspense, ViewTransition } from "react";
 import LastUpdated from "@/components/LastUpdated";
@@ -14,9 +14,9 @@ import { Lockup } from "@/components/Logo";
 import { SITE_NAME } from "@/lib/brand";
 import "./globals.css";
 
-const display = Archivo({ variable: "--font-display", subsets: ["latin"], axes: ["wdth"] });
-const body = Literata({ variable: "--font-body", subsets: ["latin"], style: ["normal"] });
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
+const display = Big_Shoulders({ variable: "--font-display", subsets: ["latin"] });
+const body = Brygada_1918({ variable: "--font-body", subsets: ["latin"], style: ["normal"] });
+const mono = Martian_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: SITE_NAME,

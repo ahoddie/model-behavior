@@ -19,9 +19,9 @@
   --code-ink: #7C85E3;
   color-scheme: light;
 
-  --f-display: var(--font-display), "Archivo Narrow", "Arial Narrow", sans-serif;
-  --f-body: var(--font-body), "Literata", Georgia, serif;
-  --f-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  --f-display: var(--font-display), "Arial Narrow", sans-serif;
+  --f-body: var(--font-body), Georgia, serif;
+  --f-mono: var(--font-mono), ui-monospace, monospace;
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --radius: 2px;
@@ -553,7 +553,7 @@ em, i, cite, address, dfn, var { font-style: normal; }
 .roll-name .named { min-width: 0; }
 .roll-name a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .roll-cell { justify-content: center; }
-.roll .mark { display: block; width: 22px; height: 22px; border-radius: 2px; }
+.roll .mark { display: block; width: 22px; height: 22px; padding: 0; border-radius: 2px; }
 .roll a.mark { transition: transform .15s ease; }
 .roll a.mark:hover { transform: scale(1.18); }
 .roll .mark.s { background: var(--carbon); }
