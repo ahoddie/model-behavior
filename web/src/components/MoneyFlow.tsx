@@ -9,6 +9,7 @@ import type { GNode, GLink } from "@/lib/data";
 // Names longer than the box are cut at a word and marked; the full name is in the tooltip and the panel.
 const clip = (s: string) => s.length <= 24 ? s : s.slice(0, 23).replace(/\s+\S*$/, "").replace(/[\s(/,–-]+$/, "") + "…";
 
+const WIRE = 4;
 type Flow = { from_id: string; to_id: string; from_name: string; to_name: string; amount: number | null; d: number; source_url: string; stance: string | null;
   subtype?: string | null; date_start?: string | null; date_end?: string | null; note?: string | null };
 
@@ -69,9 +70,10 @@ export default function MoneyFlow({ start, flows }: { start: string; flows: Flow
       <svg key={start} viewBox={`0 0 ${W} ${height + 10}`} width="100%" role="img" aria-label="Money flow diagram">
         {edges.filter((e) => pos.has(e.from) && pos.has(e.to)).sort((a, b) => b.amount - a.amount).map((e, i) => {
           const a = pos.get(e.from)!, b = pos.get(e.to)!;
-          const w = Math.max(1.5, 60 * Math.sqrt(e.amount / max));
+          // Every wire is drawn the same width; the dollar amount is on the boxes and in each wire's label.
+          const w = WIRE;
           const oy = out.get(e.from) ?? 0, iy = inn.get(e.to) ?? 0;
-          out.set(e.from, oy + Math.min(w, 8)); inn.set(e.to, iy + Math.min(w, 8));
+          out.set(e.from, oy + 4); inn.set(e.to, iy + 4);
           const y1 = a.y + Math.min(a.h / 2, 10 + oy), y2 = b.y + Math.min(b.h / 2, 10 + iy);
           const x1 = a.x + colW, x2 = b.x, mx = (x1 + x2) / 2;
           return (
