@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import PrefetchTabs from "@/components/PrefetchTabs";
 import Link from "@/components/Link";
 import { getOpenData } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
@@ -18,6 +19,8 @@ export default async function OpenData(props: PageProps<"/data">) {
   );
 }
 
+const VIEWS = [["download", "Download"], ["methodology", "Methodology"], ["corrections", "Corrections"]] as const;
+
 async function Sections({ sp }: { sp: PageProps<"/data">["searchParams"] }) {
   const { view: v } = await sp;
   const { counts, changes, corrections, runs } = await getOpenData();
@@ -25,8 +28,10 @@ async function Sections({ sp }: { sp: PageProps<"/data">["searchParams"] }) {
   return (
     <>
       <nav className="tabs" aria-label="Open data sections">
-        {[["download", "Download"], ["methodology", "Methodology"], ["corrections", "Corrections"]].map(([v, l]) =>
-          <Link key={v} href={`/data?view=${v}`} scroll={false} aria-current={view === v ? "page" : undefined}>{l}</Link>)}
+        {VIEWS.map(([v, l], i) =>
+          <Link key={v} href={`/data?view=${v}`} scroll={false} aria-current={view === v ? "page" : undefined}
+            transitionTypes={[i > VIEWS.findIndex(([x]) => x === view) ? "tab-fwd" : "tab-back"]}>{view === v && <i className="tab-dot" aria-hidden />}{l}</Link>)}
+        <PrefetchTabs hrefs={VIEWS.filter(([x]) => x !== view).map(([x]) => `/data?view=${x}`)} />
       </nav>
 
       {view === "download" && <>

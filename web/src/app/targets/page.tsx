@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import PrefetchTabs from "@/components/PrefetchTabs";
 import Link from "@/components/Link";
 import { listTargets, targetSides, billStages, raceSpending, listBills, type SideName, type BillRecord } from "@/lib/data";
 import RacePanels, { seatsOf } from "@/components/RacePanels";
@@ -128,11 +129,13 @@ async function Listing({ sp: spP }: { sp: Sp }) {
   return (
     <>
       <nav className="tabs" aria-label="Kinds">
-        {KINDS.map(([k, label, test]) => (
-          <Link key={k} href={`/targets?kind=${k}`} scroll={false} aria-current={kind[0] === k ? "page" : undefined}>
-            {label} <span className="muted">({k === "elections" ? seats.length : ts.filter((t) => test(t.grp)).length + (k === "bills" ? unlinked.length : 0)})</span>
+        {KINDS.map(([k, label, test], i) => (
+          <Link key={k} href={`/targets?kind=${k}`} scroll={false} aria-current={kind[0] === k ? "page" : undefined}
+            transitionTypes={[i > KINDS.indexOf(kind) ? "tab-fwd" : "tab-back"]}>
+            {kind[0] === k && <i className="tab-dot" aria-hidden />}{label} <span className="muted">({k === "elections" ? seats.length : ts.filter((t) => test(t.grp)).length + (k === "bills" ? unlinked.length : 0)})</span>
           </Link>
         ))}
+        <PrefetchTabs hrefs={KINDS.filter(([k]) => k !== kind[0]).map(([k]) => `/targets?kind=${k}`)} />
       </nav>
 
       {kind[0] === "elections" && <RacePanels seats={seats} sp={sp} />}

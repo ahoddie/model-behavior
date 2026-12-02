@@ -258,8 +258,6 @@ export default function InfluenceMap({ nodes, links }: { nodes: GNode[]; links: 
     }
     return [...agg.values()];
   }, [nodeItem, byId]);
-  // Line widths are scaled against the whole layout, so in the timeline a line thickens as its money arrives and no line
-  // changes width because some other line grew.
   const layoutEdges = useMemo(() => bundle(layoutLinks), [bundle, layoutLinks]);
   const edges = useMemo(() => fLinks === layoutLinks ? layoutEdges : bundle(fLinks), [bundle, fLinks, layoutLinks, layoutEdges]);
 
@@ -269,9 +267,8 @@ export default function InfluenceMap({ nodes, links }: { nodes: GNode[]; links: 
     return m;
   }, [items]);
 
-  const maxMoney = d3.max(layoutEdges, (e) => e.amount) || 1;
-  const maxCount = d3.max(layoutEdges, (e) => e.count) || 1;
-  const widthOf = (e: Edge) => e.type === "money" && e.amount > 0 ? 1.2 + 13 * Math.sqrt(e.amount / maxMoney) : 1 + 5 * Math.sqrt(e.count / maxCount);
+  // Every line is drawn the same width, as on Nodes; amounts are on the boxes and in each line's details.
+  const widthOf = () => 2;
 
   function pathOf(e: Edge) {
     const a = e.from, b = e.to;
@@ -294,7 +291,7 @@ export default function InfluenceMap({ nodes, links }: { nodes: GNode[]; links: 
   // Which lines stand out. The stylesheet does the dimming from two class names, so lighting one line touches that line
   // and the group, not every line on the map.
   const lit = (e: Edge) => focus && selected ? e.links.some((l) => l.from === selected || l.to === selected) : hoverKey === e.key;
-  const drawn = (focus && selected ? edges.filter(lit) : edges).map((e) => ({ e, d: pathOf(e), w: widthOf(e) }));
+  const drawn = (focus && selected ? edges.filter(lit) : edges).map((e) => ({ e, d: pathOf(e), w: widthOf() }));
   // What a box shows comes from the links on screen now, which in the timeline is fewer than the layout holds.
   const moneyOf = (ids: string[]) => d3.sum(ids, (id) => nodeScore.get(id)?.money ?? 0);
   const activeOf = (ids: string[]) => ids.filter((id) => nodeScore.has(id)).length;

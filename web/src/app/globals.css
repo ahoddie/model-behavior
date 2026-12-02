@@ -124,6 +124,9 @@ table.data-table td.num { text-align: right; font-family: var(--f-body); }
 .tabs a { position: relative; padding: 8px 14px 12px; font-family: var(--f-body); font-size: 12px; color: var(--ink); white-space: nowrap; }
 /* The tab you are on: the same blue dot as the masthead, under its word. */
 .tabs a[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--carbon); }
+/* Where the tab bar is a set of links, the dot is a real element so it can glide between tabs (see the tab transition above). */
+.tab-dot { position: absolute; left: 50%; bottom: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--carbon); }
+.tabs a:has(> .tab-dot)::after { display: none; }
 
 .feed { list-style: none; padding: 0; margin: 0; }
 .feed li { display: grid; grid-template-columns: 104px 1fr; gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
@@ -189,6 +192,20 @@ table.data-table td.num { text-align: right; font-family: var(--f-body); }
 ::view-transition-old(.page) { animation: mo-vt-out var(--dur-1) ease-in both; }
 ::view-transition-new(.page) { animation: mo-rise var(--dur-3) var(--ease-out) 60ms both; }
 @keyframes mo-vt-out { to { opacity: 0; } }
+/* Switching tabs on Policy and Open data: the title, lede, and tab bar hold still, the dot glides to the new tab, and the
+   content below slides out toward the side you left and in from the side you chose. Links carry tab-fwd or tab-back. */
+:root:active-view-transition-type(tab-fwd, tab-back) :is(.page > h1, .page > .lede, .tabs, .tab-dot) { view-transition-name: var(--vt); }
+.page > h1 { --vt: tab-title; } .page > .lede { --vt: tab-lede; } .tabs { --vt: tab-bar; } .tab-dot { --vt: tab-dot; }
+::view-transition-group(tab-title), ::view-transition-group(tab-lede), ::view-transition-group(tab-bar) { animation: none; }
+::view-transition-old(tab-title), ::view-transition-old(tab-lede), ::view-transition-old(tab-bar) { animation: none; opacity: 0; }
+::view-transition-new(tab-title), ::view-transition-new(tab-lede), ::view-transition-new(tab-bar) { animation: none; }
+::view-transition-group(tab-dot) { animation-duration: var(--dur-3); animation-timing-function: var(--ease-in-out); }
+:root:active-view-transition-type(tab-fwd)::view-transition-old(.page) { animation: mo-tab-out var(--dur-2) ease-in both; --dx: -28px; }
+:root:active-view-transition-type(tab-fwd)::view-transition-new(.page) { animation: mo-tab-in var(--dur-3) var(--ease-out) 60ms both; --dx: 28px; }
+:root:active-view-transition-type(tab-back)::view-transition-old(.page) { animation: mo-tab-out var(--dur-2) ease-in both; --dx: 28px; }
+:root:active-view-transition-type(tab-back)::view-transition-new(.page) { animation: mo-tab-in var(--dur-3) var(--ease-out) 60ms both; --dx: -28px; }
+@keyframes mo-tab-out { to { opacity: 0; transform: translateX(var(--dx)); } }
+@keyframes mo-tab-in { from { opacity: 0; transform: translateX(var(--dx)); } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
