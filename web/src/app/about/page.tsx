@@ -15,7 +15,7 @@ export default function About() {
         AI from verified quotes. Model Behavior asks the same question about the people and companies outside government.
       </p>
       <p>
-        Maintained by <a href="https://allegrahoddie.com">Allegra Hoddie</a>. See the <Link href="/data?view=methodology">methodology</Link> and <Link href="/data?view=corrections">corrections</Link>.
+        Maintained by <a href="https://allegrahoddie.com">Allegra Hoddie</a>. See the <Link href="/data?view=methodology">methodology</Link>, <Link href="/data?view=corrections">corrections</Link>, and <a href="https://github.com/ahoddie/model-behavior">repository</a>.
       </p>
     </div>
   );
