@@ -2,12 +2,7 @@
   <img src="docs/images/banner.png" alt="Model Behavior" width="460">
 </p>
 
-<p align="center"><strong>AI policy influence, on the record.</strong></p>
-
-<p align="center">
-  Who is shaping U.S. AI policy from outside government.<br>
-  Everything links back to its source.
-</p>
+<p align="center"><strong>AI policy influence map</strong></p>
 
 <p align="center">
   <a href="#what-you-can-do">What you can do</a> ·
