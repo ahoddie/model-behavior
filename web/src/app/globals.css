@@ -156,6 +156,7 @@ table.data-table td.num { text-align: right; font-family: var(--f-body); }
 @keyframes mo-fade { from { opacity: 0; } }
 @keyframes mo-rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes mo-slide-l { from { opacity: 0; transform: translateX(16px); } }
+@keyframes mo-slide-r { from { opacity: 0; transform: translateX(-16px); } }
 .fade-in { animation: mo-fade var(--dur-3) var(--ease-out) both; }
 .rise-in { animation: mo-rise var(--dur-3) var(--ease-out) both; }
 /* A card that answers the pointer: it lifts a hair and its border darkens. */
@@ -283,6 +284,7 @@ button.linkish:hover { text-decoration-color: var(--ink); }
    content scrolls inside it. The box clips the slide-in so the panel never crosses the border. */
 .flowwrap:has(> .nodepanel) { overflow: clip; }
 .flowwrap .nodepanel { top: var(--s3); right: var(--s3); height: auto; max-height: calc(100% - 2 * var(--s3)); background: var(--paper); border: 1px solid var(--ink); }
+.flowwrap.panel-left .nodepanel { right: auto; left: var(--s3); animation-name: mo-slide-r; }
 .filters a[aria-current="page"] { color: var(--ink); font-weight: 700; text-decoration: underline; }
 
 /* Dropdowns (components/Select.tsx, NameSearch.tsx) */

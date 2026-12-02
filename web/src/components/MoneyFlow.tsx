@@ -66,7 +66,8 @@ export default function MoneyFlow({ start, flows }: { start: string; flows: Flow
   void H;
   const out = new Map<string, number>(), inn = new Map<string, number>();
   return (
-    <div className="flowwrap">
+    // The panel opens on the right; when the box it describes sits in the right half, it opens on the left instead so it never covers that box.
+    <div className={`flowwrap${selected && (pos.get(selected)?.x ?? 0) + colW / 2 > W / 2 ? " panel-left" : ""}`}>
       <svg key={start} viewBox={`0 0 ${W} ${height + 10}`} width="100%" role="img" aria-label="Money flow diagram">
         {edges.filter((e) => pos.has(e.from) && pos.has(e.to)).sort((a, b) => b.amount - a.amount).map((e, i) => {
           const a = pos.get(e.from)!, b = pos.get(e.to)!;

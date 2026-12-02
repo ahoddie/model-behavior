@@ -15,7 +15,7 @@ import HomeNav, { PageCard } from "@/components/HomeNav";
 // Ordered for someone new to this: who has the money, then the fights it lands on and who is on each side, then what
 // they say, and last the wider analysis by issue and over time. The page links (Network and the rest) sit under the title.
 const SECTIONS: { id: string; label: string; title: string }[] = [
-  { id: "money", label: "Where money goes", title: "Where is the money going?" },
+  { id: "money", label: "Where money goes", title: "Where is money going?" },
   { id: "stances", label: "Positions", title: "Where do they stand?" },
   { id: "words", label: "Quotes", title: "What are they saying?" },
   { id: "issues", label: "Policy priorities", title: "What do they care about?" },
@@ -94,7 +94,7 @@ export default async function Home() {
       </header>
 
       <section id="money" className="home-sec">
-        <div className="sec-head"><h2>Where is the money going?</h2><CiteButton kind="page" title="Where is the money going?" path="/#money" asOf={asOf} /></div>
+        <div className="sec-head"><h2>Where is money going?</h2><CiteButton kind="page" title="Where is money going?" path="/#money" asOf={asOf} /></div>
         <p className="sec-lede">
           Follow {fmtMoney(counts.direct)} in direct giving to candidates, PACs, parties, and advocacy groups and track {counts.filings.toLocaleString()} lobbying filings separately.
         </p>
