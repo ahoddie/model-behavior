@@ -11,6 +11,8 @@ import ProfileHead, { ProfileSources, type SourceLine } from "@/components/Profi
 import { linkCaption } from "@/components/MapIt";
 import { ItemRail, ItemBar, type RailProps } from "@/components/ItemRail";
 import { getProfileText } from "@/lib/profile-text";
+import { getLobbiedBills } from "@/lib/lobbying";
+import { BillsLobbiedOn } from "@/components/LobbiedBills";
 import Src from "@/components/Src";
 import KnownRecord from "@/components/KnownRecord";
 import ProfileTabs, { TabLink } from "@/components/ProfileTabs";
@@ -34,7 +36,7 @@ export async function generateStaticParams() {
   return (await allNodeIds()).slice(0, 24).map((id) => ({ id }));
 }
 
-const loadActor = (id: string) => Promise.all([getProfile(id), getActorIssues(id), getActorLobbyingIssues(id)]);
+const loadActor = (id: string) => Promise.all([getProfile(id), getActorIssues(id), getActorLobbyingIssues(id), getLobbiedBills(id)]);
 
 // Only the statements filter waits for the URL; tabs switch in the browser (components/ProfileTabs). Awaited here, outside the boundary, the profile's cached reads are stored
 // with the prebuilt page; the same calls inside the boundary are answered from that copy, so no tab or filter runs a query.
@@ -105,7 +107,7 @@ export default async function NodePage(props: PageProps<"/node/[id]">) {
 
 async function Tabs({ sp: spP, id }: { sp: PageProps<"/node/[id]">["searchParams"]; id: string }) {
   const sp = await spP;
-  const [pr, actorIssues, lobbyIssues] = await loadActor(id);
+  const [pr, actorIssues, lobbyIssues, lobbiedBills] = await loadActor(id);
   const p = pr!;
   const kind = typeof sp.kind === "string" ? sp.kind : "";
   const issue = typeof sp.issue === "string" ? sp.issue : "";
@@ -125,7 +127,7 @@ async function Tabs({ sp: spP, id }: { sp: PageProps<"/node/[id]">["searchParams
         // Lobbying contacts are listed under Filings, not as political money.
         const money = p.links.filter((l: any) => l.type === "money" && l.subtype !== "lobbying").map((l: any) => ({ ...l, date: l.date_start })).sort(byDate);
         return <>
-          {!quotes.length && !positions.length && !money.length && !lobbyIssues.length && <p className="muted">No quotes, positions or political money on record yet. See <TabLink href={href("connections")}>connections</TabLink>.</p>}
+          {!quotes.length && !positions.length && !money.length && !lobbyIssues.length && !lobbiedBills.length && <p className="muted">No quotes, positions or political money on record yet. See <TabLink href={href("connections")}>connections</TabLink>.</p>}
           {quotes.length > 0 && <section>
             <h2>In {p.node.name}&apos;s words</h2>
             <ul className="record">{quotes.slice(0, 8).map((f: any) => (
@@ -170,6 +172,7 @@ async function Tabs({ sp: spP, id }: { sp: PageProps<"/node/[id]">["searchParams
               </li>
             ))}</ul>
           </section>}
+          {lobbiedBills.length > 0 && <BillsLobbiedOn name={p.node.name} bills={lobbiedBills} />}
           {positions.length > 0 && <section>
             <h2>Positions on bills and rules</h2>
             <ul className="record">{positions.map((l: any) => (
