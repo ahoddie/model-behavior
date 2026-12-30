@@ -1,5 +1,8 @@
 import InfluenceMap from "@/components/InfluenceMap";
 import { getGraph } from "@/lib/data";
+import { pageMeta, pageTitle } from "@/lib/meta";
+
+export const metadata = pageMeta(pageTitle("Network map"), "A map of who gives money, who receives it, and which AI bills, races, and agencies it reaches. Every line links to its source.", "/map");
 
 // Fully prebuilt: the page reads nothing from the request. The opening view and focus (?view=time, ?focus=id) are applied
 // in the browser by InfluenceMap, so every /map link is served the same static file.

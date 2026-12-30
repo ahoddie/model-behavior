@@ -8,6 +8,10 @@ import { fmtMoney, fmtDate } from "@/lib/format";
 import Select from "@/components/Select";
 import Src from "@/components/Src";
 import { nodeKey, quoteKey } from "@/lib/sameness";
+import { pageMeta, pageTitle } from "@/lib/meta";
+
+// Result lists stay out of search engines, which can follow them to the profiles.
+export const metadata = { ...pageMeta(pageTitle("Search"), "Search people, organizations, bills, statements, and filings on the AI policy record.", "/search"), robots: { index: false, follow: true } };
 
 const KIND_LABEL: Record<string, string> = { node: "Profile", feed: "Statement", filing: "Filing" };
 
