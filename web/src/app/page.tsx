@@ -11,6 +11,8 @@ import RankChart from "@/components/RankChart";
 import TrendChart from "@/components/TrendChart";
 import { sourceName } from "@/lib/format";
 import HomeNav, { PageCard } from "@/components/HomeNav";
+import { moneySplit, type Kind, type Recipient } from "@/lib/money";
+import split from "./money-split.module.css";
 
 // Ordered for someone new to this: who has the money, then the fights it lands on and who is on each side, then what
 // they say, and last the wider analysis by issue and over time. The page links (Network and the rest) sit under the title.
@@ -72,8 +74,27 @@ function TallySide({ side, actors }: { side: "agree" | "disagree"; actors: Issue
   );
 }
 
+// The kinds of recipient, in the order the homepage lists them. AI-focused money comes first and is never added to the rest.
+const KINDS: [Kind, string][] = [
+  ["ai", "AI-focused PACs and their affiliates"],
+  ["crypto", "Crypto-focused PACs"],
+  ["general", "General political PACs, parties, and campaigns"],
+  ["think_tank", "Think tanks"],
+  ["other", "Other nonprofits, foundations, and companies"],
+];
+const RECIPIENT_CHARTS: { title: string; label: string; kinds: Kind[]; n: number }[] = [
+  { title: "Top AI-focused PACs", label: "The AI-focused PACs that received the most from the givers tracked here", kinds: ["ai"], n: 8 },
+  { title: "Top crypto and general political committees", label: "The other political committees that received the most from the givers tracked here", kinds: ["crypto", "general"], n: 8 },
+  { title: "Top think tanks and nonprofits", label: "The think tanks and nonprofits that received the most from the givers tracked here", kinds: ["think_tank", "other"], n: 8 },
+];
+type Received = Pick<Recipient, "id" | "name" | "total" | "givers" | "top_givers">;
+const received = (r: Received) => ({ id: r.id, name: r.name, value: r.total, label: <Link href={`/node/${r.id}`}>{r.name}</Link>,
+  note: `From ${r.top_givers}${r.givers > 3 ? ` and ${r.givers - 3} more` : ""}` });
+const gave = (g: { id: string; name: string; total: number; recipients: number }) => ({ id: g.id, name: g.name, value: g.total, label: <Link href={`/node/${g.id}`}>{g.name}</Link>,
+  note: `${g.recipients} ${g.recipients === 1 ? "recipient" : "recipients"}` });
+
 export default async function Home() {
-  const [{ counts, givers, recipients, stances, byYear, quotes, today }, analysis, who] = await Promise.all([getHome(), getAnalysis(), getIssueActors()]);
+  const [{ counts, givers, recipients, stances, byYear, quotes, today }, analysis, who, money] = await Promise.all([getHome(), getAnalysis(), getIssueActors(), moneySplit()]);
   const asOf = fmtDate(today);
   const contested = (analysis?.issues ?? []).map((i) => ({ ...i, agree: who[i.id]?.agree ?? [], disagree: who[i.id]?.disagree ?? [] }))
     .filter((i) => i.agree.length && i.disagree.length)
@@ -96,23 +117,32 @@ export default async function Home() {
       <section id="money" className="home-sec">
         <div className="sec-head"><h2>Where is money going?</h2><CiteButton kind="page" title="Where is money going?" path="/#money" asOf={asOf} /></div>
         <p className="sec-lede">
-          Follow {fmtMoney(counts.direct)} in direct giving to candidates, PACs, parties, and advocacy groups and track {counts.filings.toLocaleString()} lobbying filings separately.
+          Follow {fmtMoney(money?.total ?? counts.direct)} in direct giving to political committees, think tanks, and nonprofits, and track {counts.filings.toLocaleString()} lobbying filings separately.
         </p>
+        {money && <ul className={split.split} aria-label="Direct giving by kind of recipient">
+          {KINDS.map(([kind, label]) => { const k = money.by.find((b) => b.kind === kind);
+            return k && <li key={kind}><span>{label}</span><span className={split.amt}>{fmtMoney(k.total)}</span></li>; })}
+        </ul>}
         <PageCard href="/money" />
+        {money && <figure className="chart">
+          <figcaption className="chart-head"><h3>Top givers to AI-focused PACs</h3></figcaption>
+          <RankChart label="The givers who gave the most to AI-focused PACs" unit="given" fmt={fmtMoney} rows={money.aiGivers.slice(0, 8).map(gave)} />
+        </figure>}
         <figure className="chart">
-          <figcaption className="chart-head"><h3>Top givers</h3></figcaption>
-          <RankChart label="The ten largest givers, by dollars given directly" unit="given" fmt={fmtMoney}
-            rows={givers.map((g: any) => ({ id: g.id, name: g.name, value: g.total,
-              label: <><Link href={`/node/${g.id}`}>{g.name}</Link></>,
-              note: `${g.recipients} ${g.recipients === 1 ? "recipient" : "recipients"}` }))} />
+          <figcaption className="chart-head"><h3>{money ? "Top givers to all recipients" : "Top givers"}</h3></figcaption>
+          <RankChart label="The ten largest givers, by dollars given directly" unit="given" fmt={fmtMoney} rows={givers.map(gave)} />
         </figure>
-        <figure className="chart">
-          <figcaption className="chart-head"><h3>Top recipients</h3></figcaption>
-          <RankChart label="The ten largest recipients, by dollars received from the givers tracked here" unit="received" fmt={fmtMoney}
-            rows={recipients.map((r: any) => ({ id: r.id, name: r.name, value: r.total,
-              label: <><Link href={`/node/${r.id}`}>{r.name}</Link></>,
-              note: `From ${r.top_givers}${r.givers > 3 ? ` and ${r.givers - 3} more` : ""}` }))} />
-        </figure>
+        {money ? RECIPIENT_CHARTS.map((c) => (
+          <figure className="chart" key={c.title}>
+            <figcaption className="chart-head"><h3>{c.title}</h3></figcaption>
+            <RankChart label={c.label} unit="received" fmt={fmtMoney} rows={money.recipients.filter((r) => c.kinds.includes(r.kind)).slice(0, c.n).map(received)} />
+          </figure>
+        )) : (
+          <figure className="chart">
+            <figcaption className="chart-head"><h3>Top recipients</h3></figcaption>
+            <RankChart label="The ten largest recipients, by dollars received from the givers tracked here" unit="received" fmt={fmtMoney} rows={recipients.map(received)} />
+          </figure>
+        )}
       </section>
 
       <section id="stances" className="home-sec">

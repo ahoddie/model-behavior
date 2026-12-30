@@ -1,0 +1,4 @@
+/* The homepage breakdown of direct giving by what the recipient is for. */
+.split { list-style: none; margin: 0 0 var(--s4); padding: 0; border-top: 1px solid var(--rule); max-width: 66ch; }
+.split li { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--s4); padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.amt { font-variant-numeric: tabular-nums; }
