@@ -6,7 +6,7 @@ import { join } from "node:path";
 import Parser from "rss-parser";
 import { q } from "../../src/lib/db.ts";
 import { nodeExists, startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
-import { fetchText, ingestDocument, POLICY_TERMS } from "../lib/text.ts";
+import { fetchText, tryIngest, POLICY_TERMS } from "../lib/text.ts";
 
 const cfg = JSON.parse(readFileSync(join(REPO, "config/feeds.json"), "utf8"));
 const parser = new Parser();
@@ -44,7 +44,7 @@ export async function run() {
       const date = p.date || (page.text.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}, 20\d\d\b/)?.[0] ?? "");
       const iso = date.length === 10 ? date : date ? new Date(date).toISOString().slice(0, 10) : null;
       if (!iso || new Date(iso).getTime() < cutoff) continue;
-      added += await ingestDocument({ text: page.text, url: p.url, date: iso, platform: new URL(p.url).hostname.replace(/^www\./, ""), kind: "blog post", only: [p.node], origin: "importer:blogs" });
+      added += await tryIngest({ text: page.text, url: p.url, date: iso, platform: new URL(p.url).hostname.replace(/^www\./, ""), kind: "blog post", only: [p.node], origin: "importer:blogs" }) ?? 0;
       await sleep(800);
     }
     await endRun(runId, true, added);

@@ -17,14 +17,24 @@ function rows(buf: Buffer): string[][] {
   return buf.toString("utf8").split("\n").filter(Boolean).map((l) => l.split("\t").map((f) => (f === "NULL" ? "" : f.replace(/^`|`$/g, ""))));
 }
 
-async function newestDaily(): Promise<string> {
+// Newest first. Some nights LegInfo publishes a daily export without the bill table, so the caller falls back to the next.
+async function dailies(): Promise<string[]> {
   const html = await (await politeFetch(`${BASE}/`)).text();
   const files = [...html.matchAll(/(pubinfo_daily_\w+\.zip)<\/a>\s*<\/td>\s*<td[^>]*>\s*([\d-]+ [\d:]+)/g)].map((m) => ({ f: m[1], t: m[2] }));
   const fallback = [...html.matchAll(/pubinfo_daily_(\w+)\.zip/g)].map((m) => m[0]);
-  if (files.length) return `${BASE}/${files.sort((a, b) => b.t.localeCompare(a.t))[0].f}`;
+  if (files.length) return files.sort((a, b) => b.t.localeCompare(a.t)).map((x) => `${BASE}/${x.f}`);
   // Listing layout changed: fall back to yesterday's weekday, which is complete by now.
   const day = new Date(Date.now() - 86400_000).toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" });
-  return `${BASE}/${fallback.find((f) => f.includes(day)) ?? `pubinfo_daily_${day}.zip`}`;
+  return [`${BASE}/${fallback.find((f) => f.includes(day)) ?? `pubinfo_daily_${day}.zip`}`];
+}
+
+async function newestTables() {
+  let last: unknown;
+  for (const url of await dailies()) {
+    try { return { url, t: await tables(url) }; }
+    catch (e) { if (!/ missing in /.test((e as Error).message)) throw e; last = e; console.warn(`bills-ca: ${(e as Error).message}; trying the previous export`); }
+  }
+  throw last ?? new Error("no daily export listed");
 }
 
 async function tables(url: string) {
@@ -131,8 +141,8 @@ export async function run() {
       console.log(`bills-ca ${year} archive: ${r.relevant} about AI, ${r.added} new`);
       added += r.added;
     }
-    const daily = await newestDaily();
-    const r = await importTables(await tables(daily), curated, extra);
+    const { url: daily, t } = await newestTables();
+    const r = await importTables(t, curated, extra);
     console.log(`bills-ca current (${daily.split("/").at(-1)}): ${r.relevant} about AI, ${r.added} new`);
     added += r.added;
     await linkCuratedBills();

@@ -23,7 +23,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // --skip=fec,news leaves those out (daily.sh runs the FEC donor backfill as its own step, before the rest).
   const skip = process.argv.slice(2).filter((a) => a.startsWith("--skip=")).flatMap((a) => a.slice(7).split(","));
   const names = (pick.length ? pick : [...IMPORTERS]).filter((n) => !skip.includes(n));
-  await runImporters(names);
+  const results = await runImporters(names);
+  // Everything still runs, but a failed importer makes the command fail, so the nightly job can report it.
+  if (Object.values(results).some((r) => typeof r === "string")) process.exitCode = 1;
   const { indexAll } = await import("./index-search.ts");
   await indexAll().catch((e) => console.warn("search index:", e.message));
   await notifySite();

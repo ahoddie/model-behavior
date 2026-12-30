@@ -15,10 +15,19 @@ const AI_RX = new RegExp([
 ].join("|"), "i");
 // Subject terms that are AI by themselves (Congress.gov / CRS legislative subjects, state subject lists).
 const AI_SUBJECT_RX = /^(artificial intelligence|algorithms?|deepfakes?|automated decision|machine learning)/i;
+// Export controls on chips are AI policy even when a title never says AI (the Export Controls Modernization Act, S. 6088).
+// Both halves must appear: a chip and a control on selling it. "CHIP" in capitals is the children's health program.
+const CHIP_RX = /[Ii]ntegrated [Cc]ircuits?|[Ss]emiconductors?|\b[Cc]hips?\b/;
+const CHIP_CONTROL_RX = /export controls?|export restrictions|limit exports|\breexport|chip security/i;
 
-export function aiMatch(title: string, subjects: string[] = []): "subject" | "title" | null {
+// Bumped whenever the rules above or the titles passed in change, so bills read under the old rules are read again.
+export const AI_RULES_VERSION = "2";
+
+/** `titles` are the bill's other titles for the whole bill (official and short), which often say AI when the display title is an acronym. */
+export function aiMatch(title: string, subjects: string[] = [], titles: string[] = []): "subject" | "title" | null {
   if (subjects.some((s) => AI_SUBJECT_RX.test(s.trim()))) return "subject";
-  if (AI_RX.test(title)) return "title";
+  const text = [title, ...titles].join(" ; ");
+  if (AI_RX.test(text) || (CHIP_RX.test(text) && CHIP_CONTROL_RX.test(text))) return "title";
   return null;
 }
 
@@ -49,8 +58,8 @@ export async function upsertBill(b: BillRow): Promise<boolean> {
   return r.rows[0]?.inserted === true;
 }
 
-export async function scanned(source: string): Promise<Map<string, number>> {
-  const r = await pool.query(`SELECT key, extract(epoch FROM modified)::float8 AS m FROM bill_scan WHERE source=$1`, [source]);
+export async function scanned(source: string, relevantOnly = false): Promise<Map<string, number>> {
+  const r = await pool.query(`SELECT key, extract(epoch FROM modified)::float8 AS m FROM bill_scan WHERE source=$1 AND (relevant OR NOT $2)`, [source, relevantOnly]);
   return new Map(r.rows.map((x: any) => [x.key, x.m ?? 0]));
 }
 export async function markScanned(source: string, rows: { key: string; modified: string | null; relevant: boolean }[]) {

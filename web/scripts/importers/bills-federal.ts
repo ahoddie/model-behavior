@@ -2,11 +2,11 @@
 // Covers bills and joint resolutions (hr, s, hjres, sjres) of the current and previous Congress. The first run reads
 // each type's zip once (about 50 MB in all); after that only files GovInfo lists as changed since the last scan are
 // fetched. Every file scanned is remembered, so a bill that later gains the CRS subject "Artificial intelligence" is
-// picked up when its record changes. Stage comes from the action record; see stageFor below.
+// picked up when its record changes. When the AI rules change (AI_RULES_VERSION), bills once passed over are read again. Stage comes from the action record; see stageFor below.
 import "../env.ts";
 import { pool } from "../../src/lib/db.ts";
 import { startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
-import { aiMatch, upsertBill, linkCuratedBills, scanned, markScanned, saveHistory, actionKind, type Stage, type BillVote } from "../lib/bills.ts";
+import { aiMatch, AI_RULES_VERSION, upsertBill, linkCuratedBills, scanned, markScanned, saveHistory, actionKind, type Stage, type BillVote } from "../lib/bills.ts";
 import { listZipBuffer, readZipBufferEntry } from "../lib/remote-zip.ts";
 
 const BULK = "https://www.govinfo.gov/bulkdata";
@@ -68,11 +68,15 @@ export function parseBillStatus(xml: string) {
       ?? ({ h: "House", s: "Senate" } as Record<string, string>)[(tag(i, "cmte") ?? "").slice(0, 1)] ?? null }));
   const subjXml = tag(b, "subjects") ?? "";
   const subjects = [...all(tag(subjXml, "legislativeSubjects") ?? "", "name"), ...(tag(subjXml, "policyArea") ? [tag(tag(subjXml, "policyArea")!, "name")!] : [])].map((s) => unxml(s)!);
+  // Official and short titles of the whole bill. Titles "for portions of this bill" are left out: one AI section does not
+  // make a defense authorization an AI bill.
+  const titles = [...new Set(all(tag(tag(xml, "bill") ?? "", "titles") ?? "", "item")
+    .filter((i) => !/for portions of this bill/i.test(tag(i, "titleType") ?? "")).map((i) => unxml(tag(i, "title")) ?? "").filter(Boolean))];
   const latest = tag(b, "latestAction") ?? "";
   const sponsorItem = tag(tag(b, "sponsors") ?? "", "item") ?? "";
   return {
     congress: Number(tag(b, "congress")), type: (tag(b, "type") ?? "").toLowerCase(), number: tag(b, "number")!,
-    title: unxml(tag(drop(b, "actions", "latestAction", "sponsors", "subjects", "laws", "policyArea"), "title")) ?? "",
+    title: unxml(tag(drop(b, "actions", "latestAction", "sponsors", "subjects", "laws", "policyArea"), "title")) ?? "", titles,
     introduced: tag(b, "introducedDate"), updated: tag(b, "updateDateIncludingText") ?? tag(b, "updateDate"),
     url: tag(b, "legislationUrl"), sponsor: unxml(tag(sponsorItem, "fullName")), subjects, actions,
     latest: { date: tag(latest, "actionDate"), text: unxml(tag(latest, "text")) }, hasLaw: /<laws>\s*<item>/.test(b),
@@ -94,7 +98,7 @@ async function save(xml: string, file: string, modified: string, current: number
   const p = parseBillStatus(xml);
   // A bill on the map is kept even when its title and subjects don't say AI (the Chip Security Act, say).
   const curated = await pool.query(`SELECT 1 FROM nodes WHERE id=$1 AND type='bill'`, [`us-${p.congress}-${p.type}${p.number}`]);
-  const match = aiMatch(p.title, p.subjects) ?? (curated.rowCount ? "curated" : null);
+  const match = aiMatch(p.title, p.subjects, p.titles) ?? (curated.rowCount ? "curated" : null);
   if (!match || !p.title) return { relevant: false, added: false };
   const { stage, date } = stageFor(p.actions, p.hasLaw, p.congress < current);
   const added = await upsertBill({
@@ -134,10 +138,13 @@ export async function run(opts: { congresses?: number[] } = {}) {
   const runId = await startRun("bills-federal");
   let added = 0, touched = 0;
   try {
-    const seen = await scanned("govinfo");
+    const rulesDone = (await scanned("govinfo-rules")).has(AI_RULES_VERSION);
+    const seen = await scanned("govinfo", !rulesDone);
+    if (!rulesDone) console.log(`bills-federal: AI rules v${AI_RULES_VERSION} are new; reading passed-over bills again`);
+    let complete = true;
     for (const congress of congresses) for (const type of TYPES) {
       const files = await listing(congress, type);
-      if (!files) { console.log(`bills-federal: no listing for ${congress}/${type}`); continue; }
+      if (!files) { console.log(`bills-federal: no listing for ${congress}/${type}`); complete = false; continue; }
       const changed = files.filter((f) => (seen.get(f.name) ?? -1) < Date.parse(f.modified) / 1000);
       if (!changed.length) continue;
       const marks: { key: string; modified: string; relevant: boolean }[] = [];
@@ -168,6 +175,7 @@ export async function run(opts: { congresses?: number[] } = {}) {
       await markScanned("govinfo", marks);
       console.log(`bills-federal ${congress}/${type}: ${changed.length} changed, ${marks.filter((m) => m.relevant).length} about AI`);
     }
+    if (!rulesDone && complete) await markScanned("govinfo-rules", [{ key: AI_RULES_VERSION, modified: new Date().toISOString(), relevant: true }]);
     // When a Congress ends, its open bills fail even if GovInfo never touches their files again.
     await pool.query(`UPDATE bills SET stage='failed', stage_date=NULL, updated_at=now() WHERE jurisdiction='us' AND session::int < $1
       AND stage IN ('introduced','in_committee','passed_one_chamber')`, [current]);

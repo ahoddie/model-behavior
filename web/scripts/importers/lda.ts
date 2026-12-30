@@ -6,7 +6,10 @@ import { pool, q } from "../../src/lib/db.ts";
 import { insertFiling, insertLink, upsertNode, startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
 
 const BASE = "https://lda.gov/api/v1";
-const years = process.argv.includes("--all-years") ? [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] : [2024, 2025, 2026];
+// Every client is one request per year at the API's keyless pace, so a normal run covers this year and last (amendments
+// to older reports are rare). --all-years goes back to 2019.
+const thisYear = new Date().getUTCFullYear();
+const years = process.argv.includes("--all-years") ? Array.from({ length: thisYear - 2018 }, (_, i) => 2019 + i) : [thisYear - 1, thisYear];
 const quarterLabel: Record<string, string> = { first_quarter: "Q1", second_quarter: "Q2", third_quarter: "Q3", fourth_quarter: "Q4", mid_year: "H1", year_end: "H2" };
 const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const tokens = (s: string) => s.toUpperCase().replace(/[^A-Z0-9 ]/g, " ").split(/\s+/).filter((t) => t.length > 1 && !["INC", "LLC", "CORP", "CORPORATION", "THE", "CO", "OPCO", "LP", "PBC"].includes(t));

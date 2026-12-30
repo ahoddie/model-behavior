@@ -29,9 +29,10 @@ export async function extract(text: string, candidates: { id: string; name: stri
   const body = text.slice(0, 12000);   // a 7B model's context is small; long pages are cut
   try { await detectServer(); } catch { return heuristic(body, candidates); }
   const { data } = await llmJson<{ items: any[] }>({
-    promptVersion: "news-extract-v1",
+    promptVersion: "news-extract-v2",
     system: "You extract on-the-record statements about AI policy for a sourced public database. Only return quotes that appear word for word in the text and are clearly attributed to one of the candidate speakers. Never paraphrase inside `quote`. If a speaker is paraphrased, not quoted, leave them out. Return an empty list if there are none.",
-    user: `Candidate speakers:\n${candidates.map((c) => `${c.id}: ${c.name}`).join("\n")}\n\nTargets:\n${targets.map((t) => `${t.id}: ${t.name}`).join("\n")}\n\n<text>\n${body}\n</text>`,
+    // Targets are the same for every document, so they go first: the server then reuses its work on that part.
+    user: `Targets:\n${targets.map((t) => `${t.id}: ${t.name}`).join("\n")}\n\nCandidate speakers:\n${candidates.map((c) => `${c.id}: ${c.name}`).join("\n")}\n\n<text>\n${body}\n</text>`,
     schema: EXTRACT_SCHEMA(candidates.map((c) => c.id), targets.map((t) => t.id)),
     maxTokens: 1500,
   });

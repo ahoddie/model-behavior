@@ -15,7 +15,7 @@ point `DATABASE_URL` in `web/.env.local` at Neon. Don't run both against Neon on
 
 ## Before you start
 
-- **Keep the repository public, or change the schedule.** A typical night takes 2.5 to 3 hours (5.5 at most). On a
+- **Keep the repository public, or change the schedule.** A typical night takes 3 to 4 hours (just under 6 at most). On a
   private repository that uses up the 2,000 free minutes in under two weeks. If it has to stay private, change the cron
   line in `nightly.yml` to run twice a week, and lower `NEWS_BUDGET_MIN` to 15. Even then it's close to the limit.
 - **Check the history for secrets** before the repository goes public. `.env.local` was never committed, but run
@@ -113,13 +113,14 @@ Optional; each importer skips or falls back without one: `DATA_GOV_KEY` (FEC and
 gh workflow run nightly && gh run watch
 ```
 
-Each step logs and carries on if it fails. The last step tells the site its cached pages are stale; each page is then
-rebuilt from Neon on its next visit.
+Each step logs and carries on if it fails. Near the end the job tells the site its cached pages are stale; each page is
+then rebuilt from Neon on its next visit. The last step (`scripts/run-report.ts`) writes a table of what each importer did
+to the run's summary page, and fails the run if any of them failed or was cut off.
 
 ## What the nightly job does, and its caps
 
-Same order as `daily.sh`: FEC donor backfill, the other importers, the source check, statement labeling, the search
-table, then the site refresh. The caps (in `nightly.yml`, under `env`):
+Same order as `daily.sh`: FEC donor backfill, official records, the model download, statements (news, Bluesky, and
+blogs, which need the model), the source check, statement labeling, the search table, then the site refresh. The caps (in `nightly.yml`, under `env`):
 
 - `NEWS_BUDGET_MIN: 45`. News took up to 9 hours for all ~600 people and labs. Now it runs 45 minutes a night, picking up
   where the last night stopped (`data/cache/news-cursor.json`), so everyone is covered about every 6 nights. It searches
@@ -130,7 +131,7 @@ table, then the site refresh. The caps (in `nightly.yml`, under `env`):
 - DEMO_KEY (FEC and Regulations.gov) allows about 10 calls a day **per IP**, and runner IPs are shared with other
   users, so the allowance may already be gone when the job starts. Both importers stop at the first 429 without
   failing and continue the next night. A free key from api.data.gov (`DATA_GOV_KEY`) avoids this, if you ever want one.
-- Every step also has its own timeout, and the whole job stops at 5 hours 40 minutes.
+- Every step also has its own timeout, and the whole job stops at 5 hours 55 minutes (GitHub allows 6).
 
 Resume state (`data/cache`: FEC donor progress, the news rotation, the Regulations.gov cursor, and the model's answer
 cache) is carried between nights with the Actions cache. If it's ever lost, the importers start over from the top,

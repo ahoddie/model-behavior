@@ -7,7 +7,7 @@
 import "../env.ts";
 import { q } from "../../src/lib/db.ts";
 import { startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
-import { ingestDocument, POLICY_TERMS } from "../lib/text.ts";
+import { ingestDocument, tryIngest, POLICY_TERMS } from "../lib/text.ts";
 
 const BSKY = "https://public.api.bsky.app/xrpc";
 const postUrl = (handle: string, uri: string) => `https://bsky.app/profile/${handle}/post/${uri.split("/").pop()}`;
@@ -23,8 +23,8 @@ async function bluesky(nodes: { id: string; external_ids: any }[]) {
       if (p.author?.handle !== handle) continue; // skip reposts
       const text: string = p.record?.text ?? "";
       if (!POLICY_TERMS.test(text) || !/\bAI\b|artificial intelligence|model|compute|chip/i.test(text)) continue;
-      added += await ingestDocument({ text, url: postUrl(handle, p.uri), date: (p.record?.createdAt ?? p.indexedAt).slice(0, 10), platform: "Bluesky",
-        kind: "post", only: [n.id], origin: "importer:bluesky" });
+      added += await tryIngest({ text, url: postUrl(handle, p.uri), date: (p.record?.createdAt ?? p.indexedAt).slice(0, 10), platform: "Bluesky",
+        kind: "post", only: [n.id], origin: "importer:bluesky" }) ?? 0;
     }
     await sleep(500);
   }
@@ -65,8 +65,8 @@ async function x(nodes: { id: string; external_ids: any }[]) {
     if (!t.ok) continue;
     for (const tw of (await t.json()).data ?? []) {
       if (!POLICY_TERMS.test(tw.text)) continue;
-      added += await ingestDocument({ text: tw.text, url: `https://x.com/${n.external_ids.x}/status/${tw.id}`, date: tw.created_at.slice(0, 10), platform: "X",
-        kind: "post", only: [n.id], origin: "importer:x" });
+      added += await tryIngest({ text: tw.text, url: `https://x.com/${n.external_ids.x}/status/${tw.id}`, date: tw.created_at.slice(0, 10), platform: "X",
+        kind: "post", only: [n.id], origin: "importer:x" }) ?? 0;
     }
     await sleep(1000);
   }

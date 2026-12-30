@@ -4,7 +4,7 @@ import "../env.ts";
 import Parser from "rss-parser";
 import { q } from "../../src/lib/db.ts";
 import { startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
-import { fetchText, ingestDocument, POLICY_TERMS, AI_TERMS } from "../lib/text.ts";
+import { fetchText, tryIngest, POLICY_TERMS, AI_TERMS } from "../lib/text.ts";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { REPO } from "../env.ts";
@@ -60,16 +60,21 @@ export async function run() {
         console.log(`news: cap reached after ${done} of ${all.length} actors; next run starts after ${actors[done - 1]?.id}`);
         break;
       }
+      let cut = false;
       const arts = [...(await gdelt(a.name)), ...(await gnews(a.name))];
       for (const art of arts) {
         if (!art.url || seen.has(art.url)) continue;
+        // Also checked per article: reading one takes the runner's CPU a few minutes. The next run resumes with this actor.
+        if (BUDGET_MS && Date.now() - t0 > BUDGET_MS) { cut = true; break; }
         seen.add(art.url);
         const page = await fetchText(art.url);
         // Google News links are redirects; keep only articles that resolve to the publisher's own URL.
         if (!page || /news\.google\.com/.test(page.finalUrl) || !POLICY_TERMS.test(page.text) || !AI_TERMS.test(page.text)) continue;
-        added += await ingestDocument({ text: page.text, url: page.finalUrl, date: art.date, platform: new URL(page.finalUrl).hostname.replace(/^www\./, ""),
+        const n = await tryIngest({ text: page.text, url: page.finalUrl, date: art.date, platform: new URL(page.finalUrl).hostname.replace(/^www\./, ""),
           kind: "quote", origin: "importer:news", requireQuote: true });
+        if (n === null) seen.delete(art.url); else added += n; // a failed article is tried again next time
       }
+      if (cut) { console.log(`news: cap reached partway through ${a.id}, after ${done} of ${all.length} actors`); break; }
       await sleep(1500);
       done++;
       if (capped && done % 10 === 0) save(a.id); // a run cut off by the job's own timeout still keeps most of its progress

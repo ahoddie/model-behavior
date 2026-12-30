@@ -2,6 +2,7 @@
 import { q } from "../../src/lib/db.ts";
 import { extract } from "./extract.ts";
 import { insertFeed, politeFetch } from "./ingest.ts";
+import { LlmRateLimited } from "./llm.ts";
 
 export function htmlToText(html: string): string {
   const body = html.match(/<article[\s\S]*?<\/article>/i)?.[0] ?? html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html;
@@ -44,6 +45,23 @@ export async function ingestDocument(opts: { text: string; url: string; date: st
       issues: x.issues, stance: x.stance, target: x.target }, opts.origin, "pending")) n++;
   }
   return n;
+}
+
+let failuresInARow = 0;
+/**
+ * ingestDocument, but one document the model fails on (a timeout, invalid output) returns null instead of ending the run.
+ * Three in a row means the model itself is down, so that still throws.
+ */
+export async function tryIngest(opts: Parameters<typeof ingestDocument>[0]): Promise<number | null> {
+  try {
+    const n = await ingestDocument(opts);
+    failuresInARow = 0;
+    return n;
+  } catch (e) {
+    if (e instanceof LlmRateLimited || ++failuresInARow >= 3) throw e;
+    console.warn(`skipped ${opts.url}: ${(e as Error).message}`);
+    return null;
+  }
 }
 
 // An article must be about AI, not just name someone who works in it (the Huang board coverage, stock news, outages).
