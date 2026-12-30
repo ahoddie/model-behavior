@@ -1,5 +1,5 @@
 // A bill's page, laid out as a fact sheet: a sticky rail, then Overview (number, title,
-// status stamp, headline, description, facts), Trajectory, Positions (groups by side, as cards), People, and one numbered
+// status stamp, headline, description, facts), Trajectory, Positions (groups by side, as cards), People, who lobbied, and one numbered
 // list of sources. The small grey numbers in the page are its only citation marks. A block with no data is left out.
 import Link from "@/components/Link";
 import { Mark } from "./ProfileHead";
@@ -9,6 +9,8 @@ import { ItemRail, ItemBar, type RailProps } from "./ItemRail";
 import { linkCaption } from "./MapIt";
 import { actorSpending, nodeCards, billAuthor } from "@/lib/data";
 import { getProfileText } from "@/lib/profile-text";
+import { getBillLobbyists } from "@/lib/lobbying";
+import { BillLobbyists } from "./LobbiedBills";
 import { billStops } from "@/lib/bill-stops";
 import { fmtMoney, sourceName, STAGE_LABEL } from "@/lib/format";
 import type { Part } from "@/lib/linkify";
@@ -107,7 +109,7 @@ export default async function BillView({ t }: { t: any }) {
   const bill = t.bill;
   const year = (bill?.introduced_date ?? n.first_date ?? "").slice(0, 4);
   const actors = collect(t);
-  const [text, cards, author] = await Promise.all([getProfileText(n.id), nodeCards([...actors.keys()]), billAuthor(bill?.sponsor ?? null)]);
+  const [text, cards, author, lobbyists] = await Promise.all([getProfileText(n.id), nodeCards([...actors.keys()]), billAuthor(bill?.sponsor ?? null), getBillLobbyists(n.id)]);
   const isPerson = (id: string) => ["person", "lawmaker"].includes(cards[id]?.type ?? "");
   const orgIds = [...actors.keys()].filter((id) => cards[id] && !isPerson(id));
   const personIds = [...actors.keys()].filter((id) => cards[id] && isPerson(id) && id !== author?.id);
@@ -165,6 +167,7 @@ export default async function BillView({ t }: { t: any }) {
   for (const r of t.pushes) counts[r.type] = (counts[r.type] ?? 0) + 1;
   const sections = [{ id: "overview", label: "Overview" }, ...(stops.length > 1 ? [{ id: "trajectory", label: "Trajectory" }] : []),
     ...(sides.length ? [{ id: "positions", label: "Positions" }] : []), ...(peopleRows.length ? [{ id: "people", label: "People" }] : []),
+    ...(lobbyists.length ? [{ id: "lobbying", label: "Lobbying" }] : []),
     ...(cites.list.length ? [{ id: "sources", label: "Sources" }] : [])];
   const rail: RailProps = {
     sections, back: { fallback: "/targets?kind=bills", label: "All bills" },
@@ -241,6 +244,11 @@ export default async function BillView({ t }: { t: any }) {
               <span className={`lean ${p.side}`}>{p.label === "Co-sponsor" ? "Support" : SIDE_LABEL[p.side]}</span>
             </li>
           ))}</ul>
+        </section>}
+
+        {lobbyists.length > 0 && <section id="lobbying" tabIndex={-1}>
+          <h2 className="sec">Who lobbied on this</h2>
+          <BillLobbyists list={lobbyists} />
         </section>}
 
         {cites.list.length > 0 && <section id="sources" tabIndex={-1}>
