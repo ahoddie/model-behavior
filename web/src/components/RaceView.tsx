@@ -121,7 +121,7 @@ export default function RaceView({ t }: { t: any }) {
 
       {rows.length > 0 && (
         <section className="race-block" aria-labelledby="race-outside">
-          <h2 id="race-outside">Outside spending by AI-focused groups</h2>
+          <h2 id="race-outside">Outside spending by AI-focused and crypto groups</h2>
           <p className="race-note">Compare the independent expenditures that super PACs in this dataset reported to the FEC{pacs ? <> through filings available {pacs.asOf} <Src url={pacs.url} /></> : null} and read each segment as one group.</p>
           <div className="race-legend" aria-hidden>
             <span><i className="sw sw-oppose" />In opposition</span>

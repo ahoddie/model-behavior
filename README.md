@@ -38,7 +38,7 @@ Everything comes from public records, mostly primary sources. This repository ho
 
 | What | Source | Importer |
 |---|---|---|
-| Campaign contributions and PAC spending | [FEC](https://www.fec.gov/data/) (OpenFEC API) | `fec.ts` |
+| Campaign contributions and PAC spending | [FEC](https://www.fec.gov/data/) (bulk files and OpenFEC API) | `fec-bulk.ts`, `fec.ts` |
 | Federal lobbying reports (LD-1, LD-2) | [Senate Lobbying Disclosure](https://lda.gov/) | `lda.ts` |
 | Nonprofit tax returns (990s) | [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) | `propublica.ts` |
 | Public comments on federal rules | [Regulations.gov](https://www.regulations.gov/) | `regulations.ts` |
