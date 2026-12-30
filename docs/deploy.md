@@ -132,6 +132,8 @@ blogs, which need the model), the source check, statement labeling, the search t
   users, so the allowance may already be gone when the job starts. Both importers stop at the first 429 without
   failing and continue the next night. A free key from api.data.gov (`DATA_GOV_KEY`) avoids this, if you ever want one.
 - Every step also has its own timeout, and the whole job stops at 5 hours 55 minutes (GitHub allows 6).
+- A second job, `follow`, runs after the first: PAC spending from the FEC's bulk files (`fec-bulk.ts`), then the bills named
+  in lobbying reports (`lobbied-bills.ts --apply`). GitHub's limit is per job, so it has its own two hours.
 
 Resume state (`data/cache`: FEC donor progress, the news rotation, the Regulations.gov cursor, and the model's answer
 cache) is carried between nights with the Actions cache. If it's ever lost, the importers start over from the top,

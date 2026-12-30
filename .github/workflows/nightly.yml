@@ -9,6 +9,8 @@
 #   analyze      ANALYZE_BUDGET_MIN minutes of labeling on the runner's CPU; the rest waits for the next night.
 #   every step   has its own timeout-minutes as a backstop, and continue-on-error, so one failure never stops the rest.
 #                The last step then fails the run if any importer failed or was cut off, so a broken night shows red.
+# PAC spending and the bills named in lobbying reports run in a second job, `follow`, once the first is done: GitHub's
+# 6-hour limit is per job, and both read what the first job just imported.
 # A typical night is 3-4 hours, just under 6 at most. Free for a public repository (standard runners have no minute limit
 # there). A private repository gets 2,000 minutes a month, which this does not fit: see docs/deploy.md.
 #
@@ -174,3 +176,53 @@ jobs:
             statements=${{ steps.statements.outcome }} sources=${{ steps.sources.outcome }}
             label=${{ steps.label.outcome }} search=${{ steps.search.outcome }}
         run: pnpm exec tsx scripts/run-report.ts
+
+  follow:
+    needs: refresh
+    if: ${{ !cancelled() }}   # also after a night when an importer failed
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: web
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+    steps:
+      - uses: actions/checkout@v5
+        if: env.DATABASE_URL != ''
+
+      - uses: pnpm/action-setup@v4
+        if: env.DATABASE_URL != ''
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@v5
+        if: env.DATABASE_URL != ''
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install
+        if: env.DATABASE_URL != ''
+        run: pnpm install --frozen-lockfile
+
+      # No key needed. Weekly files are read only when the FEC has changed them, so most nights take a few minutes.
+      - name: PAC spending, transfers, and gifts (FEC bulk files)
+        if: env.DATABASE_URL != ''
+        timeout-minutes: 60
+        run: pnpm exec tsx scripts/importers/fec-bulk.ts
+
+      # Reads only bill numbers not seen before, and open bills not checked for a week.
+      - name: Bills named in lobbying reports
+        if: ${{ !cancelled() && env.DATABASE_URL != '' }}
+        timeout-minutes: 40
+        run: pnpm exec tsx scripts/lobbied-bills.ts --apply
+
+      - name: Refresh the site
+        if: ${{ !cancelled() && env.DATABASE_URL != '' && env.SITE_URL != '' && env.REVALIDATE_SECRET != '' }}
+        working-directory: .
+        run: |
+          curl -sf -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" "$SITE_URL/api/revalidate"
