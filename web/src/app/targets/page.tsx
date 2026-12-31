@@ -2,10 +2,10 @@ import CityLoading from "@/components/CityLoading";
 import { Suspense } from "react";
 import PrefetchTabs from "@/components/PrefetchTabs";
 import Link from "@/components/Link";
-import { listTargets, targetSides, billStages, raceSpending, listBills, type SideName, type BillRecord } from "@/lib/data";
+import { listTargets, targetSides, billStages, raceSpending, listBills, type SideName, type BillRecord, type BillRow } from "@/lib/data";
 import RacePanels, { seatsOf } from "@/components/RacePanels";
 import { fmtMoney, clusterName, landsRank, billPlace, STATE_NAMES, STAGE_LABEL } from "@/lib/format";
-import BillRecords, { type BillRow } from "@/components/BillRecords";
+import BillRecords from "@/components/BillRecords";
 import Select from "@/components/Select";
 import SectionNav from "@/components/SectionNav";
 import { Named } from "@/components/ProfileHead";
@@ -47,7 +47,9 @@ function Balance({ sd }: { sd: Sides }) {
   );
 }
 
-// What a bill's tile shows, and nothing else: the row is sent to the browser once per bill (components/BillRecords).
+// The bills on a place's list that are not on the map: the first dozen are in the page, the rest load when the list is
+// opened (components/BillRecords).
+const FIRST = 12;
 const billRow = (b: BillRecord): BillRow => [b.id, b.stage, b.identifier, b.title, b.sponsor, b.status_date, b.source_url];
 
 type Sp = PageProps<"/targets">["searchParams"];
@@ -112,7 +114,8 @@ async function Listing({ sp: spP }: { sp: Sp }) {
             {kind[0] === k && <i className="tab-dot" aria-hidden />}{label} <span className="muted">({k === "elections" ? seats.length : ts.filter((t) => test(t.grp)).length + (k === "bills" ? unlinked.length : 0)})</span>
           </Link>
         ))}
-        <PrefetchTabs hrefs={KINDS.filter(([k]) => k !== kind[0]).map(([k]) => `/targets?kind=${k}`)} />
+        {/* Bills and Elections are the two heavy tabs: they are fetched when the reader points at them (components/Link). */}
+        <PrefetchTabs hrefs={KINDS.filter(([k]) => k !== kind[0] && k !== "bills" && k !== "elections").map(([k]) => `/targets?kind=${k}`)} />
       </nav>
 
       {kind[0] === "elections" && <RacePanels seats={seats} sp={sp} />}
@@ -163,7 +166,10 @@ async function Listing({ sp: spP }: { sp: Sp }) {
                       </li>
                     );
                   })}</ul>}
-                  {rows.some((t: any) => t.rec) && <BillRecords list={rows.filter((t: any) => t.rec).map((t: any) => billRow(t.rec))} lead={rows.some((t: any) => !t.rec)} />}
+                  {rows.some((t: any) => t.rec) && (() => {
+                    const recs = rows.filter((t: any) => t.rec);
+                    return <BillRecords key={g + stageWant} first={recs.slice(0, FIRST).map((t: any) => billRow(t.rec))} total={recs.length} place={g.slice(2)} stage={stageWant} lead={recs.length < rows.length} />;
+                  })()}
                 </>) : (
                   // One lobbying report covers many agencies, so no dollar figure is split out per agency.
                   <table className="data-table ptable">

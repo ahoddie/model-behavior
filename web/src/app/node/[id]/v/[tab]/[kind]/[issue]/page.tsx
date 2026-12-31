@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 import NodePage from "../../../../page";
 import Loading from "../../../../loading";
-import { allNodeIds } from "@/lib/data";
+import { prebuiltNodeIds } from "@/lib/data";
 
 // A profile, with its tab and statement filters (?tab, ?kind, ?issue) moved into the path by src/proxy.ts; the address does
 // not change. "_" is a parameter that is not set. Each combination is a prebuilt page: the best-connected profiles are built
 // with the site, every other one on its first visit (or by lib/warm), and Next keeps each on disk from then on.
 export async function generateStaticParams() {
-  return (await allNodeIds()).slice(0, 24).map((id) => ({ id, tab: "_", kind: "_", issue: "_" }));
+  return (await prebuiltNodeIds()).map((id) => ({ id, tab: "_", kind: "_", issue: "_" }));
 }
 
 // Every part of a profile depends on the id, so the params are read inside the boundary: the shell that links to any profile

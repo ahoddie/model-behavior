@@ -1,12 +1,13 @@
 "use client";
-// Profile tabs that switch in the browser. The server renders every tab's panel once; choosing a tab only changes which
-// panel shows and rewrites the address, so there is no request and nothing to wait for. Back and forward, and a link
+// Profile tabs that switch in the browser. Every tab's content arrives with the page, but a panel is only built the first
+// time its tab is opened: building all six up front made a large profile freeze for seconds. After that, choosing a tab only
+// changes which panel shows and rewrites the address, so there is no request and nothing to wait for. Back and forward, and a link
 // straight to ?tab=…, land on the same panel. The address is read directly (not through the router's useSearchParams,
 // which updates as a low-priority transition) so the panel changes in the same frame as the click.
 // The statements panel is rendered for one filter (?kind, ?issue). While a filter is on, a tab link is an ordinary
 // navigation, so the server clears the filter instead of this showing a filtered list under an unfiltered address.
 import NextLink from "next/link";
-import { useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 
 const CHANGED = "profile-tab";
 const subscribe = (cb: () => void) => {
@@ -31,12 +32,14 @@ export default function ProfileTabs({ base, search, tabs, panels }: { base: stri
   const now = useSyncExternalStore(subscribe, () => window.location.search, () => search);
   const tab = new URLSearchParams(now).get("tab") ?? "record";
   const shown = tab in panels ? tab : "record";
+  const [opened, setOpened] = useState([shown]);
+  if (!opened.includes(shown)) setOpened([...opened, shown]);
   return (
     <>
       <nav className="tabs" aria-label="Profile sections">
         {tabs.map(([t, label]) => <TabLink key={t} href={`${base}?tab=${t}`} current={shown === t}>{label}</TabLink>)}
       </nav>
-      {tabs.map(([t]) => <div key={t} className="tab-panel" hidden={shown !== t}>{panels[t]}</div>)}
+      {tabs.filter(([t]) => t === shown || opened.includes(t)).map(([t]) => <div key={t} className="tab-panel" hidden={shown !== t}>{panels[t]}</div>)}
     </>
   );
 }
