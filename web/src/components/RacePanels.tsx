@@ -114,8 +114,8 @@ function Panel({ s }: { s: Seat }) {
         ))}</ul>
       )}
       {(() => { const l = resultLine(s); return l && <p className={l.note ? "rpanel-result rpanel-result-note" : "rpanel-result"}>{l.text}</p>; })()}
-      {quiet ? <p className="rpanel-none">No AI-related money on record</p> : (
-        <ul className="rpanel-money" aria-label="AI-related money on record">
+      {quiet ? <p className="rpanel-none">No tracked money on record</p> : (
+        <ul className="rpanel-money" aria-label="Tracked money on record">
           {s.lines.slice(0, SHOW).map((l, i) => (
             <li key={i}>
               <span className="rpanel-who"><Link href={`/node/${l.actor}`}>{l.actor_name}</Link>{" "}
@@ -171,7 +171,7 @@ export default function RacePanels({ seats, sp }: { seats: Seat[]; sp: Record<st
       </form>
 
       <p className="rlede">
-        {shown.length} {shown.length === 1 ? "seat" : "seats"} in {nStates} {nStates === 1 ? "state" : "states"}: {outside} with outside spending by AI-focused groups,
+        {shown.length} {shown.length === 1 ? "seat" : "seats"} in {nStates} {nStates === 1 ? "state" : "states"}: {outside} with outside spending by AI-focused or crypto groups,
         {" "}{given} with direct contributions. Each seat gets the same space, whatever was spent there.
       </p>
 

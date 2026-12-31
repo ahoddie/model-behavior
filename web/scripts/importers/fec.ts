@@ -5,6 +5,8 @@
 //  - Schedule E independent expenditures → a money link to the candidate (lawmaker node, created from the FEC
 //    candidate record) with support/oppose stance, plus a race node for the contest.
 //  - Schedule B transfers to other known committees.
+// Since Dec 2026, fec-bulk.ts covers independent expenditures and transfers for 2026 without a key, as one row per
+// candidate and side, so this importer reads those two schedules only for 2024. Reading both would count them twice.
 // Also, for every person with FEC gifts on record (or external_ids.fec_donor), Schedule A contributions they made to any
 // committee already on the map, by contributor name.
 import { REPO } from "../env.ts";
@@ -112,6 +114,7 @@ export async function run() {
           if (giver && giver !== nodeId) await insertLink({ from: giver, to: nodeId, type: "money", subtype: r.entity_type === "IND" ? "contribution" : "transfer",
             amount: r.contribution_receipt_amount, date_start: r.contribution_receipt_date, note: `FEC Schedule A: ${r.contributor_name}.`, source_url: url }, "importer:fec");
         }
+        if (cycle >= 2026) continue;
         // Independent expenditures
         for (const r of await get("/schedules/schedule_e/", { committee_id: committee, cycle, sort: "-expenditure_date" })) {
           const url = docUrl(r); if (!url || !r.candidate_id) continue;

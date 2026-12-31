@@ -10,6 +10,7 @@ import MoneyCity from "@/components/MoneyCity";
 import Aisle, { type AisleBill } from "@/components/Aisle";
 import YearTowers from "@/components/YearTowers";
 import { getCity } from "@/lib/city";
+import { moneySplit, type Kind } from "@/lib/money";
 
 // The positions section: the two California bills and the two federal moves to override state AI laws.
 const BILLS = [
@@ -56,8 +57,17 @@ function TallySide({ side, actors }: { side: "agree" | "disagree"; actors: Issue
   );
 }
 
+// The kinds of recipient, in the order the homepage lists them. AI-focused money comes first and is never added to the rest.
+const KINDS: [Kind, string][] = [
+  ["ai", "AI-focused PACs and their affiliates"],
+  ["crypto", "Crypto-focused PACs"],
+  ["general", "General political PACs, parties, and campaigns"],
+  ["think_tank", "Think tanks"],
+  ["other", "Other nonprofits, foundations, and companies"],
+];
+
 export default async function Home() {
-  const [{ counts, stances, byYear, quotes, today }, analysis, who, city] = await Promise.all([getHome(), getAnalysis(), getIssueActors(), getCity()]);
+  const [{ counts, stances, byYear, quotes, today }, analysis, who, city, money] = await Promise.all([getHome(), getAnalysis(), getIssueActors(), getCity(), moneySplit()]);
   const [lead, ...rest] = quotes.slice(0, 5) as any[];
   const asOf = fmtDate(today);
   const contested = (analysis?.issues ?? []).map((i) => ({ ...i, agree: who[i.id]?.agree ?? [], disagree: who[i.id]?.disagree ?? [] }))
@@ -75,7 +85,11 @@ export default async function Home() {
 
       <section id="money" className="qs">
         <Head id="money" title="Where is money going?" href="/money" page="Follow any giver" asOf={asOf} />
-        <MoneyCity data={city} direct={counts.direct} />
+        <MoneyCity data={city} direct={money?.total ?? counts.direct} />
+        {money && <ul className="kinds" aria-label="Direct giving by kind of recipient">
+          {KINDS.map(([kind, label]) => { const k = money.by.find((b) => b.kind === kind);
+            return k && <li key={kind} className={kind === "ai" ? "ai" : undefined}><b>{fmtMoney(k.total)}</b><span>{label}</span></li>; })}
+        </ul>}
       </section>
 
       <section id="stances" className="qs">
