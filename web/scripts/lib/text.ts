@@ -3,6 +3,7 @@ import { q } from "../../src/lib/db.ts";
 import { extract } from "./extract.ts";
 import { insertFeed, politeFetch } from "./ingest.ts";
 import { LlmRateLimited } from "./llm.ts";
+import { saidBy } from "./speaker.ts";
 
 export function htmlToText(html: string): string {
   const body = html.match(/<article[\s\S]*?<\/article>/i)?.[0] ?? html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html;
@@ -69,15 +70,6 @@ export async function quoted(text: string): Promise<{ ids: string[]; passages: s
   return { ids, passages: ids.length ? around(text, [...places], 300) : "" };
 }
 
-/** Whether a quotation has this speaker's name (a person's last name counts) within 300 characters of it. */
-export function nameNear(text: string, quote: string, who: { name: string; type: string }): boolean {
-  const flat = (t: string) => t.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ");
-  const t = flat(text), at = t.indexOf(flat(quote).trim()), full = flat(who.name.replace(/\s*\(.*?\)/g, "")).trim();
-  if (at < 0) return false;
-  const near = t.slice(Math.max(0, at - 300), at) + " | " + t.slice(at + quote.length, at + quote.length + 300);
-  return near.includes(full) || (who.type === "person" && near.includes(full.split(" ").at(-1)!));
-}
-
 /** The passages of a post that touch policy, for a post written by the group itself. */
 export function policyPassages(text: string): string {
   return around(text, [...text.matchAll(new RegExp(POLICY_TERMS.source, "gi"))].map((m) => [m.index, m.index + m[0].length]), 350);
@@ -93,8 +85,8 @@ export async function ingestDocument(opts: { text: string; url: string; date: st
   for (const x of await extract(opts.text, pool, targets)) {
     // News items need the speaker's own words: a paraphrase-only summary is a reporter's reading, not a statement.
     if (opts.requireQuote && !x.excerpt) continue;
-    // And their name must be near those words: the model sometimes gives a reporter's line, or someone else's, to a company named elsewhere.
-    if (opts.requireQuote && !nameNear(opts.text, x.excerpt!, cands.find((c) => c.id === x.node)!)) continue;
+    // And the article must credit those words to them, not only name them nearby (lib/speaker.ts).
+    if (opts.requireQuote && !saidBy(opts.text, x.excerpt!, cands.find((c) => c.id === x.node)!)) continue;
     // The same quote syndicated across papers is one statement: keep the first copy, whatever its status now.
     if (x.excerpt && (await q(`SELECT 1 FROM feed_items WHERE node_id=$1 AND regexp_replace(lower(excerpt), '[^a-z0-9]+', '', 'g') = regexp_replace(lower($2), '[^a-z0-9]+', '', 'g') LIMIT 1`, [x.node, x.excerpt])).length) continue;
     if (await insertFeed({ node: x.node, date: opts.date, kind: opts.kind, excerpt: x.excerpt, summary: x.summary, url: opts.url, platform: opts.platform,
