@@ -20,13 +20,31 @@ export async function fetchText(url: string): Promise<{ text: string; finalUrl: 
   } catch { return null; }
 }
 
-let cache: { cands: { id: string; name: string }[]; targets: { id: string; name: string }[] } | null = null;
+let cache: { cands: { id: string; name: string; type: string }[]; targets: { id: string; name: string }[] } | null = null;
 export async function candidates() {
   cache ??= {
-    cands: await q(`SELECT id, name FROM nodes WHERE type NOT IN ('bill','race','rule','lawmaker','agency')`),
+    cands: await q(`SELECT id, name, type FROM nodes WHERE type NOT IN ('bill','race','rule','lawmaker','agency')`),
     targets: await q(`SELECT id, name FROM nodes WHERE type IN ('bill','race','rule')`),
   };
   return cache;
+}
+
+/**
+ * Who a document might be quoting: people and groups on the site whose full name is in it and who are named (a person's
+ * last name counts) within 300 characters of a quotation of five words or more. Reading an article takes the model
+ * minutes on a CPU, so articles that only mention someone are left out here.
+ */
+export async function quotedNames(text: string): Promise<string[]> {
+  const { cands } = await candidates();
+  const spans = [...text.slice(0, 12000).matchAll(/[“"]([^”"\n]{25,400})[”"]/g)].filter((m) => m[1].trim().split(/\s+/).length >= 5)
+    .map((m) => text.slice(Math.max(0, m.index - 300), m.index + m[0].length + 300));
+  if (!spans.length) return [];
+  return cands.filter((c) => {
+    const full = c.name.replace(/\s*\(.*?\)/g, "").trim();
+    if (!text.includes(full)) return false;
+    const last = full.split(" ").at(-1)!;
+    return spans.some((s) => s.includes(full) || (c.type === "person" && last.length > 2 && new RegExp(`\\b${last.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(s)));
+  }).map((c) => c.id);
 }
 
 /** Extract statements from a document and store them as pending. `only` restricts speakers (e.g. a post's author). */

@@ -19,7 +19,6 @@ h3 { font-size: 17px; font-weight: 600; }
 .masthead nav { gap: 26px; }
 .masthead nav a { font-size: 15px; color: var(--muted); }
 .masthead nav a:hover, .masthead nav a[aria-current="page"] { color: var(--ink); }
-.masthead nav a[aria-current="page"]::after { left: 0; right: 0; bottom: -20px; width: auto; height: 2px; margin: 0; border-radius: 0; background: var(--ink); }
 .beta { border: 0; padding: 0; color: var(--muted); letter-spacing: 0; font-size: 13px; }
 .iconbtn { border-color: transparent; }
 .sitefoot { border-top-color: var(--rule); color: var(--muted); }
@@ -90,10 +89,18 @@ h3 { font-size: 17px; font-weight: 600; }
 .ai-mixed { margin-top: 10px; font-size: 13px; color: var(--muted); } .ai-mixed .ai-names { justify-content: center; font-size: 13.5px; gap: 2px 12px; margin-top: 2px; }
 
 /* Quotes */
-.says { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 32px; }
-.says blockquote { margin: 0; padding: 0; border: 0; } .says p { margin: 0; font-family: var(--f-display); font-size: 18px; line-height: 1.42; }
-.says .lead { grid-column: 1 / -1; } .says .lead p { font-size: clamp(26px, 3.3vw, 44px); line-height: 1.18; letter-spacing: -.012em; max-width: 27em; text-wrap: pretty; }
-.says footer { margin-top: 12px; font-size: 14px; color: var(--muted); } .says footer > a:first-child { color: var(--ink); font-weight: 600; }
+/* One quote at a time. Every quote sits in the same cell, so the page never jumps when they change. */
+.reel-stage { display: grid; } .reel blockquote { grid-area: 1 / 1; margin: 0; padding: 0; border: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.reel blockquote.on { opacity: 1; visibility: visible; transition: opacity .45s .15s; }
+.reel p { margin: 0; font-family: var(--f-display); font-size: clamp(26px, 3.3vw, 44px); line-height: 1.18; letter-spacing: -.012em; max-width: 27em; text-wrap: pretty; }
+.reel footer { margin-top: 18px; font-size: 14px; color: var(--muted); } .reel footer > a:first-child { color: var(--ink); font-weight: 600; }
+.reel-foot { display: flex; align-items: center; gap: 14px; margin-top: 28px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reel-bar { flex: 1; height: 3px; background: var(--rule); overflow: hidden; }
+.reel-bar span { display: block; height: 100%; background: var(--carbon); transform-origin: left; animation: reel-fill var(--read) linear both; }
+.reel-stage:hover ~ .reel-foot .reel-bar span, .reel:focus-within .reel-bar span { animation-play-state: paused; }
+.reel-foot button { border: 0; background: none; padding: 6px; font: inherit; font-size: 17px; line-height: 1; color: var(--ink); cursor: pointer; } .reel-foot button:hover { color: var(--carbon); }
+@keyframes reel-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .reel-bar span { animation: none; } .reel blockquote { transition: none !important; } }
 
 /* Issues as two crowds of windows */
 .tally-key { font-family: var(--f-body); text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 400; color: var(--muted); }
@@ -151,13 +158,11 @@ h3 { font-size: 17px; font-weight: 600; }
 .home-head p { max-width: 62ch; }
 
 @media (max-width: 860px) {
-  .masthead nav a[aria-current="page"]::after { bottom: -4px; }
   .home-intro { padding: 32px 0 44px; } .qs { padding: 28px 0 56px; } .qs-head { grid-template-columns: 1fr; margin-bottom: 24px; }
   .mc-cap { font-size: 18px; min-height: 5.8em; } .mc-city { flex-direction: column; align-items: stretch; gap: 20px; } .mc-city::after { display: none; }
   .mc-row { justify-content: space-between; } .mc-ends { display: none; }
   .ai-row { grid-template-columns: 1fr 1fr; gap: 14px 24px; align-items: start; } .ai-bill { grid-column: 1 / -1; grid-row: 1; text-align: left; } .ai-head span:nth-child(2) { display: none; } .ai-head span:first-child { text-align: left; }
   .ai-names, .ai-names.s, .ai-mixed .ai-names { display: block; font-size: 14.5px; }
-  .says { grid-template-columns: 1fr; gap: 28px; }
   .yt li { width: 12.5%; margin: 0 2px; } .yt b { font-size: 12px; }
   .crowd .win { width: 12px; height: 12px; }
   .masthead nav { gap: 6px 16px; } .masthead nav a { font-size: 14.5px; }

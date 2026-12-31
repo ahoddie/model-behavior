@@ -1,7 +1,7 @@
 import Link from "@/components/Link";
 import { getHome, getAnalysis, getIssueActors, type IssueActor } from "@/lib/data";
 import { fmtMoney, fmtDate } from "@/lib/format";
-import Src from "@/components/Src";
+import QuoteReel from "@/components/QuoteReel";
 import Skyline from "@/components/Skyline";
 import TitleCode from "@/components/TitleCode";
 import CiteButton from "@/components/CiteButton";
@@ -68,7 +68,9 @@ const KINDS: [Kind, string][] = [
 
 export default async function Home() {
   const [{ counts, stances, byYear, quotes, today }, analysis, who, city, money] = await Promise.all([getHome(), getAnalysis(), getIssueActors(), getCity(), moneySplit()]);
-  const [lead, ...rest] = quotes.slice(0, 5) as any[];
+  // The latest statement from each of the eight most recent speakers.
+  const reel = (quotes as any[]).filter((f, i, all) => all.findIndex((x) => x.node_id === f.node_id) === i).slice(0, 8)
+    .map((f) => ({ id: f.id, text: f.excerpt, who: bare(f.name), href: `/node/${f.node_id}`, date: fmtDate(f.date), url: f.url }));
   const asOf = fmtDate(today);
   const contested = (analysis?.issues ?? []).map((i) => ({ ...i, agree: who[i.id]?.agree ?? [], disagree: who[i.id]?.disagree ?? [] }))
     .filter((i) => i.agree.length && i.disagree.length)
@@ -99,14 +101,7 @@ export default async function Home() {
 
       <section id="words" className="qs">
         <Head id="words" title="What are they saying?" href="/statements" page="Read all statements" asOf={asOf} />
-        <div className="says">
-          {[lead, ...rest].filter(Boolean).map((f: any, i: number) => (
-            <blockquote key={f.id} className={i ? undefined : "lead"}>
-              <p>“{f.excerpt}”</p>
-              <footer><Link href={`/node/${f.node_id}`}>{bare(f.name)}</Link>, {fmtDate(f.date)} <Src url={f.url} archive={f.archive_url} /></footer>
-            </blockquote>
-          ))}
-        </div>
+        <QuoteReel quotes={reel} />
       </section>
 
       {analysis && <section id="issues" className="qs">

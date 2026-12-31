@@ -5,19 +5,19 @@ Nothing here has been done yet. These are the steps to take when you're ready. E
 | Piece | Where | Free limit that matters |
 |---|---|---|
 | Site | Vercel, Hobby plan | Non-commercial use only |
-| Database | Neon, free plan (through the Vercel Marketplace or neon.tech) | 0.5 GB storage per project; the database is about 100 MB |
-| Nightly refresh | GitHub Actions, `.github/workflows/nightly.yml` | Unlimited minutes on a **public** repository; 2,000 minutes a month on a private one |
+| Database | Neon, free plan (through the Vercel Marketplace or neon.tech) | 100 compute hours and 5 GB of transfer a month per project. Past either, the database stops until the next month |
+| Collection | GitHub Actions: `nightly.yml`, `reader.yml`, and `watch.yml` in `.github/workflows` | Unlimited minutes on a **public** repository; 2,000 minutes a month on a private one. 6 hours per job |
 | Search | Postgres full-text search, in the same database | None |
-| Statement labeling | Ollama (qwen2.5:7b-instruct) on the Actions runner | None, but slow: about 45 minutes of labeling a night |
+| Statement labeling | Ollama (qwen2.5:7b-instruct) on the Actions runner | None, but slow: a few dozen statements per run |
 
 The local setup keeps working as before. `daily.sh` still runs on the Mac, against the local database, unless you
 point `DATABASE_URL` in `web/.env.local` at Neon. Don't run both against Neon on the same night.
 
 ## Before you start
 
-- **Keep the repository public, or change the schedule.** A typical night takes 3 to 4 hours (just under 6 at most). On a
-  private repository that uses up the 2,000 free minutes in under two weeks. If it has to stay private, change the cron
-  line in `nightly.yml` to run twice a week, and lower `NEWS_BUDGET_MIN` to 15. Even then it's close to the limit.
+- **Keep the repository public, or change the schedule.** The three workflows together run most of the day. On a
+  private repository that uses up the 2,000 free minutes in two or three days. If it has to stay private, turn off `reader.yml`
+  and `watch.yml`, and change the cron line in `nightly.yml` to run twice a week.
 - **Check the history for secrets** before the repository goes public. `.env.local` was never committed, but run
   `git log -p | grep -iE "api[_-]?key|secret|token|password"` and read what comes back.
 - **GitHub Models is no longer an option.** GitHub retired it on July 30, 2026, so the nightly job runs the same Ollama
@@ -117,27 +117,38 @@ Each step logs and carries on if it fails. Near the end the job tells the site i
 then rebuilt from Neon on its next visit. The last step (`scripts/run-report.ts`) writes a table of what each importer did
 to the run's summary page, and fails the run if any of them failed or was cut off.
 
-## What the nightly job does, and its caps
+## What runs when, and its caps
 
-Same order as `daily.sh`: FEC donor backfill, official records, the model download, statements (news, Bluesky, and
-blogs, which need the model), the source check, statement labeling, the search table, then the site refresh. The caps (in `nightly.yml`, under `env`):
+| Workflow | When | What |
+|---|---|---|
+| `nightly.yml` | Once a day, 11:15 UTC | FEC donors, lobbying, 990s, rulemaking comments, bills in every state, state lobbying, the source check, the search table. Then a second job: PAC spending from the FEC's bulk files, and the bills named in lobbying reports |
+| `reader.yml` | Every 6 hours, for up to 5 hours 45 minutes | Bluesky, blogs, and news, read by the model on the runner; then labels for newly approved quotes |
+| `watch.yml` | Every 3 hours, a few minutes | New and changed AI bills in Congress and California |
 
-- `NEWS_BUDGET_MIN: 45`. News took up to 9 hours for all ~600 people and labs. Now it runs 45 minutes a night, picking up
-  where the last night stopped (`data/cache/news-cursor.json`), so everyone is covered about every 6 nights. It searches
-  the last 7 days, not 2, to cover the gap.
-- `REGULATIONS_BUDGET_MIN: 20`, and it resumes at the org where it stopped.
-- `ANALYZE_BUDGET_MIN: 45`. On the runner's CPU a statement takes a minute or two, so a night labels a few dozen. The
-  rest wait for the next night.
-- DEMO_KEY (FEC and Regulations.gov) allows about 10 calls a day **per IP**, and runner IPs are shared with other
-  users, so the allowance may already be gone when the job starts. Both importers stop at the first 429 without
-  failing and continue the next night. A free key from api.data.gov (`DATA_GOV_KEY`) avoids this, if you ever want one.
-- Every step also has its own timeout, and the whole job stops at 5 hours 55 minutes (GitHub allows 6).
-- A second job, `follow`, runs after the first: PAC spending from the FEC's bulk files (`fec-bulk.ts`), then the bills named
-  in lobbying reports (`lobbied-bills.ts --apply`). GitHub's limit is per job, so it has its own two hours.
+GitHub starts scheduled runs late when it is busy, sometimes by hours.
 
-Resume state (`data/cache`: FEC donor progress, the news rotation, the Regulations.gov cursor, and the model's answer
-cache) is carried between nights with the Actions cache. If it's ever lost, the importers start over from the top,
-which only costs time.
+**New quotes don't publish themselves.** The reader stores them as pending. Approve or reject them on the review screen.
+
+What limits each one is the source or the database, not GitHub's minutes:
+
+- **Neon's 100 compute hours.** The database sleeps after 5 idle minutes. The reader spends nearly all its time in the
+  model, so the database sleeps through most of it. A job that queried around the clock would use up the month in about
+  17 days at the smallest size, and the site would go down with it. Check usage in the Neon console after changing a schedule.
+- **DEMO_KEY** (FEC and Regulations.gov) allows about 10 calls a day **per IP**, and runner IPs are shared, so the
+  allowance may already be gone when the job starts. Both importers stop at the first 429 without failing and continue the
+  next night. That is why they stay once a day. A free key from api.data.gov (`DATA_GOV_KEY`) avoids it.
+- **News.** `NEWS_BUDGET_MIN: 180` per run. It reads the publishers' feeds in `config/feeds.json` ("news") first, checking
+  each article against everyone on the site, then searches GDELT name by name from where it stopped
+  (`data/cache/news-cursor.json`). GDELT allows one request every 5 seconds and often refuses shared IPs; the run then
+  stops there and says so. To add an outlet, add its feed. Leave out ones that answer 403: they don't want to be read this way.
+- `ANALYZE_BUDGET_MIN: 45` per run. A statement takes a minute or two on the runner's CPU.
+- `REGULATIONS_BUDGET_MIN: 20`, resuming at the org where it stopped.
+- Every step has its own timeout, and every job stops before GitHub's 6 hours.
+- GitHub's terms ask that Actions be used for the project in the repository and not put an outsized load on its servers.
+  Collecting this site's data fits that. Running it harder than the sources can supply would not.
+
+Resume state (`data/cache`) is carried between runs with the Actions cache, one copy for the nightly job and one for the
+reader. If it's ever lost, the importers start over from the top, which only costs time.
 
 Not run in the cloud: podcast and YouTube transcripts (they need yt-dlp and Whisper) and the CAL-ACCESS bulk download
 for California lobbying (about 1.5 GB; `--ca-download`). Both still run on the Mac if you ask for them.
