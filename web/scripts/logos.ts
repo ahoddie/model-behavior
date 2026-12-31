@@ -3,6 +3,7 @@
 // Preference: apple-touch-icon (square, large) > SVG icon > JSON-LD Organization logo > largest <link rel=icon> > /favicon.ico.
 // A raster under 32px is only used when no larger candidate works. SVGs with <script or on*= handlers are rejected.
 // robots.txt is checked before every request. logo_source_url records the homepage the icon was found on.
+// Afterwards, run python3 scripts/shrink-logos.py: some sites serve icons of several hundred KB.
 // Usage: pnpm logos [--all] [--localize] [--site <id>=<homepage> ...] [--wiki <id>=<Wikipedia title> ...]
 //   --all       re-check nodes that already have a logo
 //   --site      only these nodes, from the homepage given (for an org with no Website fact); repeatable
