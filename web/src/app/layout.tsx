@@ -11,7 +11,7 @@ import { VT_SCRIPT } from "@/lib/motion";
 import ThemeToggle from "@/components/ThemeToggle";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { Lockup } from "@/components/Logo";
-import { SITE_NAME } from "@/lib/brand";
+import { SITE_DESCRIPTOR, SITE_NAME, SITE_URL } from "@/lib/brand";
 import "./globals.css";
 import "./quiet.css";
 
@@ -19,8 +19,14 @@ const display = Brygada_1918({ variable: "--font-display", subsets: ["latin"], s
 const body = Schibsted_Grotesk({ variable: "--font-body", subsets: ["latin"] });
 const mono = Martian_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
+// Defaults for a page that sets none of its own, the homepage included. "./" resolves to each page's own address. Titles and
+// descriptions for link previews are filled in from the page's own.
 export const metadata: Metadata = {
-  title: SITE_NAME,
+  metadataBase: new URL(SITE_URL),
+  title: `${SITE_NAME}: ${SITE_DESCRIPTOR}`,
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", url: "./" },
+  twitter: { card: "summary_large_image" },
   description: "See how frontier labs, investors, tech leaders, and think tanks shape U.S. AI policy.",
 };
 

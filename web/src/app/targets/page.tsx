@@ -4,7 +4,8 @@ import PrefetchTabs from "@/components/PrefetchTabs";
 import Link from "@/components/Link";
 import { listTargets, targetSides, billStages, raceSpending, listBills, type SideName, type BillRecord } from "@/lib/data";
 import RacePanels, { seatsOf } from "@/components/RacePanels";
-import { fmtMoney, fmtDate, clusterName, landsRank, billPlace, STATE_NAMES, STAGE_LABEL } from "@/lib/format";
+import { fmtMoney, clusterName, landsRank, billPlace, STATE_NAMES, STAGE_LABEL } from "@/lib/format";
+import BillRecords, { type BillRow } from "@/components/BillRecords";
 import Select from "@/components/Select";
 import SectionNav from "@/components/SectionNav";
 import { Named } from "@/components/ProfileHead";
@@ -46,33 +47,8 @@ function Balance({ sd }: { sd: Sides }) {
   );
 }
 
-// Public bill records not yet on the map: a smaller tile with the stage, number, title, sponsor, and latest action,
-// opening the official record. A long list shows its first dozen and folds the rest.
-function RecordTile({ b }: { b: BillRecord }) {
-  return (
-    <li className="prec">
-      <p className={`pcard-stage stage-${b.stage}`}>{STAGE_LABEL[b.stage] ?? b.stage}</p>
-      <h3><a className="no-ext" href={b.source_url} target="_blank" rel="noreferrer">{b.identifier}<span className="prec-ext" aria-hidden>↗</span><span className="vh"> (official record, leaves this site)</span></a></h3>
-      <p className="prec-title">{b.title}</p>
-      <p className="prec-meta">{[b.sponsor, b.status_date && `Last action ${fmtDate(b.status_date)}`].filter(Boolean).join(" · ")}</p>
-    </li>
-  );
-}
-function Records({ list, lead }: { list: BillRecord[]; lead: boolean }) {
-  const FIRST = 12;
-  return (
-    <div className="precs-wrap">
-      {lead && <h3 className="precs-head">More public records <span className="muted">{list.length}</span></h3>}
-      <ul className="precs">{list.slice(0, FIRST).map((b) => <RecordTile key={b.id} b={b} />)}</ul>
-      {list.length > FIRST && (
-        <details className="precs-more">
-          <summary>Show {list.length - FIRST} more</summary>
-          <ul className="precs">{list.slice(FIRST).map((b) => <RecordTile key={b.id} b={b} />)}</ul>
-        </details>
-      )}
-    </div>
-  );
-}
+// What a bill's tile shows, and nothing else: the row is sent to the browser once per bill (components/BillRecords).
+const billRow = (b: BillRecord): BillRow => [b.id, b.stage, b.identifier, b.title, b.sponsor, b.status_date, b.source_url];
 
 type Sp = PageProps<"/targets">["searchParams"];
 const load = () => Promise.all([listTargets(), targetSides(), billStages(), raceSpending(), listBills()]);
@@ -187,7 +163,7 @@ async function Listing({ sp: spP }: { sp: Sp }) {
                       </li>
                     );
                   })}</ul>}
-                  {rows.some((t: any) => t.rec) && <Records list={rows.filter((t: any) => t.rec).map((t: any) => t.rec)} lead={rows.some((t: any) => !t.rec)} />}
+                  {rows.some((t: any) => t.rec) && <BillRecords list={rows.filter((t: any) => t.rec).map((t: any) => billRow(t.rec))} lead={rows.some((t: any) => !t.rec)} />}
                 </>) : (
                   // One lobbying report covers many agencies, so no dollar figure is split out per agency.
                   <table className="data-table ptable">
