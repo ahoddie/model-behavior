@@ -30,8 +30,8 @@ function mergeFlows(links: any[], chain: any[]) {
   return [...filed, ...links.filter((l) => !filed.some((c) => same(l, c)))].filter((f) => f.amount > 0);
 }
 
-const loadStarts = async () => mergeStarts(await moneyStarts(), await moneyChainStarts()).filter((s) => s.out > 0);
-const flowsFrom = async (start: string) => mergeFlows(await moneyFlows(start), await moneyChainFlows(start));
+const loadStarts = async () => mergeStarts(...await Promise.all([moneyStarts(), moneyChainStarts()])).filter((s) => s.out > 0);
+const flowsFrom = async (start: string) => mergeFlows(...await Promise.all([moneyFlows(start), moneyChainFlows(start)]));
 
 // Only the choice of starting point waits for the URL. Awaited here, outside the boundary, the cached list of starting points
 // and the trace from the largest giver (what /money opens on) are stored with the prebuilt page; the same calls inside the

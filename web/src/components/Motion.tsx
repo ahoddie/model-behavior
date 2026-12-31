@@ -20,15 +20,18 @@ export default function Motion() {
     let pending = false;
     const scan = () => {
       pending = false;
+      // Measure everything first and mark afterwards: marking between measurements makes the browser lay the page out again
+      // for each target.
+      const below: Element[] = [];
       for (const el of document.querySelectorAll(TARGETS)) {
         if (seen.has(el)) continue;
         if (!hydrated(el)) { pending = true; continue; }
         seen.add(el);
         const r = el.getBoundingClientRect();
         if (r.top < innerHeight && r.bottom > 0) continue;
-        el.setAttribute("data-pre", "");
-        io.observe(el);
+        below.push(el);
       }
+      for (const el of below) { el.setAttribute("data-pre", ""); io.observe(el); }
     };
     root.classList.add("mo");
     scan();
