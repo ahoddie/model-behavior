@@ -181,7 +181,7 @@ export async function run(args: string[] = []): Promise<number> {
       if (mod) seen[name] = mod;
       return out;
     };
-    const doc = (p: string[], tx: number) => `https://docquery.fec.gov/cgi-bin/fecimg/?${p[4]}${p[tx] ? `#tx-${p[tx]}` : ""}`;
+    const doc = (p: string[], tx: number) => `https://docquery.fec.gov/cgi-bin/fecimg/?${p[4]}${p[tx] ? `#tx-${p[tx].trim().replace(/\s/g, "%20")}` : ""}`; // some ids contain spaces
 
     // Lines for one pair of parties that aren't on the site. A pair is held, not added to, when the site has an FEC row in this
     // cycle that matches no line: it may be a sum of several lines, and adding them would count the same money twice.
