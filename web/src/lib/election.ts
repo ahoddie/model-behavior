@@ -23,6 +23,18 @@ export type CandidateResult = {
   note?: string | null; source_url: string; source_name?: string;
 };
 
+// Every contest a candidate backed or opposed by an AI or crypto PAC ran in, in date order, in nodes.external_ids.contests.
+// "advanced": moved on from a top-two primary or to a runoff.
+export type Contest = {
+  stage: "primary" | "runoff" | "special" | "general"; date: string; pct: number | null;
+  result: "won" | "advanced" | "lost" | "withdrew" | "died"; source_url: string; as_of: string | null; note?: string | null;
+};
+export const STAGE_NAME: Record<Contest["stage"], string> = { primary: "primary", runoff: "runoff", special: "special election", general: "general election" };
+
+// Committee seats, in nodes.external_ids.committees. Congress 120 starts January 3, 2027; 119 is the outgoing one, kept
+// for members whose new assignments are not out yet.
+export type CommitteeSeats = { congress: 119 | 120; seats: { name: string; role?: string }[]; as_of: string; source_name: string; source_url: string };
+
 export const OUTCOME_LABEL: Record<Outcome, string> = {
   won: "Won", lost: "Lost", lost_primary: "Lost primary", withdrew: "Withdrew", died: "Died before the election",
   not_on_ballot: "Not on the ballot", runoff: "Runoff", uncalled: "Too close to call", not_up: "Seat not up",

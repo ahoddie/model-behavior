@@ -17,6 +17,9 @@ export default function About() {
       <p>
         Maintained by <a href="https://allegrahoddie.com">Allegra Hoddie</a>. See the <Link href="/data?view=methodology">methodology</Link>, <Link href="/data?view=corrections">corrections</Link>, and <a href="https://github.com/ahoddie/model-behavior">repository</a>.
       </p>
+      <p>
+        The record updates itself through the day. <Link href="/health" rel="nofollow">See how each source is doing</Link>.
+      </p>
     </div>
   );
 }

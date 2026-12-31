@@ -173,6 +173,7 @@ export default function RacePanels({ seats, sp }: { seats: Seat[]; sp: Record<st
       <p className="rlede">
         {shown.length} {shown.length === 1 ? "seat" : "seats"} in {nStates} {nStates === 1 ? "state" : "states"}: {outside} with outside spending by AI-focused or crypto groups,
         {" "}{given} with direct contributions. Each seat gets the same space, whatever was spent there.
+        {" "}<Link href="/targets/elections">Did the money win?</Link>
       </p>
 
       {shown.length === 0 && <p className="muted">No seats match. <Link href="/targets?kind=elections">Show every seat</Link></p>}

@@ -268,7 +268,7 @@ export async function getHome() {
   q<any>(`SELECT fi.id, fi.excerpt, pdate(fi.date, fi.date_prec) AS date, fi.url, fi.archive_url, fi.platform, n.id AS node_id, n.name, t.id AS target_id, coalesce(t.name, fi.context) AS target_name
     FROM feed_items fi JOIN nodes n ON n.id=fi.node_id LEFT JOIN nodes t ON t.id=fi.target_id
     WHERE fi.status='approved' AND fi.excerpt IS NOT NULL AND fi.kind NOT IN ('donation','policy change','filing') AND n.type NOT IN ('lawmaker','agency') AND fi.date IS NOT NULL
-    ORDER BY fi.date DESC, fi.id DESC LIMIT 12`)]);
+    ORDER BY fi.date DESC, fi.id DESC LIMIT 40`)]);
   // The date this overview was computed, read inside the cache so the page itself has no clock to wait on.
   const today = new Date().toISOString().slice(0, 10);
   return { counts, givers, recipients, stances, byYear, quotes, today };

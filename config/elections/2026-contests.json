@@ -1,0 +1,1799 @@
+{
+ "election": "2026-11-03",
+ "tag": "election-results-2026-12",
+ "about": "General-election results for races that had none, and the contests each candidate backed or opposed by an AI or crypto PAC ran in. Percentages are the share of votes in that contest. Loaded by web/scripts/fix/load-election-results.ts.",
+ "races": [
+  {
+   "race": "race-2026-ak-al",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-24",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_election_in_Alaska",
+   "source_name": "Wikipedia: 2026 United States House of Representatives election in Alaska",
+   "note": "Final round of ranked-choice counting.",
+   "candidates": [
+    {"name": "Nick Begich III", "party": "R", "votes": 140412, "pct": 51.35, "winner": true, "id": "lawmaker-nick-begich"},
+    {"name": "Bill Hill", "party": "I", "votes": 133044, "pct": 48.65, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-nick-begich", "outcome": "won", "pct": 51.35, "note": "Final round of ranked-choice counting; 47.5% of first choices."}
+   ]
+  },
+  {
+   "race": "race-2026-al-1",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-28",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Alabama#District_1",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Alabama",
+   "note": null,
+   "candidates": [
+    {"name": "Jerry Carl", "party": "R", "votes": 137025, "pct": 58.9, "winner": true, "id": "lawmaker-jerry-carl"},
+    {"name": "Clyde Jones", "party": "D", "votes": 94940, "pct": 41.02, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-jerry-carl", "outcome": "won", "pct": 58.9, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-al-7",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-28",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Alabama#District_7",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Alabama",
+   "note": null,
+   "candidates": [
+    {"name": "Terri Sewell", "party": "D", "votes": 173034, "pct": 69.47, "winner": true, "id": "lawmaker-terri-sewell"},
+    {"name": "Ammie Akin", "party": "R", "votes": 75872, "pct": 30.46, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-terri-sewell", "outcome": "won", "pct": 69.47, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ar-2",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-28",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arkansas#District_2",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Arkansas",
+   "note": null,
+   "candidates": [
+    {"name": "French Hill", "party": "R", "votes": 127649, "pct": 50.81, "winner": true, "id": "lawmaker-french-hill"},
+    {"name": "Chris Jones", "party": "D", "votes": 123567, "pct": 49.19, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-french-hill", "outcome": "won", "pct": 50.81, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ca-1",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_1",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in California (districts 1–26)",
+   "note": null,
+   "candidates": [
+    {"name": "Mike McGuire", "party": "D", "votes": 171254, "pct": 58.98, "winner": true, "id": "lawmaker-mike-mcguire"},
+    {"name": "James Gallagher", "party": "R", "votes": 119107, "pct": 41.02, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-mike-mcguire", "outcome": "won", "pct": 58.98, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ca-12",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_12",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in California (districts 1–26)",
+   "note": null,
+   "candidates": [
+    {"name": "Lateefah Simon", "party": "D", "votes": 207333, "pct": 80.41, "winner": true, "id": "lawmaker-lateefah-simon"},
+    {"name": "Jamie Joyce", "party": "D", "votes": 50519, "pct": 19.59, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-lateefah-simon", "outcome": "won", "pct": 80.41, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ca-14",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_14",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in California (districts 1–26)",
+   "note": null,
+   "candidates": [
+    {"name": "Aisha Wahab", "party": "D", "votes": 122451, "pct": 57.56, "winner": true, "id": "lawmaker-aisha-wahab"},
+    {"name": "Melissa Hernandez", "party": "D", "votes": 90268, "pct": 42.44, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-aisha-wahab", "outcome": "won", "pct": 57.56, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ca-23",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_23",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in California (districts 1–26)",
+   "note": null,
+   "candidates": [
+    {"name": "Jay Obernolte", "party": "R", "votes": 110243, "pct": 50.67, "winner": true, "id": "lawmaker-jay-obernolte"},
+    {"name": "Tessa Lynn Hodge", "party": "D", "votes": 107332, "pct": 49.33, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-jay-obernolte", "outcome": "won", "pct": 50.67, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ca-26",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_26",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in California (districts 1–26)",
+   "note": null,
+   "candidates": [
+    {"name": "Jacqui Irwin", "party": "D", "votes": 178908, "pct": 63.49, "winner": true, "id": "lawmaker-jacqui-irwin"},
+    {"name": "Sam Gallucci", "party": "R", "votes": 102880, "pct": 36.51, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-jacqui-irwin", "outcome": "won", "pct": 63.49, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ca-27",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-23",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_27",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in California (districts 27–52)",
+   "note": null,
+   "candidates": [
+    {"name": "George Whitesides", "party": "D", "votes": 149275, "pct": 64.22, "winner": true, "id": "lawmaker-george-whitesides"},
+    {"name": "Jason Gibbs", "party": "R", "votes": 83173, "pct": 35.78, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-george-whitesides", "outcome": "won", "pct": 64.22, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ca-38",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-23",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_38",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in California (districts 27–52)",
+   "note": null,
+   "candidates": [
+    {"name": "Hilda Solis", "party": "D", "votes": 145577, "pct": 67.46, "winner": true, "id": "lawmaker-hilda-solis"},
+    {"name": "Pedro Casas", "party": "R", "votes": 70233, "pct": 32.54, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-hilda-solis", "outcome": "won", "pct": 67.46, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ca-46",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-23",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_46",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in California (districts 27–52)",
+   "note": null,
+   "candidates": [
+    {"name": "Lou Correa", "party": "D", "votes": 139833, "pct": 71.56, "winner": true, "id": "lawmaker-lou-correa"},
+    {"name": "David Pan", "party": "R", "votes": 55585, "pct": 28.44, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-lou-correa", "outcome": "won", "pct": 71.56, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ca-47",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-23",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_47",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in California (districts 27–52)",
+   "note": null,
+   "candidates": [
+    {"name": "Dave Min", "party": "D", "votes": 167221, "pct": 58.59, "winner": true, "id": "lawmaker-dave-min"},
+    {"name": "Jenny Le Roux", "party": "R", "votes": 118186, "pct": 41.41, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-dave-min", "outcome": "won", "pct": 58.59, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-fl-1",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_1",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Florida",
+   "note": null,
+   "candidates": [
+    {"name": "Jimmy Patronis", "party": "R", "votes": 181972, "pct": 62.51, "winner": true, "id": "lawmaker-jimmy-patronis-jr"},
+    {"name": "Gay Valimont", "party": "D", "votes": 103812, "pct": 35.66, "winner": false, "id": null},
+    {"name": "Tyler Davis", "party": "I", "votes": 5339, "pct": 1.83, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-jimmy-patronis-jr", "outcome": "won", "pct": 62.51, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-fl-16",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_16",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Florida",
+   "note": null,
+   "candidates": [
+    {"name": "Sydney Gruters", "party": "R", "votes": 175656, "pct": 51.2, "winner": true, "id": "lawmaker-sydney-gruters"},
+    {"name": "Kelly Kirschner", "party": "D", "votes": 161159, "pct": 46.97, "winner": false, "id": null},
+    {"name": "Mark Davis", "party": "I", "votes": 6283, "pct": 1.83, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-sydney-gruters", "outcome": "won", "pct": 51.2, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-fl-23",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_23",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Florida",
+   "note": null,
+   "candidates": [
+    {"name": "Lois Frankel", "party": "D", "votes": 170113, "pct": 65.66, "winner": true, "id": "lawmaker-lois-frankel"},
+    {"name": "Deborah Adeimy", "party": "R", "votes": 88965, "pct": 34.34, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-lois-frankel", "outcome": "won", "pct": 65.66, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-fl-24",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_24",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Florida",
+   "note": null,
+   "candidates": [
+    {"name": "Oliver Gilbert", "party": "D", "votes": 164899, "pct": 80.65, "winner": true, "id": "lawmaker-oliver-gilbert-iii"},
+    {"name": "Mayonna Te Brown", "party": "R", "votes": 39548, "pct": 19.34, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-oliver-gilbert-iii", "outcome": "won", "pct": 80.65, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-fl-6",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_6",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Florida",
+   "note": null,
+   "candidates": [
+    {"name": "Randy Fine", "party": "R", "votes": 195391, "pct": 58.93, "winner": true, "id": "lawmaker-randy-fine"},
+    {"name": "Eric Yonce", "party": "D", "votes": 132393, "pct": 39.93, "winner": false, "id": null},
+    {"name": "Andrew Parrott", "party": "other", "votes": 3729, "pct": 1.12, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-randy-fine", "outcome": "won", "pct": 58.93, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ga-13",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_13",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Georgia",
+   "note": null,
+   "candidates": [
+    {"name": "Jasmine Clark", "party": "D", "votes": 248094, "pct": 79.81, "winner": true, "id": "lawmaker-jasmine-clark"},
+    {"name": "Jonathan Chavez", "party": "R", "votes": 62680, "pct": 20.16, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-jasmine-clark", "outcome": "won", "pct": 79.81, "note": null},
+    {"id": "lawmaker-david-scott", "outcome": "died", "pct": null, "note": "Died in April 2026, before the primary."}
+   ]
+  },
+  {
+   "race": "race-2026-ga-6",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_6",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Georgia",
+   "note": null,
+   "candidates": [
+    {"name": "Lucy McBath", "party": "D", "votes": 264024, "pct": 80.89, "winner": true, "id": "lawmaker-lucy-mcbath"},
+    {"name": "Kevin Martin", "party": "R", "votes": 62379, "pct": 19.11, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-lucy-mcbath", "outcome": "won", "pct": 80.89, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ga-8",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_8",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Georgia",
+   "note": null,
+   "candidates": [
+    {"name": "Austin Scott", "party": "R", "votes": 160171, "pct": 60.4, "winner": true, "id": "lawmaker-austin-scott"},
+    {"name": "Kelly Esti", "party": "D", "votes": 105008, "pct": 39.6, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-austin-scott", "outcome": "won", "pct": 60.4, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-il-1",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_1",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Illinois",
+   "note": null,
+   "candidates": [
+    {"name": "Jonathan Jackson", "party": "D", "votes": 176852, "pct": 72.54, "winner": true, "id": "lawmaker-jonathan-jackson"},
+    {"name": "Christian Maxwell", "party": "R", "votes": 66964, "pct": 27.46, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-jonathan-jackson", "outcome": "won", "pct": 72.54, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-il-2",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-11-23",
+   "source_url": "https://www.nbcnews.com/politics/2026-elections/illinois-house-results",
+   "source_name": "NBC News (AP/NBC data); winner per Wikipedia",
+   "note": "Per-candidate vote counts were not yet published; NBC showed 225,058 votes cast with 97.8% counted.",
+   "candidates": [
+    {"name": "Donna Miller", "party": "D", "votes": null, "pct": 73.1, "winner": true, "id": null},
+    {"name": "Michael Noack", "party": "R", "votes": null, "pct": 26.9, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-robert-peters", "outcome": "lost_primary", "pct": 12.4, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-il-7",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_7",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Illinois",
+   "note": null,
+   "candidates": [
+    {"name": "La Shawn Ford", "party": "D", "votes": 187845, "pct": 89.32, "winner": true, "id": "lawmaker-la-shawn-ford"},
+    {"name": "Chad Koppie", "party": "R", "votes": 22379, "pct": 10.64, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-la-shawn-ford", "outcome": "won", "pct": 89.32, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-il-sen",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-28",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Illinois",
+   "source_name": "Wikipedia: 2026 United States Senate election in Illinois",
+   "note": null,
+   "candidates": [
+    {"name": "Juliana Stratton", "party": "D", "votes": 2627752, "pct": 62.07, "winner": true, "id": "lawmaker-juliana-stratton"},
+    {"name": "Don Tracy", "party": "R", "votes": 1538203, "pct": 36.33, "winner": false, "id": null},
+    {"name": "Whitfield Harrington Jr.", "party": "other", "votes": 67622, "pct": 1.6, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-juliana-stratton", "outcome": "won", "pct": 62.07, "note": null},
+    {"id": "lawmaker-robin-kelly", "outcome": "lost_primary", "pct": 18.28, "note": null},
+    {"id": "lawmaker-raja-krishnamoorthi", "outcome": "lost_primary", "pct": 32.71, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-in-4",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-29",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Indiana#District_4",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Indiana",
+   "note": null,
+   "candidates": [
+    {"name": "Jim Baird", "party": "R", "votes": 115174, "pct": 54.18, "winner": true, "id": "lawmaker-james-baird"},
+    {"name": "Drew Cox", "party": "D", "votes": 97224, "pct": 45.74, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-james-baird", "outcome": "won", "pct": 54.18, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ma-4",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-29",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Massachusetts#District_4",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Massachusetts",
+   "note": null,
+   "candidates": [
+    {"name": "Jake Auchincloss", "party": "D", "votes": 201643, "pct": 66.5, "winner": true, "id": "lawmaker-jake-auchincloss"},
+    {"name": "Tom Stalcup", "party": "R", "votes": 100330, "pct": 33.09, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-jake-auchincloss", "outcome": "won", "pct": 66.5, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-md-5",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-29",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Maryland#District_5",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Maryland",
+   "note": null,
+   "candidates": [
+    {"name": "Adrian Boafo", "party": "D", "votes": 229408, "pct": 70.72, "winner": true, "id": "lawmaker-adrian-boafo"},
+    {"name": "Chris Chaffee", "party": "R", "votes": 92643, "pct": 28.56, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-quincy-bareebe", "outcome": "lost_primary", "pct": 17.3, "note": null},
+    {"id": "lawmaker-adrian-boafo", "outcome": "won", "pct": 70.72, "note": null},
+    {"id": "lawmaker-harry-dunn", "outcome": "lost_primary", "pct": 14.0, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-md-6",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-29",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Maryland#District_6",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Maryland",
+   "note": null,
+   "candidates": [
+    {"name": "April McClain Delaney", "party": "D", "votes": 165031, "pct": 59.32, "winner": true, "id": "lawmaker-april-mcclain-delaney"},
+    {"name": "Robin Ficker", "party": "R", "votes": 104682, "pct": 37.63, "winner": false, "id": null},
+    {"name": "Moshe Landman", "party": "other", "votes": 7786, "pct": 2.8, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-april-mcclain-delaney", "outcome": "won", "pct": 59.32, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-me-sen",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-28",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Maine",
+   "source_name": "Wikipedia: 2026 United States Senate election in Maine",
+   "note": null,
+   "candidates": [
+    {"name": "Troy Jackson", "party": "D", "votes": 379629, "pct": 52.82, "winner": true, "id": null},
+    {"name": "Susan Collins", "party": "R", "votes": 338596, "pct": 47.11, "winner": false, "id": "lawmaker-susan-collins"}
+   ],
+   "tracked": [
+    {"id": "lawmaker-graham-platner", "outcome": "withdrew", "pct": null, "note": "Won the primary, then left the race on July 10."}
+   ]
+  },
+  {
+   "race": "race-2026-mi-13",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_13",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Michigan",
+   "note": null,
+   "candidates": [
+    {"name": "Donavan McKinney", "party": "D", "votes": 210380, "pct": 76.52, "winner": true, "id": "lawmaker-donavan-mckinney"},
+    {"name": "T.P. Nykoriak", "party": "R", "votes": 54516, "pct": 19.83, "winner": false, "id": null},
+    {"name": "Simone Coleman", "party": "other", "votes": 5760, "pct": 2.1, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-donavan-mckinney", "outcome": "won", "pct": 76.52, "note": null},
+    {"id": "lawmaker-shri-thanedar", "outcome": "lost_primary", "pct": 47.91, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-mi-3",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_3",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Michigan",
+   "note": null,
+   "candidates": [
+    {"name": "Hillary Scholten", "party": "D", "votes": 211664, "pct": 57.17, "winner": true, "id": "lawmaker-hillary-scholten"},
+    {"name": "Terri DeBoer", "party": "R", "votes": 153247, "pct": 41.39, "winner": false, "id": null},
+    {"name": "Joe Jock", "party": "other", "votes": 5344, "pct": 1.44, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-hillary-scholten", "outcome": "won", "pct": 57.17, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-mi-sen",
+   "on_ballot": true,
+   "status": "called",
+   "official": true,
+   "as_of": "2026-11-23",
+   "source_url": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
+   "source_name": "Michigan Secretary of State (STATE GENERAL, OFFICIAL; updated 2026-11-23)",
+   "note": "Open seat. Three minor-party candidates each won under 1%.",
+   "candidates": [
+    {"name": "Abdul El-Sayed", "party": "D", "votes": 2521908, "pct": 52.6, "winner": true, "id": "lawmaker-abdul-el-sayed"},
+    {"name": "Mike Rogers", "party": "R", "votes": 2180444, "pct": 45.4, "winner": false, "id": "lawmaker-mike-rogers-mi"},
+    {"name": "Lydia Christensen", "party": "L", "votes": 49699, "pct": 1, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-abdul-el-sayed", "outcome": "won", "pct": 52.6, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-mn-7",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Minnesota#District_7",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Minnesota",
+   "note": null,
+   "candidates": [
+    {"name": "Michelle Fischbach", "party": "R", "votes": 214691, "pct": 64.88, "winner": true, "id": "lawmaker-michelle-fischbach"},
+    {"name": "Erik Osberg", "party": "D", "votes": 115869, "pct": 35.02, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-michelle-fischbach", "outcome": "won", "pct": 64.88, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-mo-8",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Missouri#District_8",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Missouri",
+   "note": null,
+   "candidates": [
+    {"name": "Jason Smith", "party": "R", "votes": 151798, "pct": 67.66, "winner": true, "id": "lawmaker-jason-smith"},
+    {"name": "Chris Reichard", "party": "D", "votes": 65599, "pct": 29.24, "winner": false, "id": null},
+    {"name": "Rebecca Sharpe Lombard", "party": "other", "votes": 6967, "pct": 3.1, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-jason-smith", "outcome": "won", "pct": 67.66, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-mt-2",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Montana#District_2",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Montana",
+   "note": null,
+   "candidates": [
+    {"name": "Troy Downing", "party": "R", "votes": 128172, "pct": 58.1, "winner": true, "id": "lawmaker-troy-downing"},
+    {"name": "Brian Miller", "party": "D", "votes": 71179, "pct": 32.27, "winner": false, "id": null},
+    {"name": "Michael Eisenhauer", "party": "I", "votes": 17199, "pct": 7.8, "winner": false, "id": null},
+    {"name": "Patrick McCracken", "party": "other", "votes": 4046, "pct": 1.83, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-troy-downing", "outcome": "won", "pct": 58.1, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-nc-14",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-29",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_14",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in North Carolina",
+   "note": null,
+   "candidates": [
+    {"name": "LaKesha Womack", "party": "D", "votes": 147920, "pct": 51.14, "winner": true, "id": null},
+    {"name": "Tim Moore", "party": "R", "votes": 141353, "pct": 48.86, "winner": false, "id": "lawmaker-tim-moore"}
+   ],
+   "tracked": [
+    {"id": "lawmaker-tim-moore", "outcome": "lost", "pct": 48.86, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-nc-7",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-29",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_7",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in North Carolina",
+   "note": null,
+   "candidates": [
+    {"name": "David Rouzer", "party": "R", "votes": 160701, "pct": 49.87, "winner": true, "id": "lawmaker-david-rouzer"},
+    {"name": "Kim Hardy", "party": "D", "votes": 158391, "pct": 49.15, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-david-rouzer", "outcome": "won", "pct": 49.87, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ne-3",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Nebraska#District_3",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Nebraska",
+   "note": null,
+   "candidates": [
+    {"name": "Adrian Smith", "party": "R", "votes": 174552, "pct": 71.0, "winner": true, "id": "lawmaker-adrian-smith"},
+    {"name": "Becky Stille", "party": "D", "votes": 49109, "pct": 19.98, "winner": false, "id": null},
+    {"name": "Mark Cohen", "party": "I", "votes": 8117, "pct": 3.3, "winner": false, "id": null},
+    {"name": "David Else", "party": "other", "votes": 7161, "pct": 2.91, "winner": false, "id": null},
+    {"name": "Macey Budke", "party": "other", "votes": 6894, "pct": 2.8, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-adrian-smith", "outcome": "won", "pct": 71.0, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ne-sen",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-11-24",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Nebraska",
+   "source_name": "Wikipedia (state 2026 election page); totals cited to AP results (dated 2026-11-16)",
+   "note": null,
+   "candidates": [
+    {"name": "Pete Ricketts", "party": "R", "votes": 382171, "pct": 49.9, "winner": true, "id": "lawmaker-pete-ricketts"},
+    {"name": "Dan Osborn", "party": "I", "votes": 338509, "pct": 44.2, "winner": false, "id": "lawmaker-dan-osborn"},
+    {"name": "Robin Richards", "party": "other", "votes": 20027, "pct": 2.6, "winner": false, "id": null},
+    {"name": "Mike Marvin", "party": "other", "votes": 16727, "pct": 2.2, "winner": false, "id": null},
+    {"name": "Chuck Conboy", "party": "other", "votes": 9267, "pct": 1.2, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-dan-osborn", "outcome": "lost", "pct": 44.2, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-nh-sen",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-27",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Hampshire",
+   "source_name": "Wikipedia: 2026 United States Senate election in New Hampshire",
+   "note": null,
+   "candidates": [
+    {"name": "Chris Pappas", "party": "D", "votes": 356425, "pct": 55.87, "winner": true, "id": "lawmaker-chris-pappas"},
+    {"name": "John E. Sununu", "party": "R", "votes": 268682, "pct": 42.12, "winner": false, "id": "lawmaker-john-sununu"},
+    {"name": "Edmond J. LaPlante Jr.", "party": "other", "votes": 12081, "pct": 1.89, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-chris-pappas", "outcome": "won", "pct": 55.87, "note": null},
+    {"id": "lawmaker-john-sununu", "outcome": "lost", "pct": 42.12, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-nj-5",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Jersey#District_5",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in New Jersey",
+   "note": null,
+   "candidates": [
+    {"name": "Josh Gottheimer", "party": "D", "votes": 172794, "pct": 62.58, "winner": true, "id": "lawmaker-josh-gottheimer"},
+    {"name": "Sean Kirrane", "party": "R", "votes": 95039, "pct": 34.42, "winner": false, "id": null},
+    {"name": "Adam Rueda", "party": "other", "votes": 8287, "pct": 3.0, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-josh-gottheimer", "outcome": "won", "pct": 62.58, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-oh-sen",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-11-24",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_special_election_in_Ohio",
+   "source_name": "Wikipedia (state 2026 election page); totals cited to AP results (dated 2026-11-20)",
+   "note": null,
+   "candidates": [
+    {"name": "Sherrod Brown", "party": "D", "votes": 2323001, "pct": 50.1, "winner": true, "id": "lawmaker-sherrod-brown"},
+    {"name": "Jon Husted", "party": "R", "votes": 2090390, "pct": 45.1, "winner": false, "id": "lawmaker-jon-husted"},
+    {"name": "Bill Redpath", "party": "L", "votes": 129435, "pct": 2.8, "winner": false, "id": null},
+    {"name": "Greg Levy", "party": "I", "votes": 94857, "pct": 2, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-sherrod-brown", "outcome": "won", "pct": 50.1, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-ok-3",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-13",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Oklahoma#District_3",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Oklahoma",
+   "note": null,
+   "candidates": [
+    {"name": "Frank Lucas", "party": "R", "votes": 122181, "pct": 63.96, "winner": true, "id": "lawmaker-frank-lucas"},
+    {"name": "Suzie Byrd", "party": "D", "votes": 68832, "pct": 36.04, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-frank-lucas", "outcome": "won", "pct": 63.96, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-or-5",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-18",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Oregon#District_5",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Oregon",
+   "note": null,
+   "candidates": [
+    {"name": "Janelle Bynum", "party": "D", "votes": 197053, "pct": 53.92, "winner": true, "id": "lawmaker-janelle-bynum"},
+    {"name": "Patti Adair", "party": "R", "votes": 159953, "pct": 43.77, "winner": false, "id": null},
+    {"name": "Andrea Townsend", "party": "other", "votes": 8174, "pct": 2.24, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-janelle-bynum", "outcome": "won", "pct": 53.92, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-pa-15",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-25",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_15",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Pennsylvania",
+   "note": null,
+   "candidates": [
+    {"name": "Glenn Thompson", "party": "R", "votes": 171287, "pct": 63.7, "winner": true, "id": "lawmaker-glenn-thompson"},
+    {"name": "Ray Bilger", "party": "D", "votes": 97263, "pct": 36.17, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-glenn-thompson", "outcome": "won", "pct": 63.7, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-pa-2",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-25",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_2",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Pennsylvania",
+   "note": null,
+   "candidates": [
+    {"name": "Brendan Boyle", "party": "D", "votes": 150784, "pct": 80.68, "winner": true, "id": "lawmaker-brendan-boyle"},
+    {"name": "Jessica Arriaga", "party": "R", "votes": 35663, "pct": 19.08, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-brendan-boyle", "outcome": "won", "pct": 80.68, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-sc-4",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-30",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_South_Carolina#District_4",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in South Carolina",
+   "note": null,
+   "candidates": [
+    {"name": "William Timmons", "party": "R", "votes": 146944, "pct": 51.71, "winner": true, "id": "lawmaker-william-timmons"},
+    {"name": "Courtney McClain", "party": "D", "votes": 129742, "pct": 45.65, "winner": false, "id": null},
+    {"name": "Jessica Ethridge", "party": "other", "votes": 7215, "pct": 2.54, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-william-timmons", "outcome": "won", "pct": 51.71, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-tx-18",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_18",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Texas",
+   "note": null,
+   "candidates": [
+    {"name": "Christian Menefee", "party": "D", "votes": 193768, "pct": 86.04, "winner": true, "id": "lawmaker-christian-menefee"},
+    {"name": "Ronald Whitfield", "party": "R", "votes": 31438, "pct": 13.96, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-al-green", "outcome": "lost_primary", "pct": 30.7, "note": null},
+    {"id": "lawmaker-christian-menefee", "outcome": "won", "pct": 86.04, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-tx-22",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_22",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Texas",
+   "note": null,
+   "candidates": [
+    {"name": "Trever Nehls", "party": "R", "votes": 150579, "pct": 51.79, "winner": true, "id": "lawmaker-trever-nehls"},
+    {"name": "Marquette Greene-Scott", "party": "D", "votes": 140154, "pct": 48.21, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-trever-nehls", "outcome": "won", "pct": 51.79, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-tx-38",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_38",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Texas",
+   "note": null,
+   "candidates": [
+    {"name": "Jon Bonck", "party": "R", "votes": 157590, "pct": 51.52, "winner": true, "id": "lawmaker-jon-bonck"},
+    {"name": "Melissa McDonough", "party": "D", "votes": 144833, "pct": 47.35, "winner": false, "id": null},
+    {"name": "Alex McMenemy", "party": "other", "votes": 3455, "pct": 1.13, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-jon-bonck", "outcome": "won", "pct": 51.52, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-va-10",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Virginia#District_10",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Virginia",
+   "note": null,
+   "candidates": [
+    {"name": "Suhas Subramanyam", "party": "D", "votes": 207223, "pct": 61.65, "winner": true, "id": "lawmaker-suhas-subramanyam"},
+    {"name": "Dave Beckwith", "party": "R", "votes": 122089, "pct": 36.32, "winner": false, "id": null},
+    {"name": "Ahsen Malik", "party": "I", "votes": 6145, "pct": 1.85, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-suhas-subramanyam", "outcome": "won", "pct": 61.65, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-va-11",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Virginia#District_11",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Virginia",
+   "note": null,
+   "candidates": [
+    {"name": "James Walkinshaw", "party": "D", "votes": 256593, "pct": 74.34, "winner": true, "id": "lawmaker-james-walkinshaw"},
+    {"name": "Arthur Purves", "party": "R", "votes": 83080, "pct": 24.07, "winner": false, "id": null},
+    {"name": "Dianne Blais", "party": "other", "votes": 4377, "pct": 1.27, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-james-walkinshaw", "outcome": "won", "pct": 74.34, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-va-6",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-31",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Virginia#District_6",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Virginia",
+   "note": null,
+   "candidates": [
+    {"name": "Ben Cline", "party": "R", "votes": 177180, "pct": 55.02, "winner": true, "id": "lawmaker-ben-cline"},
+    {"name": "Beth Macy", "party": "D", "votes": 144195, "pct": 44.78, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-ben-cline", "outcome": "won", "pct": 55.02, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-wa-1",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-26",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_1",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Washington",
+   "note": null,
+   "candidates": [
+    {"name": "Suzan DelBene", "party": "D", "votes": 199779, "pct": 67.5, "winner": true, "id": "lawmaker-suzan-delbene"},
+    {"name": "Mary Silva", "party": "R", "votes": 95216, "pct": 32.17, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-suzan-delbene", "outcome": "won", "pct": 67.5, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-wa-8",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-26",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_8",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Washington",
+   "note": null,
+   "candidates": [
+    {"name": "Kim Schrier", "party": "D", "votes": 195458, "pct": 57.16, "winner": true, "id": "lawmaker-kim-schrier"},
+    {"name": "Spencer Meline", "party": "R", "votes": 145683, "pct": 42.6, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-kim-schrier", "outcome": "won", "pct": 57.16, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-wi-1",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-28",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Wisconsin#District_1",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Wisconsin",
+   "note": null,
+   "candidates": [
+    {"name": "Mitchell Berman", "party": "D", "votes": 158860, "pct": 51.89, "winner": true, "id": null},
+    {"name": "Bryan Steil", "party": "R", "votes": 146897, "pct": 47.99, "winner": false, "id": "lawmaker-bryan-steil"}
+   ],
+   "tracked": [
+    {"id": "lawmaker-bryan-steil", "outcome": "lost", "pct": 47.99, "note": null}
+   ]
+  },
+  {
+   "race": "race-2026-wi-5",
+   "on_ballot": true,
+   "status": "called",
+   "official": false,
+   "as_of": "2026-12-28",
+   "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Wisconsin#District_5",
+   "source_name": "Wikipedia: 2026 United States House of Representatives elections in Wisconsin",
+   "note": null,
+   "candidates": [
+    {"name": "Scott Fitzgerald", "party": "R", "votes": 220999, "pct": 59.0, "winner": true, "id": "lawmaker-scott-fitzgerald"},
+    {"name": "Andrew Beck", "party": "D", "votes": 153288, "pct": 40.92, "winner": false, "id": null}
+   ],
+   "tracked": [
+    {"id": "lawmaker-scott-fitzgerald", "outcome": "won", "pct": 59.0, "note": null}
+   ]
+  }
+ ],
+ "contests": {
+  "lawmaker-aaron-flint": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 50.1, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Montana#District_1", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 46.64, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Montana#District_1", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-abdul-el-sayed": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 48.45, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Michigan", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 52.56, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Michigan", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-adam-smith": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 47.1, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_9", "as_of": "2026-12-26"},
+   {"stage": "general", "date": "2026-11-03", "pct": 75.74, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_9", "as_of": "2026-12-26"}
+  ],
+  "lawmaker-adrian-boafo": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 32.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Maryland#District_5", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 70.72, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Maryland#District_5", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-adrian-smith": [
+   {"stage": "primary", "date": "2026-05-12", "pct": 64.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Nebraska#District_3", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 71.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Nebraska#District_3", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-aisha-wahab": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 38.28, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_14", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 57.56, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_14", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-al-green": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 44.2, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_18", "as_of": "2026-12-31"},
+   {"stage": "runoff", "date": "2026-05-26", "pct": 30.7, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_18", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-alex-bores": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 34.9, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_York#District_12", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-alexandra-mealer": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 35.8, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_9", "as_of": "2026-12-31"},
+   {"stage": "runoff", "date": "2026-05-26", "pct": 68.3, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_9", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 42.45, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_9", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-amanda-mckinney": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 34.8, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_4", "as_of": "2026-12-26"},
+   {"stage": "general", "date": "2026-11-03", "pct": 53.51, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_4", "as_of": "2026-12-26"}
+  ],
+  "lawmaker-amerish-bera": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 34.26, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_3", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.81, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_3", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-andy-barr": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 60.5, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Kentucky", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 54.99, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Kentucky", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-angela-gonzales-torres": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 30.7, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_34", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 62.2, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_34", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-april-mcclain-delaney": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 44.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Maryland#District_6", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 59.32, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Maryland#District_6", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-ashley-hinson": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 74.02, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Iowa", "as_of": "2026-12-20"},
+   {"stage": "general", "date": "2026-11-03", "pct": 46.3, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Iowa", "as_of": "2026-12-20"}
+  ],
+  "lawmaker-ashley-moody": [
+   {"stage": "primary", "date": "2026-08-18", "pct": 79.56, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_special_election_in_Florida", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 50.86, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_special_election_in_Florida", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-august-pfluger": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_11", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 59.47, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_11", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-austin-scott": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_8", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 60.4, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_8", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-barry-moore": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 39.2, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Alabama", "as_of": "2026-12-29"},
+   {"stage": "runoff", "date": "2026-06-16", "pct": 55.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Alabama", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 54.68, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Alabama", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-ben-cline": [
+   {"stage": "general", "date": "2026-11-03", "pct": 55.02, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Virginia#District_6", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-ben-mcadams": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 51.9, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Utah#District_1", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 70.45, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Utah#District_1", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-ben-ray-lujan": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 84.17, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Mexico", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 63.27, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Mexico", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-bill-hagerty": [
+   {"stage": "primary", "date": "2026-08-06", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Tennessee", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 55.07, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Tennessee", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-bill-huizenga": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 85.13, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_4", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 48.34, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_4", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-blake-moore": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 56.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Utah#District_2", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 49.72, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Utah#District_2", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-bob-brooks": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 41.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_7", "as_of": "2026-12-25"},
+   {"stage": "general", "date": "2026-11-03", "pct": 56.16, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_7", "as_of": "2026-12-25"}
+  ],
+  "lawmaker-bob-onder": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 66.3, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Missouri#District_3", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 52.85, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Missouri#District_3", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-brad-knott": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 89.9, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_13", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 48.04, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_13", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-brendan-boyle": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_2", "as_of": "2026-12-25"},
+   {"stage": "general", "date": "2026-11-03", "pct": 80.68, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_2", "as_of": "2026-12-25"}
+  ],
+  "lawmaker-brett-guthrie": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 85.4, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Kentucky#District_2", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 62.81, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Kentucky#District_2", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-brian-jack": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_3", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.6, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_3", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-brian-mast": [
+   {"stage": "general", "date": "2026-11-03", "pct": 53.88, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_21", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-brian-poindexter": [
+   {"stage": "primary", "date": "2026-05-05", "pct": 37.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Ohio#District_7", "as_of": "2026-12-24"},
+   {"stage": "general", "date": "2026-11-03", "pct": 54.96, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Ohio#District_7", "as_of": "2026-12-24"}
+  ],
+  "lawmaker-briscoe-cain": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 31.2, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_9", "as_of": "2026-12-31"},
+   {"stage": "runoff", "date": "2026-05-26", "pct": 31.7, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_9", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-bryan-steil": [
+   {"stage": "primary", "date": "2026-08-11", "pct": 99.6, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Wisconsin#District_1", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 47.99, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Wisconsin#District_1", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-carlos-de-la-cruz": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 26.8, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_35", "as_of": "2026-12-31"},
+   {"stage": "runoff", "date": "2026-05-26", "pct": 57.6, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_35", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 44.51, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_35", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-celeste-maloy": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 65.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Utah#District_3", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 56.37, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Utah#District_3", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-chris-coons": [
+   {"stage": "primary", "date": "2026-09-15", "pct": 77.99, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Delaware", "as_of": "2026-12-13"},
+   {"stage": "general", "date": "2026-11-03", "pct": 63.35, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Delaware", "as_of": "2026-12-13"}
+  ],
+  "lawmaker-chris-gober": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 51.2, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_10", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 53.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_10", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-chris-mcgowan": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Iowa#District_4", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.97, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Iowa#District_4", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-chris-pappas": [
+   {"stage": "primary", "date": "2026-09-08", "pct": 65.05, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Hampshire", "as_of": "2026-12-27"},
+   {"stage": "general", "date": "2026-11-03", "pct": 55.87, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Hampshire", "as_of": "2026-12-27"}
+  ],
+  "lawmaker-christian-menefee": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 46.0, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_18", "as_of": "2026-12-31"},
+   {"stage": "runoff", "date": "2026-05-26", "pct": 69.3, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_18", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 86.04, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_18", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-cindy-hyde-smith": [
+   {"stage": "primary", "date": "2026-03-10", "pct": 80.82, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Mississippi", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 48.54, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Mississippi", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-clay-fuller": [
+   {"stage": "special", "date": "2026-04-07", "pct": 55.89, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_Georgia%27s_14th_congressional_district_special_election", "as_of": "2026-12-22"},
+   {"stage": "primary", "date": "2026-05-19", "pct": 81.3, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_14", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.76, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_14", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-colin-allred": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 44.0, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_33", "as_of": "2026-12-31"},
+   {"stage": "runoff", "date": "2026-05-26", "pct": 54.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_33", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 78.56, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_33", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-connie-chan": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 29.7, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_11", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 46.7, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_11", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-dan-koh": [
+   {"stage": "primary", "date": "2026-09-01", "pct": 40.9, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Massachusetts#District_6", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 63.39, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Massachusetts#District_6", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-dan-osborn": [
+   {"stage": "general", "date": "2026-11-03", "pct": 44.15, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Nebraska", "as_of": "2026-12-25"}
+  ],
+  "lawmaker-daniel-franzese": [
+   {"stage": "primary", "date": "2026-08-18", "pct": 25.6, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_25", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-darin-lahood": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_16", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.64, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_16", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-darline-graham": [
+   {"stage": "primary", "date": "2026-08-11", "pct": 32.75, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_South_Carolina", "as_of": "2026-12-31"},
+   {"stage": "special", "date": "2026-08-25", "pct": 52.45, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_South_Carolina", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 46.64, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_South_Carolina", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-dave-min": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 45.45, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_47", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.59, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_47", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-david-rouzer": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 80.5, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_7", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 49.87, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_7", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-david-scott": [
+   {"stage": "primary", "date": "2026-05-19", "pct": null, "result": "died", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_13", "as_of": "2026-12-31", "note": "Died in April 2026, before the primary."}
+  ],
+  "lawmaker-derek-tran": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 53.76, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_45", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 61.02, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_45", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-derrick-van-orden": [
+   {"stage": "primary", "date": "2026-08-11", "pct": 99.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Wisconsin#District_3", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 45.77, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Wisconsin#District_3", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-don-davis": [
+   {"stage": "general", "date": "2026-11-03", "pct": 50.14, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_1", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-donavan-mckinney": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 51.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_13", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 76.52, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_13", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-emilia-sykes": [
+   {"stage": "primary", "date": "2026-05-05", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Ohio#District_13", "as_of": "2026-12-24"},
+   {"stage": "general", "date": "2026-11-03", "pct": 60.18, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Ohio#District_13", "as_of": "2026-12-24"}
+  ],
+  "lawmaker-erin-houchin": [
+   {"stage": "primary", "date": "2026-05-05", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Indiana#District_9", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 54.06, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Indiana#District_9", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-frank-lucas": [
+   {"stage": "primary", "date": "2026-06-16", "pct": 70.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Oklahoma#District_3", "as_of": "2026-12-13"},
+   {"stage": "general", "date": "2026-11-03", "pct": 63.96, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Oklahoma#District_3", "as_of": "2026-12-13"}
+  ],
+  "lawmaker-frank-pallone": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 65.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Jersey#District_6", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 69.66, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Jersey#District_6", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-french-hill": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 76.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arkansas#District_2", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 50.81, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arkansas#District_2", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-gabe-evans": [
+   {"stage": "primary", "date": "2026-06-30", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Colorado#District_8", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 40.6, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Colorado#District_8", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-gabe-vasquez": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Mexico#District_2", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.76, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Mexico#District_2", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-george-whitesides": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 40.63, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_27", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 64.22, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_27", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-glenn-thompson": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_15", "as_of": "2026-12-25"},
+   {"stage": "general", "date": "2026-11-03", "pct": 63.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_15", "as_of": "2026-12-25"}
+  ],
+  "lawmaker-graham-platner": [
+   {"stage": "primary", "date": "2026-06-09", "pct": 72.13, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Maine", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": null, "result": "withdrew", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Maine", "as_of": "2026-12-28", "note": "Won the primary, then left the race on July 10."}
+  ],
+  "lawmaker-greg-stanton": [
+   {"stage": "primary", "date": "2026-07-21", "pct": 62.3, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arizona#District_4", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 62.42, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arizona#District_4", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-gregory-meeks": [
+   {"stage": "general", "date": "2026-11-03", "pct": 80.64, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_York#District_5", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-gus-bilirakis": [
+   {"stage": "general", "date": "2026-11-03", "pct": 52.73, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_12", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-guy-reschenthaler": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_14", "as_of": "2026-12-25"},
+   {"stage": "general", "date": "2026-11-03", "pct": 57.38, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_14", "as_of": "2026-12-25"}
+  ],
+  "lawmaker-harriet-hageman": [
+   {"stage": "primary", "date": "2026-08-18", "pct": 64.9, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Wyoming", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 64.88, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Wyoming", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-harry-dunn": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 14.0, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Maryland#District_5", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-henry-cuellar": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 58.1, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_28", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 65.76, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_28", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-herb-conaway": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Jersey#District_3", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 62.89, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Jersey#District_3", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-hilda-solis": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 47.62, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_38", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 67.46, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_38", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-hillary-scholten": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_3", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 57.17, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_3", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-houston-gaines": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 66.9, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_10", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 53.63, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_10", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-jace-yarbrough": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 49.0, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_32", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.44, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_32", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-jack-reed": [
+   {"stage": "primary", "date": "2026-09-09", "pct": 76.82, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Rhode_Island", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 66.78, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Rhode_Island", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-jacqui-irwin": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 41.29, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_26", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 63.49, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_26", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-jake-auchincloss": [
+   {"stage": "primary", "date": "2026-09-01", "pct": 73.1, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Massachusetts#District_4", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 66.5, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Massachusetts#District_4", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-james-baird": [
+   {"stage": "primary", "date": "2026-05-05", "pct": 60.5, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Indiana#District_4", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 54.18, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Indiana#District_4", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-james-walkinshaw": [
+   {"stage": "special", "date": "2025-06-28", "pct": 59.67, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2025_Virginia%27s_11th_congressional_district_special_election", "as_of": "2026-12-17"},
+   {"stage": "general", "date": "2026-11-03", "pct": 74.34, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Virginia#District_11", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-janelle-bynum": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 82.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Oregon#District_5", "as_of": "2026-12-18"},
+   {"stage": "general", "date": "2026-11-03", "pct": 53.92, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Oregon#District_5", "as_of": "2026-12-18"}
+  ],
+  "lawmaker-jared-moskowitz": [
+   {"stage": "primary", "date": "2026-08-18", "pct": 63.5, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_25", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.28, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_25", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-jasmine-clark": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 56.1, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_13", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 79.81, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_13", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-jason-smith": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 86.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Missouri#District_8", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 67.66, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Missouri#District_8", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-jay-obernolte": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 57.08, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_23", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 50.67, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_23", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-jeremy-moss": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 49.85, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_11", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 60.87, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_11", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-jerry-carl": [
+   {"stage": "primary", "date": "2026-08-11", "pct": 74.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Alabama#District_1", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.9, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Alabama#District_1", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-jesse-jackson-jr": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 28.9, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_2", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-jessica-steinmann": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 68.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_8", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 53.17, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_8", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-jim-himes": [
+   {"stage": "general", "date": "2026-11-03", "pct": 65.58, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Connecticut#District_4", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-jim-kingston": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 52.4, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_1", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.4, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_1", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-jim-risch": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 67.26, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Idaho", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 56.5, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Idaho", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-jimmy-gomez": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 45.99, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_34", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 37.8, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_34", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-jimmy-panetta": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 58.43, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_19", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 72.06, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_19", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-jimmy-patronis-jr": [
+   {"stage": "special", "date": "2025-04-01", "pct": 56.86, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2025_Florida%27s_1st_congressional_district_special_election", "as_of": "2026-10-28"},
+   {"stage": "primary", "date": "2026-08-18", "pct": 71.1, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_1", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 62.51, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_1", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-joe-morelle": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 63.3, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_York#District_25", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 63.22, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_York#District_25", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-john-cowan": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 42.6, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_11", "as_of": "2026-12-31"},
+   {"stage": "runoff", "date": "2026-06-16", "pct": 65.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_11", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 55.32, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_11", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-john-joyce": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_13", "as_of": "2026-12-25"},
+   {"stage": "general", "date": "2026-11-03", "pct": 67.35, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_13", "as_of": "2026-12-25"}
+  ],
+  "lawmaker-john-sununu": [
+   {"stage": "primary", "date": "2026-09-08", "pct": 68.37, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Hampshire", "as_of": "2026-12-27"},
+   {"stage": "general", "date": "2026-11-03", "pct": 42.12, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Hampshire", "as_of": "2026-12-27"}
+  ],
+  "lawmaker-johnny-garrett": [
+   {"stage": "primary", "date": "2026-08-06", "pct": 43.63, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Tennessee#District_6", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 50.76, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Tennessee#District_6", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-jon-bonck": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 46.8, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_38", "as_of": "2026-12-31"},
+   {"stage": "runoff", "date": "2026-05-26", "pct": 64.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_38", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.52, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_38", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-jon-husted": [
+   {"stage": "primary", "date": "2026-05-05", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_special_election_in_Ohio", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 44.9, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_special_election_in_Ohio", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-jonathan-jackson": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_1", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 72.54, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_1", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-josh-gottheimer": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Jersey#District_5", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 62.58, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Jersey#District_5", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-juan-ciscomani": [
+   {"stage": "primary", "date": "2026-07-21", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arizona#District_6", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 44.85, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arizona#District_6", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-julia-letlow": [
+   {"stage": "primary", "date": "2026-05-16", "pct": 44.84, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Louisiana", "as_of": "2026-12-23"},
+   {"stage": "runoff", "date": "2026-06-27", "pct": 56.86, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Louisiana", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 50.9, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Louisiana", "as_of": "2026-11-24"}
+  ],
+  "lawmaker-juliana-stratton": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 40.39, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Illinois", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 62.07, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Illinois", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-katherine-clark": [
+   {"stage": "primary", "date": "2026-09-01", "pct": 73.6, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Massachusetts#District_5", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 97.78, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Massachusetts#District_5", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-kevin-hern": [
+   {"stage": "primary", "date": "2026-06-16", "pct": 69.76, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Oklahoma", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 57.2, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Oklahoma", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-kevin-mullin": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 65.03, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_15", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 79.96, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_15", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-kim-schrier": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 53.7, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_8", "as_of": "2026-12-26"},
+   {"stage": "general", "date": "2026-11-03", "pct": 57.16, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_8", "as_of": "2026-12-26"}
+  ],
+  "lawmaker-kristen-mcdonald-rivet": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_8", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 55.52, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_8", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-kurt-alme": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 76.14, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Montana", "as_of": "2026-12-24"},
+   {"stage": "general", "date": "2026-11-03", "pct": 48.15, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Montana", "as_of": "2026-12-24"}
+  ],
+  "lawmaker-la-shawn-ford": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 23.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_7", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 89.32, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_7", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-lance-gooden": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_5", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.47, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_5", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-lateefah-simon": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 84.24, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_12", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 80.41, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_12", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-laurel-lee": [
+   {"stage": "general", "date": "2026-11-03", "pct": 54.28, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_15", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-laurie-buckhout": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 39.5, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_1", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 46.7, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_1", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-lindsey-graham": [
+   {"stage": "primary", "date": "2026-06-09", "pct": 56.78, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_South_Carolina", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-lisa-mcclain": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_9", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 62.64, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_9", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-lois-frankel": [
+   {"stage": "primary", "date": "2026-08-18", "pct": 74.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_23", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 65.66, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_23", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-lou-correa": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 51.94, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_46", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 71.56, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_46", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-lucy-mcbath": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_6", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 80.89, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_6", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-manny-rutinel": [
+   {"stage": "primary", "date": "2026-06-30", "pct": 62.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Colorado#District_8", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 55.51, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Colorado#District_8", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-marcy-kaptur": [
+   {"stage": "primary", "date": "2026-05-05", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Ohio#District_9", "as_of": "2026-12-24"},
+   {"stage": "general", "date": "2026-11-03", "pct": 53.23, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Ohio#District_9", "as_of": "2026-12-24"}
+  ],
+  "lawmaker-marilyn-strickland": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 47.3, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_10", "as_of": "2026-12-26"},
+   {"stage": "general", "date": "2026-11-03", "pct": 64.02, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_10", "as_of": "2026-12-26"}
+  ],
+  "lawmaker-mark-warner": [
+   {"stage": "general", "date": "2026-11-03", "pct": 61.6, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Virginia", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-melissa-bean": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 31.6, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_8", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 64.41, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_8", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-michael-baumgartner": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 47.4, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_5", "as_of": "2026-12-26"},
+   {"stage": "general", "date": "2026-11-03", "pct": 52.12, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_5", "as_of": "2026-12-26"}
+  ],
+  "lawmaker-michelle-fischbach": [
+   {"stage": "primary", "date": "2026-08-11", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Minnesota#District_7", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 64.88, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Minnesota#District_7", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-mike-haridopolos": [
+   {"stage": "general", "date": "2026-11-03", "pct": 53.16, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_8", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-mike-mcguire": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 41.76, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_1", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.98, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_1", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-mike-rogers": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 83.2, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Alabama#District_3", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 63.83, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Alabama#District_3", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-mike-rogers-mi": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Michigan", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 45.44, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Michigan", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-mike-rounds": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 75.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_South_Dakota", "as_of": "2026-12-19"},
+   {"stage": "general", "date": "2026-11-03", "pct": 60.5, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_South_Dakota", "as_of": "2026-12-19"}
+  ],
+  "lawmaker-nathaniel-moran": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_1", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 69.03, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_1", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-nick-begich": [
+   {"stage": "primary", "date": "2026-08-18", "pct": 44.62, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_election_in_Alaska", "as_of": "2026-12-24"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.35, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_election_in_Alaska", "as_of": "2026-12-24", "note": "Final round of ranked-choice counting; 47.5% of first choices."}
+  ],
+  "lawmaker-nikki-budzinski": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 75.1, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_13", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 62.95, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_13", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-oliver-gilbert-iii": [
+   {"stage": "primary", "date": "2026-08-18", "pct": 34.3, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_24", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 80.65, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_24", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-pat-harrigan": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 87.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_10", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 49.63, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_10", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-pete-aguilar": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 53.54, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_33", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 69.07, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_33", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-pete-ricketts": [
+   {"stage": "primary", "date": "2026-05-12", "pct": 81.47, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Nebraska", "as_of": "2026-12-25"},
+   {"stage": "general", "date": "2026-11-03", "pct": 49.84, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Nebraska", "as_of": "2026-12-25"}
+  ],
+  "lawmaker-quincy-bareebe": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 17.3, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Maryland#District_5", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-raja-krishnamoorthi": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 32.71, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Illinois", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-randy-fine": [
+   {"stage": "special", "date": "2025-04-01", "pct": 56.68, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2025_Florida%27s_6th_congressional_district_special_election", "as_of": "2026-12-11"},
+   {"stage": "primary", "date": "2026-08-18", "pct": 57.6, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_6", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.93, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_6", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-raul-ruiz": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 60.01, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_25", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 66.15, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_25", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-rhett-marques": [
+   {"stage": "primary", "date": "2026-08-11", "pct": 50.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Alabama#District_2", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 46.14, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Alabama#District_2", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-rich-mccormick": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_7", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 56.18, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Georgia#District_7", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-richard-hudson": [
+   {"stage": "general", "date": "2026-11-03", "pct": 48.85, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_9", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-rick-crawford": [
+   {"stage": "general", "date": "2026-11-03", "pct": 65.41, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arkansas#District_1", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-ritchie-torres": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 71.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_York#District_15", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 76.71, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_York#District_15", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-rob-bresnahan": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_8", "as_of": "2026-12-25"},
+   {"stage": "general", "date": "2026-11-03", "pct": 45.43, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Pennsylvania#District_8", "as_of": "2026-12-25"}
+  ],
+  "lawmaker-rob-menendez": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 68.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Jersey#District_8", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 88.58, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_Jersey#District_8", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-rob-wittman": [
+   {"stage": "general", "date": "2026-11-03", "pct": 48.41, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Virginia#District_1", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-robert-peters": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 12.4, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Illinois#District_2", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-robin-kelly": [
+   {"stage": "primary", "date": "2026-03-17", "pct": 18.28, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Illinois", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-roger-marshall": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 79.9, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Kansas", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 45.8, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Kansas", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-rudy-yakym": [
+   {"stage": "primary", "date": "2026-05-05", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Indiana#District_2", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.2, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Indiana#District_2", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-russell-fry": [
+   {"stage": "general", "date": "2026-11-03", "pct": 56.71, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_South_Carolina#District_7", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-saikat-chakrabarti": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 17.87, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_11", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-sam-liccardo": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 75.61, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_16", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 77.99, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_16", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-scott-fitzgerald": [
+   {"stage": "primary", "date": "2026-08-11", "pct": 99.74, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Wisconsin#District_5", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 59.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Wisconsin#District_5", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-scott-franklin": [
+   {"stage": "general", "date": "2026-11-03", "pct": 50.33, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_18", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-scott-singer": [
+   {"stage": "primary", "date": "2026-08-18", "pct": 31.4, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_25", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 46.62, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_25", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-scott-wiener": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 40.71, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_11", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 53.3, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_11", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-shelley-moore-capito": [
+   {"stage": "primary", "date": "2026-05-12", "pct": 66.49, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_West_Virginia", "as_of": "2026-12-27"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.28, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_West_Virginia", "as_of": "2026-12-27"}
+  ],
+  "lawmaker-sherrod-brown": [
+   {"stage": "primary", "date": "2026-05-05", "pct": 89.4, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_special_election_in_Ohio", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 50.24, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_special_election_in_Ohio", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-shri-thanedar": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 47.91, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_13", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-steven-horsford": [
+   {"stage": "general", "date": "2026-11-03", "pct": 60.47, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Nevada#District_4", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-suhas-subramanyam": [
+   {"stage": "general", "date": "2026-11-03", "pct": 61.65, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Virginia#District_10", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-susan-collins": [
+   {"stage": "primary", "date": "2026-06-09", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Maine", "as_of": "2026-12-28"},
+   {"stage": "general", "date": "2026-11-03", "pct": 47.11, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Maine", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-suzan-delbene": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 53.0, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_1", "as_of": "2026-12-26"},
+   {"stage": "general", "date": "2026-11-03", "pct": 67.5, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Washington#District_1", "as_of": "2026-12-26"}
+  ],
+  "lawmaker-sydney-gruters": [
+   {"stage": "primary", "date": "2026-08-18", "pct": 63.4, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_16", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.2, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Florida#District_16", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-ted-lieu": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 60.94, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_36", "as_of": "2026-12-23"},
+   {"stage": "general", "date": "2026-11-03", "pct": 73.04, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_27%E2%80%9352)#District_36", "as_of": "2026-12-23"}
+  ],
+  "lawmaker-terri-sewell": [
+   {"stage": "general", "date": "2026-11-03", "pct": 69.47, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Alabama#District_7", "as_of": "2026-12-28"}
+  ],
+  "lawmaker-thomas-feely": [
+   {"stage": "primary", "date": "2026-07-21", "pct": 49.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arizona#District_1", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 45.43, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Arizona#District_1", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-tim-moore": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 83.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_14", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 48.86, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_14", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-tom-barrett": [
+   {"stage": "primary", "date": "2026-08-04", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_7", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 47.7, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Michigan#District_7", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-tom-cotton": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 81.6, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Arkansas", "as_of": "2026-12-25"},
+   {"stage": "general", "date": "2026-11-03", "pct": 54.21, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Arkansas", "as_of": "2026-12-25"}
+  ],
+  "lawmaker-tom-emmer": [
+   {"stage": "primary", "date": "2026-08-11", "pct": 80.9, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Minnesota#District_6", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 55.72, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Minnesota#District_6", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-tom-sell": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 40.4, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_19", "as_of": "2026-12-31"},
+   {"stage": "runoff", "date": "2026-05-26", "pct": 64.3, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_19", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 69.44, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_19", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-trever-nehls": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 75.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_22", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.79, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_22", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-troy-balderson": [
+   {"stage": "primary", "date": "2026-05-05", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Ohio#District_12", "as_of": "2026-12-24"},
+   {"stage": "general", "date": "2026-11-03", "pct": 59.26, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Ohio#District_12", "as_of": "2026-12-24"}
+  ],
+  "lawmaker-troy-carter": [
+   {"stage": "general", "date": "2026-11-03", "pct": 79.91, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Louisiana#District_2", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-troy-downing": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Montana#District_2", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 58.1, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Montana#District_2", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-val-hoyle": [
+   {"stage": "primary", "date": "2026-05-19", "pct": 75.2, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Oregon#District_4", "as_of": "2026-12-18"},
+   {"stage": "general", "date": "2026-11-03", "pct": 53.63, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Oregon#District_4", "as_of": "2026-12-18"}
+  ],
+  "lawmaker-valerie-foushee": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 49.2, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_4", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 79.14, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_North_Carolina#District_4", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-vicente-gonzalez": [
+   {"stage": "primary", "date": "2026-03-03", "pct": 62.7, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_34", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 55.61, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Texas#District_34", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-william-timmons": [
+   {"stage": "primary", "date": "2026-06-09", "pct": 65.8, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_South_Carolina#District_4", "as_of": "2026-12-30"},
+   {"stage": "general", "date": "2026-11-03", "pct": 51.71, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_South_Carolina#District_4", "as_of": "2026-12-30"}
+  ],
+  "lawmaker-yvette-clarke": [
+   {"stage": "primary", "date": "2026-06-23", "pct": 68.4, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_York#District_9", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 82.15, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_New_York#District_9", "as_of": "2026-12-31"}
+  ],
+  "lawmaker-zach-nunn": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 100.0, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Iowa#District_3", "as_of": "2026-12-29"},
+   {"stage": "general", "date": "2026-11-03", "pct": 46.24, "result": "lost", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Iowa#District_3", "as_of": "2026-12-29"}
+  ],
+  "lawmaker-zoe-lofgren": [
+   {"stage": "primary", "date": "2026-06-02", "pct": 54.86, "result": "advanced", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_18", "as_of": "2026-12-31"},
+   {"stage": "general", "date": "2026-11-03", "pct": 73.1, "result": "won", "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_California_(districts_1%E2%80%9326)#District_18", "as_of": "2026-12-31"}
+  ]
+ }
+}

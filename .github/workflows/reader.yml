@@ -1,0 +1,119 @@
+# Reads the news (publishers' feeds in config/feeds.json, then GDELT), Bluesky, and company blogs through the day, then labels newly approved quotes. New quotes wait as
+# "pending" until a person approves them on the review screen; nothing here publishes one.
+#
+# Each run reads for NEWS_BUDGET_MIN minutes and saves its place, and the next picks up there. To read for more or less of
+# the day, change that number or the schedule. One run at a time: a run that comes due early waits for the one before it.
+#
+# Almost all of the time goes to the model reading articles on the runner, so the database sleeps through most of a run.
+# That matters: Neon's free plan stops the database for the rest of the month after 100 compute hours (docs/deploy.md).
+name: reader
+
+on:
+  schedule:
+    - cron: "37 1,7,13,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reader
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: web
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+      NEWS_BUDGET_MIN: "180"
+      ANALYZE_BUDGET_MIN: "45"
+      OLLAMA_HOST: http://localhost:11434
+      LLM_BASE_URL: http://localhost:11434/v1
+    services:
+      # The same open model as on the Mac (qwen2.5:7b-instruct), on the runner's CPU. No key, no cost, and labels keyed
+      # by the same model name as the ones made locally.
+      ollama:
+        image: ollama/ollama:latest
+        ports: ["11434:11434"]
+        env:
+          OLLAMA_CONTEXT_LENGTH: "8192"   # a full article plus the target list is about 7,000 tokens; the default is 4,096
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Note the start time
+        id: start
+        run: echo "at=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+
+      # The place in the news rotation, the articles already read, and the model's answers. The first run starts from the
+      # nightly job's copy, which held these until this workflow took over.
+      - name: Restore reading state
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache
+          key: reader-state-${{ github.run_id }}
+          restore-keys: |
+            reader-state-
+            nightly-state-
+
+      - name: Load the model
+        id: model
+        timeout-minutes: 10
+        working-directory: .
+        run: |
+          curl -sf http://localhost:11434/api/pull -d '{"model":"qwen2.5:7b-instruct","stream":false}'
+
+      - name: Bluesky and blogs
+        id: posts
+        continue-on-error: true
+        timeout-minutes: 60
+        run: pnpm exec tsx scripts/importers/social.ts && pnpm exec tsx scripts/importers/blogs.ts
+
+      - name: News
+        id: news
+        continue-on-error: true
+        timeout-minutes: 200
+        run: pnpm exec tsx scripts/importers/news.ts --timespan=7d
+
+      # Refreshes the site itself when it labels anything.
+      - name: Label newly approved quotes
+        id: label
+        continue-on-error: true
+        timeout-minutes: 50
+        run: pnpm run analyze
+
+      - name: Save reading state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache
+          key: reader-state-${{ github.run_id }}
+
+      - name: Report failures
+        if: always()
+        timeout-minutes: 5
+        env:
+          SINCE: ${{ steps.start.outputs.at }}
+          STEPS: >-
+            model=${{ steps.model.outcome }} posts=${{ steps.posts.outcome }} news=${{ steps.news.outcome }}
+            label=${{ steps.label.outcome }}
+          ONLY: news,social,blogs
+        run: pnpm exec tsx scripts/run-report.ts

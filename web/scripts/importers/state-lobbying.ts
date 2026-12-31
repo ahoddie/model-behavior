@@ -66,6 +66,16 @@ async function caImport(actors: { id: string; name: string; external_ids: any }[
 async function nyImport(actors: { id: string; name: string; external_ids: any }[]) {
   const ds = process.env.NY_LOBBY_DATASET || "8bmh-tuz3";
   let added = 0;
+  // One question first: when New York last changed the file. Unchanged since the last good run means there is nothing to
+  // search for, except for groups added since. --force searches anyway.
+  const meta = await politeFetch(`https://data.ny.gov/api/views/${ds}.json`);
+  const changed = meta.ok ? Number(((await meta.json()) as any).rowsUpdatedAt) * 1000 : NaN;
+  const [last] = await q<{ at: Date | null }>(`SELECT max(started_at) AS at FROM import_runs WHERE importer='state-lobbying' AND ok`);
+  if (changed && last?.at && changed < +new Date(last.at) && !process.argv.includes("--force")) {
+    const fresh = new Set((await q<{ id: string }>(`SELECT id FROM nodes WHERE created_at > $1`, [last.at])).map((r) => r.id));
+    actors = actors.filter((a) => fresh.has(a.id));
+    console.log(`ny: unchanged since ${new Date(changed).toISOString().slice(0, 10)}; searching for ${actors.length} new groups`);
+  }
   for (const a of actors) {
     const name = [a.external_ids?.ny_lobby_name ?? a.name].flat()[0].toUpperCase().replace(/'/g, "''");
     const url = `https://data.ny.gov/resource/${ds}.json?$where=${encodeURIComponent(`upper(client_name) like '%${name}%'`)}&$limit=500`;

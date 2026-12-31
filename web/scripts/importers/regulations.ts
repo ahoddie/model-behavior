@@ -18,6 +18,9 @@ const BUDGET_MS = Number(process.env.REGULATIONS_BUDGET_MIN ?? 0) * 60_000;
 const cursorFile = join(REPO, "data/cache/regulations-cursor.json");
 const saveCursor = (next: string) => { mkdirSync(join(REPO, "data/cache"), { recursive: true }); writeFileSync(cursorFile, JSON.stringify({ next, at: new Date().toISOString() })); };
 
+// Comments already read, kept or not. Reading one costs a request out of a small daily cap, and a comment never changes hands.
+const readFile_ = join(REPO, "data/cache/regulations-read.json");
+
 export async function run() {
   const runId = await startRun("regulations");
   let added = 0;
@@ -26,6 +29,10 @@ export async function run() {
     const from: string = existsSync(cursorFile) ? JSON.parse(readFileSync(cursorFile, "utf8")).next ?? "" : "";
     const start = Math.max(0, all.findIndex((o) => o.id >= from));
     const orgs = [...all.slice(start), ...all.slice(0, start)];
+    const read = new Set<string>([...(existsSync(readFile_) ? JSON.parse(readFileSync(readFile_, "utf8")) as string[] : []),
+      ...(await q<{ k: string }>(`SELECT node_id || '|' || filing_id AS k FROM filings WHERE filing_type='docket comment' AND filing_id IS NOT NULL`)).map((r) => r.k)]);
+    const saveRead = () => { mkdirSync(join(REPO, "data/cache"), { recursive: true }); writeFileSync(readFile_, JSON.stringify([...read])); };
+    let searched = 0, opened = 0;
     const t0 = Date.now();
     let stopped = false;
     for (const o of orgs) {
@@ -38,13 +45,16 @@ export async function run() {
       // With a real key, a 429 also ends the run; either way the next run starts again at this org.
       if (res.status === 429) { console.log(`regulations: rate limit reached at ${o.name}; ${added} added; stopping (resumes here next run)`); stopped = true; break; }
       if (!res.ok) { console.warn(`regulations ${res.status} ${o.name}`); await pause(); continue; }
+      searched++;
       const j: any = await res.json();
       for (const c of j.data ?? []) {
+        if (read.has(`${o.id}|${c.id}`)) continue;
         const dres = await politeFetch(`https://api.regulations.gov/v4/comments/${c.id}?api_key=${KEY}`);
         await pause();
         if (dres.status === 429) { stopped = true; break; }
         if (!dres.ok) continue;
         const a = (await dres.json()).data?.attributes ?? {};
+        opened++; read.add(`${o.id}|${c.id}`);
         const who = `${a.organization ?? ""} ${a.firstName ?? ""} ${a.lastName ?? ""} ${a.title ?? ""}`;
         if (!who.toLowerCase().includes(o.name.toLowerCase())) continue; // submitter must be this org
         const url = `https://www.regulations.gov/comment/${c.id}`;
@@ -54,11 +64,12 @@ export async function run() {
         await insertFeed({ node: o.id, date, kind: "docket comment", summary: `Filed a comment on docket ${a.docketId}: ${strip(a.title ?? "")}.`.slice(0, 300),
           url, platform: "regulations.gov", issues: [] }, "importer:regulations", "pending");
       }
+      saveRead();
       if (stopped) { console.log(`regulations: rate limit reached in ${o.name}'s comments; ${added} added; resumes here next run`); break; }
       await pause();
     }
     if (!stopped) saveCursor(""); // a full pass: start from the top next time
-    await endRun(runId, true, added);
+    await endRun(runId, true, added, `${searched} of ${all.length} groups searched, ${opened} new comments opened${stopped ? "; stopped at the daily limit or time budget, resumes there" : ""}`);
   } catch (e) { await endRun(runId, false, added, String(e)); throw e; }
   return added;
 }

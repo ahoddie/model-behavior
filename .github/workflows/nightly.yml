@@ -1,22 +1,18 @@
-# Nightly refresh in the cloud: the same steps as web/scripts/daily.sh, writing to the hosted database.
-# FEC donor backfill, then official records, then statements (news, Bluesky, blogs), then the source check, statement labeling, the search table, and a
-# refresh of the hosted site. See docs/deploy.md for the secrets it reads and for the caps below.
+# Nightly refresh in the cloud: official records, writing to the hosted database. Lobbying, 990s, rulemaking
+# comments, and bills, then the source check, the search table, and a refresh of the hosted site.
+# Two other workflows run through the day: reader.yml (news, posts, blogs, and labeling) and watch.yml (new bills).
+# See docs/deploy.md for the secrets it reads and for the caps.
 #
-# Caps (a full local run took 9 hours or more, mostly news):
-#   news         NEWS_BUDGET_MIN minutes a night, actors in rotation (data/cache/news-cursor.json); about 100 of the
-#                ~600 people and labs a night, so each is covered every 6 nights or so, with --timespan=7d to match.
 #   regulations  REGULATIONS_BUDGET_MIN minutes, resuming at the org where it stopped.
-#   analyze      ANALYZE_BUDGET_MIN minutes of labeling on the runner's CPU; the rest waits for the next night.
 #   every step   has its own timeout-minutes as a backstop, and continue-on-error, so one failure never stops the rest.
 #                The last step then fails the run if any importer failed or was cut off, so a broken night shows red.
 # PAC spending and the bills named in lobbying reports run in a second job, `follow`, once the first is done: GitHub's
 # 6-hour limit is per job, and both read what the first job just imported.
-# A typical night is 3-4 hours, just under 6 at most. Free for a public repository (standard runners have no minute limit
-# there). A private repository gets 2,000 minutes a month, which this does not fit: see docs/deploy.md.
 #
-# Without DATA_GOV_KEY, DEMO_KEY (FEC, Regulations.gov) allows about 10 calls a day per IP, and runner IPs are shared, so both importers stop
-# cleanly at the first 429 and resume the next night from where they were. Their progress lives in data/cache, which
-# is carried from night to night with actions/cache.
+# Without DATA_GOV_KEY, DEMO_KEY allows about 10 calls a day per IP, and runner IPs are shared, so Regulations.gov stops
+# cleanly at the first 429 and resumes the next night from where it was. Its progress lives in data/cache, carried from
+# night to night with actions/cache. The FEC's own API (importers/fec.ts) shares that cap and is run by hand only: it
+# added nothing in 28 nights, and the bulk files in the second job cover the same gifts and spending without a key.
 name: nightly
 
 on:
@@ -45,19 +41,7 @@ jobs:
       OPENSTATES_API_KEY: ${{ secrets.OPENSTATES_API_KEY }} # optional
       SITE_URL: ${{ vars.SITE_URL }}                      # e.g. https://model-behavior.vercel.app
       REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
-      NEWS_BUDGET_MIN: "45"
       REGULATIONS_BUDGET_MIN: "20"
-      ANALYZE_BUDGET_MIN: "45"
-      OLLAMA_HOST: http://localhost:11434
-      LLM_BASE_URL: http://localhost:11434/v1
-    services:
-      # The same open model as on the Mac (qwen2.5:7b-instruct), on the runner's CPU. No key, no cost, and labels keyed
-      # by the same model name as the ones made locally.
-      ollama:
-        image: ollama/ollama:latest
-        ports: ["11434:11434"]
-        env:
-          OLLAMA_CONTEXT_LENGTH: "8192"   # a full article plus the target list is about 7,000 tokens; the default is 4,096
     steps:
       - name: Check for the database secret
         id: gate
@@ -84,8 +68,7 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         run: pnpm install --frozen-lockfile
 
-      # Resume state: FEC donor progress, the news rotation and seen-article list, the Regulations.gov cursor, and the
-      # model's answer cache. Restored from the newest earlier night, saved under a new key at the end.
+      # Resume state: the Regulations.gov cursor and the comments already read. Restored from the newest earlier night, saved under a new key at the end.
       - name: Restore importer state
         if: steps.gate.outputs.go == 'true'
         uses: actions/cache/restore@v4
@@ -98,37 +81,13 @@ jobs:
         id: start
         run: echo "at=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
 
-      - name: FEC donor backfill
-        id: fec
-        if: steps.gate.outputs.go == 'true'
-        continue-on-error: true
-        timeout-minutes: 25
-        run: pnpm exec tsx scripts/importers/fec.ts
-
       - name: Official records (LDA, 990s, Regulations.gov, bills, state lobbying)
         id: records
         if: steps.gate.outputs.go == 'true'
         continue-on-error: true
-        timeout-minutes: 140
+        timeout-minutes: 180
         # State lobbying skips without the CAL-ACCESS bulk file, as it does on the Mac unless run with --ca-download.
         run: pnpm run import --skip=fec,news,social,blogs,transcripts
-
-      # Needed by the next step as well as by labeling: quotes are pulled out of articles and posts by the model.
-      - name: Load the labeling model
-        id: model
-        if: steps.gate.outputs.go == 'true'
-        continue-on-error: true
-        timeout-minutes: 10
-        working-directory: .
-        run: |
-          curl -sf http://localhost:11434/api/pull -d '{"model":"qwen2.5:7b-instruct","stream":false}'
-
-      - name: Statements (news, Bluesky, blogs)
-        id: statements
-        if: steps.gate.outputs.go == 'true' && steps.model.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 75
-        run: pnpm run import news social blogs --timespan=7d
 
       - name: Check new sources and quotes
         id: sources
@@ -136,13 +95,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 30
         run: pnpm run sources
-
-      - name: Label new statements
-        id: label
-        if: steps.gate.outputs.go == 'true' && steps.model.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 55
-        run: pnpm run analyze
 
       - name: Rebuild the search table
         id: search
@@ -172,9 +124,9 @@ jobs:
         env:
           SINCE: ${{ steps.start.outputs.at }}
           STEPS: >-
-            fec=${{ steps.fec.outcome }} records=${{ steps.records.outcome }} model=${{ steps.model.outcome }}
-            statements=${{ steps.statements.outcome }} sources=${{ steps.sources.outcome }}
-            label=${{ steps.label.outcome }} search=${{ steps.search.outcome }}
+            records=${{ steps.records.outcome }} sources=${{ steps.sources.outcome }}
+            search=${{ steps.search.outcome }}
+          IGNORE: news,social,blogs   # the reader workflow reports on its own
         run: pnpm exec tsx scripts/run-report.ts
 
   follow:

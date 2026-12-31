@@ -19,7 +19,6 @@ h3 { font-size: 17px; font-weight: 600; }
 .masthead nav { gap: 26px; }
 .masthead nav a { font-size: 15px; color: var(--muted); }
 .masthead nav a:hover, .masthead nav a[aria-current="page"] { color: var(--ink); }
-.masthead nav a[aria-current="page"]::after { left: 0; right: 0; bottom: -20px; width: auto; height: 2px; margin: 0; border-radius: 0; background: var(--ink); }
 .beta { border: 0; padding: 0; color: var(--muted); letter-spacing: 0; font-size: 13px; }
 .iconbtn { border-color: transparent; }
 .sitefoot { border-top-color: var(--rule); color: var(--muted); }
@@ -90,10 +89,18 @@ h3 { font-size: 17px; font-weight: 600; }
 .ai-mixed { margin-top: 10px; font-size: 13px; color: var(--muted); } .ai-mixed .ai-names { justify-content: center; font-size: 13.5px; gap: 2px 12px; margin-top: 2px; }
 
 /* Quotes */
-.says { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 32px; }
-.says blockquote { margin: 0; padding: 0; border: 0; } .says p { margin: 0; font-family: var(--f-display); font-size: 18px; line-height: 1.42; }
-.says .lead { grid-column: 1 / -1; } .says .lead p { font-size: clamp(26px, 3.3vw, 44px); line-height: 1.18; letter-spacing: -.012em; max-width: 27em; text-wrap: pretty; }
-.says footer { margin-top: 12px; font-size: 14px; color: var(--muted); } .says footer > a:first-child { color: var(--ink); font-weight: 600; }
+/* One quote at a time. Every quote sits in the same cell, so the page never jumps when they change. */
+.reel-stage { display: grid; } .reel blockquote { grid-area: 1 / 1; margin: 0; padding: 0; border: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.reel blockquote.on { opacity: 1; visibility: visible; transition: opacity .45s .15s; }
+.reel p { margin: 0; font-family: var(--f-display); font-size: clamp(26px, 3.3vw, 44px); line-height: 1.18; letter-spacing: -.012em; max-width: 27em; text-wrap: pretty; }
+.reel footer { margin-top: 18px; font-size: 14px; color: var(--muted); } .reel footer > a:first-child { color: var(--ink); font-weight: 600; }
+.reel-foot { display: flex; align-items: center; gap: 14px; margin-top: 28px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reel-bar { flex: 1; height: 3px; background: var(--rule); overflow: hidden; }
+.reel-bar span { display: block; height: 100%; background: var(--carbon); transform-origin: left; animation: reel-fill var(--read) linear both; }
+.reel-stage:hover ~ .reel-foot .reel-bar span, .reel:focus-within .reel-bar span { animation-play-state: paused; }
+.reel-foot button { border: 0; background: none; padding: 6px; font: inherit; font-size: 17px; line-height: 1; color: var(--ink); cursor: pointer; } .reel-foot button:hover { color: var(--carbon); }
+@keyframes reel-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .reel-bar span { animation: none; } .reel blockquote { transition: none !important; } }
 
 /* Issues as two crowds of windows */
 .tally-key { font-family: var(--f-body); text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 400; color: var(--muted); }
@@ -105,6 +112,27 @@ h3 { font-size: 17px; font-weight: 600; }
 .crowd .win { width: 18px; height: 18px; margin: 0; transition: transform .12s; } .crowd .win:hover { transform: scale(1.3); }
 .tally-n { font-family: var(--f-body); font-weight: 600; font-size: 18px; } .tally-side.agree .tally-n, .tally-side.disagree .tally-n { color: var(--ink); }
 .tally-who a { color: var(--muted); } .tally-who a:hover { color: var(--carbon); }
+
+/* Did the money win? The same two crowds, one window per $1 million. */
+.bets { margin: 0; } .bets .crowd .win { transition: opacity .12s; } .bets .crowd .win:hover { transform: none; }
+.bets .win.dim { opacity: .22; } .bets .win.s.me { background: var(--carbon); }
+.bets-ends { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 18px; font-size: 15px; color: var(--muted); } .bets-ends span:first-child { text-align: right; }
+.bets-ends b { font-family: var(--f-display); font-weight: 500; font-size: 26px; color: var(--ink); margin-right: 4px; } .bets-ends span:last-child b { color: var(--carbon); }
+.bet-page .qs-links { margin: 14px 0 34px; } .bet-page section { margin-top: 56px; } .bet-page h2 { margin: 0 0 14px; }
+.bet-table td { padding: 12px 20px 12px 0; } .bet-table th { padding-left: 0; } .bet-table td > span:last-child:not(.src-wrap) { display: block; font-size: 14px; color: var(--muted); }
+.bet-table b { font-weight: 600; } .bet-table a:not(.src) { color: inherit; } .bet-table a:not(.src):hover { color: var(--carbon); } .bet-who > a { font-weight: 600; } .bet-who { white-space: nowrap; }
+.bet-seats { font-size: 14.5px; line-height: 1.45; max-width: 420px; } .bet-table .bet-seats > span { display: inline !important; }
+.bet-groups { max-width: 860px; } .bet-bar { width: 200px; vertical-align: middle; } .bet-groups td.bet-bar { vertical-align: middle; } .bet-bar span { display: block; height: 12px; box-shadow: inset 0 0 0 1px var(--rule); } .bet-bar i { display: block; height: 100%; background: var(--carbon); }
+.bet-notes p { max-width: 68ch; }
+.win.none { background: var(--rule); opacity: .55; }
+.hl-page section { margin-top: 64px; } .hl-page h2 { margin: 0 0 14px; } .hl-page .lede { margin-bottom: 10px; } .hl-key { display: flex; gap: 24px; font-size: 14px; color: var(--muted); margin: 0 0 30px; }
+.hl-list, .hl-jobs { list-style: none; margin: 0; padding: 0; } .hl-list li { display: grid; grid-template-columns: 250px minmax(0, 1fr) 210px; gap: 4px 32px; align-items: center; padding: 18px 0; }
+.hl-page h3 { margin: 0; font-size: 17px; font-weight: 600; } .hl-page h3 a { color: inherit; } .hl-page h3 a:hover { color: var(--carbon); } .hl-page li p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.hl-days { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 4px; } .hl-days .win { width: auto; height: 22px; margin: 0; }
+.hl-now b, .hl-jobs b { font-weight: 600; color: var(--carbon); } .hl-now b.off, .hl-jobs b.off { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.hl-jobs b.muted { color: var(--muted); font-weight: 400; } .hl-now span { display: block; font-size: 14px; color: var(--muted); } .hl-list .hl-how { grid-column: 2 / -1; }
+.hl-jobs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; } .hl-notes p { max-width: 68ch; }
+@media (max-width: 860px) { .hl-list li { grid-template-columns: 1fr; gap: 8px; } .hl-list .hl-how { grid-column: 1; } .hl-days { gap: 2px; } .hl-days .win { height: 18px; } .hl-jobs { grid-template-columns: 1fr; gap: 18px; } }
 
 /* Years */
 .yt { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid var(--ink); padding-bottom: 0; margin-bottom: 44px; }
@@ -151,13 +179,11 @@ h3 { font-size: 17px; font-weight: 600; }
 .home-head p { max-width: 62ch; }
 
 @media (max-width: 860px) {
-  .masthead nav a[aria-current="page"]::after { bottom: -4px; }
   .home-intro { padding: 32px 0 44px; } .qs { padding: 28px 0 56px; } .qs-head { grid-template-columns: 1fr; margin-bottom: 24px; }
   .mc-cap { font-size: 18px; min-height: 5.8em; } .mc-city { flex-direction: column; align-items: stretch; gap: 20px; } .mc-city::after { display: none; }
   .mc-row { justify-content: space-between; } .mc-ends { display: none; }
   .ai-row { grid-template-columns: 1fr 1fr; gap: 14px 24px; align-items: start; } .ai-bill { grid-column: 1 / -1; grid-row: 1; text-align: left; } .ai-head span:nth-child(2) { display: none; } .ai-head span:first-child { text-align: left; }
   .ai-names, .ai-names.s, .ai-mixed .ai-names { display: block; font-size: 14.5px; }
-  .says { grid-template-columns: 1fr; gap: 28px; }
   .yt li { width: 12.5%; margin: 0 2px; } .yt b { font-size: 12px; }
   .crowd .win { width: 12px; height: 12px; }
   .masthead nav { gap: 6px 16px; } .masthead nav a { font-size: 14.5px; }

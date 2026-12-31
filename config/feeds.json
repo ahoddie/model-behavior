@@ -13,5 +13,36 @@
     { "node": "thinking-machines", "url": "https://thinkingmachines.ai/blog/", "pattern": "^/blog/[a-z0-9-]+/?$" }
   ],
   "youtube": [],
-  "podcasts": []
+  "podcasts": [],
+  "news": [
+    "https://www.techpolicy.press/rss/feed.xml",
+    "https://www.nextgov.com/rss/all/",
+    "https://fedscoop.com/feed/",
+    "https://statescoop.com/feed/",
+    "https://defensescoop.com/feed/",
+    "https://rollcall.com/feed/",
+    "https://www.cityandstateny.com/rss/all/",
+    "https://calmatters.org/feed/",
+    "https://www.lawfaremedia.org/feeds/articles",
+    "https://www.transformernews.ai/feed",
+    "https://techcrunch.com/category/government-policy/feed/",
+    "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "https://www.theverge.com/rss/policy/index.xml",
+    "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+    "https://www.wired.com/feed/tag/ai/latest/rss",
+    "https://www.wired.com/feed/category/politics/latest/rss",
+    "https://arstechnica.com/tech-policy/feed/",
+    "https://arstechnica.com/ai/feed/",
+    "https://www.theguardian.com/technology/artificialintelligenceai/rss",
+    "https://www.theregister.com/software/ai_ml/headlines.atom",
+    "https://www.technologyreview.com/feed/",
+    "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+    "https://feeds.npr.org/1019/rss.xml",
+    "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "https://time.com/feed/",
+    "https://fortune.com/feed/",
+    "https://gizmodo.com/feed",
+    "https://www.engadget.com/rss.xml",
+    "https://prospect.org/feed/"
+  ]
 }

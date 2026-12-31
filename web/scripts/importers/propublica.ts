@@ -4,6 +4,9 @@ import { q } from "../../src/lib/db.ts";
 import { insertFiling, startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
 
 export async function run() {
+  // 990s come out a few times a year, so once a week is enough. --force reads them now.
+  const [last] = await q<{ at: string }>(`SELECT finished_at::text AS at FROM import_runs WHERE importer='propublica' AND ok AND finished_at > now() - interval '6 days 12 hours' LIMIT 1`);
+  if (last && !process.argv.includes("--force")) { console.log(`propublica: read ${last.at.slice(0, 10)}; next read a week after that`); return 0; }
   const runId = await startRun("propublica");
   let added = 0;
   try {

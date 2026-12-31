@@ -1,0 +1,69 @@
+# Checks for new and changed AI bills in Congress and California every 3 hours, and refreshes the site only when something
+# changed. Both sources are official, need no key, and say which files are new, so a quiet check takes a minute or two.
+# Everything with a daily cap or a daily file (FEC, lobbying, rulemaking, other states) stays in nightly.yml.
+name: watch
+
+on:
+  schedule:
+    - cron: "52 2,5,8,14,17,20,23 * * *"   # the nightly job covers the gap around 11:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  bills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: web
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Note the start time
+        id: start
+        run: echo "at=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Congress
+        id: congress
+        continue-on-error: true
+        timeout-minutes: 25
+        run: pnpm exec tsx scripts/importers/bills-federal.ts
+
+      - name: California
+        id: california
+        continue-on-error: true
+        timeout-minutes: 10
+        run: pnpm exec tsx scripts/importers/bills-ca.ts
+
+      - name: Report, and refresh the site if anything changed
+        if: always()
+        timeout-minutes: 5
+        env:
+          SINCE: ${{ steps.start.outputs.at }}
+          STEPS: congress=${{ steps.congress.outcome }} california=${{ steps.california.outcome }}
+          ONLY: bills-federal,bills-ca
+          REFRESH: "1"
+        run: pnpm exec tsx scripts/run-report.ts
