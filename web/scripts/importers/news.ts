@@ -9,6 +9,7 @@ import "../env.ts";
 import Parser from "rss-parser";
 import { q } from "../../src/lib/db.ts";
 import { startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
+import { done as handled, ifChanged } from "../lib/if-changed.ts";
 import { fetchText, quotedNames, tryIngest, POLICY_TERMS, AI_TERMS } from "../lib/text.ts";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -46,8 +47,10 @@ async function gdelt(name: string): Promise<Art[] | null> {
   return null;
 }
 // Items from the last 7 days that a publisher's feed lists. Items without a date are skipped rather than dated today.
-async function feedItems(url: string): Promise<Art[]> {
-  const res = await politeFetch(url);
+// null: the feed has not changed since every item on it was handled.
+async function feedItems(url: string): Promise<Art[] | null> {
+  const res = await ifChanged(url);
+  if (!res) return null;
   if (!res.ok) throw new Error(String(res.status));
   const feed = await parser.parseString(await res.text());
   return feed.items.map((i) => ({ url: i.link ?? "", t: Date.parse(i.isoDate ?? i.pubDate ?? "") }))
@@ -86,20 +89,23 @@ export async function run() {
   };
   try {
     // 1. Publishers' feeds.
-    let feedsRead = 0;
+    let feedsRead = 0, same = 0;
     for (const url of feeds) {
       if (spent()) break;
-      let items: Art[];
+      let items: Art[] | null, cut = false;
       try { items = await feedItems(url); feedsRead++; } catch (e) { console.warn(`feed ${url}: ${(e as Error).message}`); continue; }
+      if (!items) { same++; continue; }
       for (const art of items) {
         if (seen.has(art.url)) continue;
-        if (spent()) break;
+        if (spent()) { cut = true; break; }
         await take(art);
+        if (!seen.has(art.url)) cut = true; // failed: read this feed again next time
         await sleep(1000);
       }
+      if (!cut) handled(url);
       save(); // a run cut off by the job's own timeout still keeps its progress
     }
-    console.log(`news: ${feedsRead} of ${feeds.length} feeds, ${found} new articles, ${read} read, ${added} quotes`);
+    console.log(`news: ${feedsRead} of ${feeds.length} feeds (${same} unchanged), ${found} new articles, ${read} read, ${added} quotes`);
 
     // 2. GDELT, in rotation.
     const all = await q<{ id: string; name: string }>(`SELECT id, name FROM nodes WHERE type IN ('person','lab') ORDER BY id`);
@@ -124,7 +130,7 @@ export async function run() {
       if (capped && done % 10 === 0) save(a.id);
     }
     save(capped && done ? actors[done - 1].id : undefined);
-    const summary = `${feedsRead} feeds and ${done} of ${all.length} names searched, ${found} new articles, ${read} read${why ? `; ${why}` : ""}`;
+    const summary = `${feedsRead} feeds (${same} unchanged) and ${done} of ${all.length} names searched, ${found} new articles, ${read} read${why ? `; ${why}` : ""}`;
     console.log(`news: ${summary}`);
     await endRun(runId, true, added, summary);
   } catch (e) { await endRun(runId, false, added, String(e)); throw e; }

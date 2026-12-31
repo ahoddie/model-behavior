@@ -121,7 +121,7 @@ to the run's summary page, and fails the run if any of them failed or was cut of
 
 | Workflow | When | What |
 |---|---|---|
-| `nightly.yml` | Once a day, 11:15 UTC | FEC donors, lobbying, 990s, rulemaking comments, bills in every state, state lobbying, the source check, the search table. Then a second job: PAC spending from the FEC's bulk files, and the bills named in lobbying reports |
+| `nightly.yml` | Once a day, 11:15 UTC | Lobbying, 990s (weekly), rulemaking comments, bills in every state, state lobbying, the source check, the search table. Then a second job: PAC spending from the FEC's bulk files, and the bills named in lobbying reports |
 | `reader.yml` | Every 6 hours, for up to 5 hours 45 minutes | Bluesky, blogs, and news, read by the model on the runner; then labels for newly approved quotes |
 | `watch.yml` | Every 3 hours, a few minutes | New and changed AI bills in Congress and California |
 
@@ -129,14 +129,30 @@ GitHub starts scheduled runs late when it is busy, sometimes by hours.
 
 **New quotes don't publish themselves.** The reader stores them as pending. Approve or reject them on the review screen.
 
+**Health.** `/health` shows a window per source per day for the last 30 days, the last good run of each, and the state of the
+three jobs. About links to it. Search engines are told to stay out, but anyone with the link can open it.
+
+**Asking only for what changed.**
+
+| Source | How |
+|---|---|
+| Lobbying | One search for everything filed since the last good run, matched here. Goes name by name only for new groups, after a gap of 30 days, or when a quarterly deadline makes the one search longer. `--full` forces it, `--dry-run` writes nothing |
+| Congress | File list first, then only files with a newer date |
+| Other states | Each bill carries a fingerprint; a bill that matches is not saved again |
+| FEC bulk files, New York lobbying | The date the file changed is checked first |
+| News feeds, blogs | ETag and Last-Modified (`scripts/lib/if-changed.ts`, kept in `data/cache/http-seen.json`) |
+| Regulations.gov | Comments already read are remembered (`data/cache/regulations-read.json`) |
+| 990s | Once a week |
+
 What limits each one is the source or the database, not GitHub's minutes:
 
 - **Neon's 100 compute hours.** The database sleeps after 5 idle minutes. The reader spends nearly all its time in the
   model, so the database sleeps through most of it. A job that queried around the clock would use up the month in about
   17 days at the smallest size, and the site would go down with it. Check usage in the Neon console after changing a schedule.
-- **DEMO_KEY** (FEC and Regulations.gov) allows about 10 calls a day **per IP**, and runner IPs are shared, so the
-  allowance may already be gone when the job starts. Both importers stop at the first 429 without failing and continue the
-  next night. That is why they stay once a day. A free key from api.data.gov (`DATA_GOV_KEY`) avoids it.
+- **DEMO_KEY** (Regulations.gov) allows about 10 calls a day **per IP**, and runner IPs are shared, so the allowance may
+  already be gone when the job starts. The importer stops at the first 429 without failing and continues the next night,
+  and it never opens the same comment twice. A free key from api.data.gov (`DATA_GOV_KEY`) avoids the limit. The FEC's
+  own API shares it, so `importers/fec.ts` is run by hand only; the FEC's bulk files need no key.
 - **News.** `NEWS_BUDGET_MIN: 180` per run. It reads the publishers' feeds in `config/feeds.json` ("news") first, checking
   each article against everyone on the site, then searches GDELT name by name from where it stopped
   (`data/cache/news-cursor.json`). GDELT allows one request every 5 seconds and often refuses shared IPs; the run then

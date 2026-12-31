@@ -113,6 +113,27 @@ h3 { font-size: 17px; font-weight: 600; }
 .tally-n { font-family: var(--f-body); font-weight: 600; font-size: 18px; } .tally-side.agree .tally-n, .tally-side.disagree .tally-n { color: var(--ink); }
 .tally-who a { color: var(--muted); } .tally-who a:hover { color: var(--carbon); }
 
+/* Did the money win? The same two crowds, one window per $1 million. */
+.bets { margin: 0; } .bets .crowd .win { transition: opacity .12s; } .bets .crowd .win:hover { transform: none; }
+.bets .win.dim { opacity: .22; } .bets .win.s.me { background: var(--carbon); }
+.bets-ends { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 18px; font-size: 15px; color: var(--muted); } .bets-ends span:first-child { text-align: right; }
+.bets-ends b { font-family: var(--f-display); font-weight: 500; font-size: 26px; color: var(--ink); margin-right: 4px; } .bets-ends span:last-child b { color: var(--carbon); }
+.bet-page .qs-links { margin: 14px 0 34px; } .bet-page section { margin-top: 56px; } .bet-page h2 { margin: 0 0 14px; }
+.bet-table td { padding: 12px 20px 12px 0; } .bet-table th { padding-left: 0; } .bet-table td > span:last-child:not(.src-wrap) { display: block; font-size: 14px; color: var(--muted); }
+.bet-table b { font-weight: 600; } .bet-table a:not(.src) { color: inherit; } .bet-table a:not(.src):hover { color: var(--carbon); } .bet-who > a { font-weight: 600; } .bet-who { white-space: nowrap; }
+.bet-seats { font-size: 14.5px; line-height: 1.45; max-width: 420px; } .bet-table .bet-seats > span { display: inline !important; }
+.bet-groups { max-width: 860px; } .bet-bar { width: 200px; vertical-align: middle; } .bet-groups td.bet-bar { vertical-align: middle; } .bet-bar span { display: block; height: 12px; box-shadow: inset 0 0 0 1px var(--rule); } .bet-bar i { display: block; height: 100%; background: var(--carbon); }
+.bet-notes p { max-width: 68ch; }
+.win.none { background: var(--rule); opacity: .55; }
+.hl-page section { margin-top: 64px; } .hl-page h2 { margin: 0 0 14px; } .hl-page .lede { margin-bottom: 10px; } .hl-key { display: flex; gap: 24px; font-size: 14px; color: var(--muted); margin: 0 0 30px; }
+.hl-list, .hl-jobs { list-style: none; margin: 0; padding: 0; } .hl-list li { display: grid; grid-template-columns: 250px minmax(0, 1fr) 210px; gap: 4px 32px; align-items: center; padding: 18px 0; }
+.hl-page h3 { margin: 0; font-size: 17px; font-weight: 600; } .hl-page h3 a { color: inherit; } .hl-page h3 a:hover { color: var(--carbon); } .hl-page li p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.hl-days { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 4px; } .hl-days .win { width: auto; height: 22px; margin: 0; }
+.hl-now b, .hl-jobs b { font-weight: 600; color: var(--carbon); } .hl-now b.off, .hl-jobs b.off { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.hl-jobs b.muted { color: var(--muted); font-weight: 400; } .hl-now span { display: block; font-size: 14px; color: var(--muted); } .hl-list .hl-how { grid-column: 2 / -1; }
+.hl-jobs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; } .hl-notes p { max-width: 68ch; }
+@media (max-width: 860px) { .hl-list li { grid-template-columns: 1fr; gap: 8px; } .hl-list .hl-how { grid-column: 1; } .hl-days { gap: 2px; } .hl-days .win { height: 18px; } .hl-jobs { grid-template-columns: 1fr; gap: 18px; } }
+
 /* Years */
 .yt { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid var(--ink); padding-bottom: 0; margin-bottom: 44px; }
 .yt li { position: relative; width: 104px; text-align: center; } .yt svg { display: block; width: 100%; }

@@ -9,6 +9,8 @@ import HomeNav from "@/components/HomeNav";
 import MoneyCity from "@/components/MoneyCity";
 import Aisle, { type AisleBill } from "@/components/Aisle";
 import YearTowers from "@/components/YearTowers";
+import BetWindows from "@/components/BetWindows";
+import { getBets, betMarks } from "@/lib/bets";
 import { getCity } from "@/lib/city";
 import { moneySplit, type Kind } from "@/lib/money";
 
@@ -67,7 +69,7 @@ const KINDS: [Kind, string][] = [
 ];
 
 export default async function Home() {
-  const [{ counts, stances, byYear, quotes, today }, analysis, who, city, money] = await Promise.all([getHome(), getAnalysis(), getIssueActors(), getCity(), moneySplit()]);
+  const [{ counts, stances, byYear, quotes, today }, analysis, who, city, money, bets] = await Promise.all([getHome(), getAnalysis(), getIssueActors(), getCity(), moneySplit(), getBets()]);
   // The latest statement from each of the eight most recent speakers.
   const reel = (quotes as any[]).filter((f, i, all) => all.findIndex((x) => x.node_id === f.node_id) === i).slice(0, 8)
     .map((f) => ({ id: f.id, text: f.excerpt, who: bare(f.name), href: `/node/${f.node_id}`, date: fmtDate(f.date), url: f.url }));
@@ -93,6 +95,11 @@ export default async function Home() {
             return k && <li key={kind} className={kind === "ai" ? "ai" : undefined}><b>{fmtMoney(k.total)}</b><span>{label}</span></li>; })}
         </ul>}
       </section>
+
+      {bets.total > 0 && <section id="elections" className="qs">
+        <Head id="elections" title="Did the money win?" href="/targets/elections" page="See every candidate and who paid" asOf={asOf} />
+        <BetWindows {...betMarks(bets)} />
+      </section>}
 
       <section id="stances" className="qs">
         <Head id="stances" title="Where do they stand?" href="/targets" page="Browse bills and rules" asOf={asOf} />

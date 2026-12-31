@@ -31,6 +31,7 @@ ${updated ? `Last updated ${updated}. ` : ""}The record holds ${n(counts.nodes)}
 - [Policy, bills](${u("/targets")}): public AI bills in Congress and the states, by stage
 - [Policy, executive orders and rules](${u("/targets?kind=rules")})
 - [Policy, elections](${u("/targets?kind=elections")})
+- [Did the money win?](${u("/targets/elections")}): what AI and crypto PACs spent on 2026 candidates, who won, and who paid
 - [Policy, agencies and offices engaged](${u("/targets?kind=lobbied")})
 - [Statements](${u("/statements")}): open questions in AI policy, and who agrees or disagrees, with quotes
 - [Methodology](${u("/data?view=methodology")})

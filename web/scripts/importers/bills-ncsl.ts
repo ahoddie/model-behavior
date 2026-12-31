@@ -6,6 +6,7 @@
 // California's bills come from LegInfo, so here NCSL's California list only widens which LegInfo bills count as AI
 // (bill_scan source 'ncsl-ca'). When OPENSTATES_API_KEY is set, bills-states refreshes these same rows.
 import "../env.ts";
+import { createHash } from "node:crypto";
 import { pool } from "../../src/lib/db.ts";
 import { startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
 import { upsertBill, saveHistory, linkCuratedBills, actionKind, type Stage, type BillAction } from "../lib/bills.ts";
@@ -74,11 +75,16 @@ export function stageFor(b: NcslBill): { stage: Stage; date: string | null } {
 }
 
 async function search(st: string, year: string): Promise<string> {
-  const r0 = await politeFetch(URL_DB, { signal: AbortSignal.timeout(90_000) });
-  const cookie = (r0.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]).join("; ");
-  const page = await r0.text();
-  const idx = page.match(new RegExp(`name="${P.replace(/\$/g, "\\$")}ckBxStates\\$(\\d+)" value="${st.toUpperCase()}"`))?.[1];
-  if (idx === undefined) throw new Error(`no state box for ${st}`);
+  // Some visits get the page without its search form, so ask again after a minute, twice.
+  let cookie = "", page = "", idx: string | undefined;
+  for (let i = 0; idx === undefined; i++) {
+    if (i === 3) throw new Error(`no state box for ${st}`);
+    if (i) await sleep(60_000);
+    const r0 = await politeFetch(URL_DB, { signal: AbortSignal.timeout(90_000) });
+    cookie = (r0.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]).join("; ");
+    page = await r0.text();
+    idx = page.match(new RegExp(`name="${P.replace(/\$/g, "\\$")}ckBxStates\\$(\\d+)" value="${st.toUpperCase()}"`))?.[1];
+  }
   const f = new URLSearchParams();
   for (const m of page.matchAll(/name="(__[A-Z]+)"[^>]*value="([^"]*)"/g)) f.set(m[1], m[2]);
   f.set(`${P}ckBxStates$${idx}`, st.toUpperCase());
@@ -97,13 +103,18 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
   const now = new Date().getUTCFullYear();
   const years = opts.years ?? [String(now - 1), String(now)].filter((y) => Number(y) >= 2025);
   const states = opts.states ?? (await pool.query(`SELECT code FROM jurisdictions WHERE level='state' ORDER BY sort`)).rows.map((r: any) => r.code);
-  let kept = 0;
+  let kept = 0, added = 0, missed = 0;
   const failures: string[] = [];
   try {
     const byId = new Map<string, NcslBill & { years: Set<string> }>();
-    for (const st of states) for (const year of years) {
+    states: for (const st of states) for (const year of years) {
       let html: string;
-      try { html = await search(st, year); } catch (e) { failures.push(`${st} ${year}: ${(e as Error).message}`); await sleep(GAP_MS); continue; }
+      try { html = await search(st, year); missed = 0; } catch (e) {
+        failures.push(`${st} ${year}: ${(e as Error).message}`);
+        // The page itself is down or changed: stop asking after five in a row instead of trying every state.
+        if (++missed >= 5) { failures.push("stopped after five misses in a row"); break states; }
+        await sleep(GAP_MS); continue;
+      }
       const found = parseResults(html);
       for (const b of found) {
         const prev = byId.get(b.sid);
@@ -114,6 +125,8 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
       console.log(`bills-ncsl ${st} ${year}: ${found.length}`);
       await sleep(GAP_MS);
     }
+    // A fingerprint of everything saved for a bill. A bill whose fingerprint is already on file is not written again.
+    const onFile = new Map((await pool.query(`SELECT id, external_ids->>'sig' AS sig FROM bills WHERE source='ncsl'`)).rows.map((r: any) => [r.id, r.sig]));
     const caIndex: string[] = [];
     for (const b of byId.values()) {
       if (b.st === "ca") {
@@ -127,24 +140,28 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
       const session = b.code === "000" ? b.year : `${b.year}-special-${Number(b.code)}`;
       const id = `${b.st}-${session}-${ident.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
       const { stage, date } = stageFor(b);
+      const sig = createHash("sha1").update(JSON.stringify([b.title, b.status, b.lastAction, b.author, b.link, b.history, [...b.years].sort(), stage, date])).digest("hex").slice(0, 16);
+      if (onFile.get(id) === sig) continue;
       const lastH = b.history.at(-1);
-      await upsertBill({
+      if (await upsertBill({
         id, jurisdiction: b.st, session, identifier: ident, bill_type: ident.replace(/[\s\d-].*$/, "").toLowerCase(), number: String(Number(b.num)),
         chamber: b.st === "ne" ? "joint" : b.type.startsWith("H") || b.type === "A" ? "lower" : "upper", title: b.title,
         introduced_date: b.history.find((h) => /introduc|prefiled|filed/i.test(h.text))?.date ?? b.history[0]?.date ?? null,
         stage, stage_date: date, status_text: lastH?.text ?? b.status, status_date: lastH?.date ?? b.lastAction,
         sponsor: b.author, ai_match: "ncsl", source: "ncsl", source_url: b.link, data_url: URL_DB,
         external_ids: { statenet: b.sid, years: [...new Set([b.year, ...b.years])], ncsl_status: b.status },
-      });
+      })) added++;
       await saveHistory(id, b.history.map((h) => ({ date: h.date, text: h.text, chamber: chamberOf(h.text), kind: actionKind(h.text) })));
+      await pool.query(`UPDATE bills SET external_ids = external_ids || jsonb_build_object('sig', $2::text) WHERE id=$1`, [id, sig]); // last, so a bill cut off partway is saved again
       kept++;
     }
-    if (caIndex.length) {
+    // Only a full pass replaces the California list; a run cut short would shorten it.
+    if (caIndex.length && !failures.length) {
       await pool.query(`DELETE FROM bill_scan WHERE source='ncsl-ca'`);
       await pool.query(`INSERT INTO bill_scan (source, key, modified, relevant) SELECT 'ncsl-ca', k, now(), true FROM unnest($1::text[]) k ON CONFLICT DO NOTHING`, [caIndex]);
     }
     await linkCuratedBills();
-    await endRun(runId, failures.length < states.length, kept, failures.join("; ").slice(0, 1900));
+    await endRun(runId, failures.length < states.length && missed < 5, added, `${kept} bills new or changed, ${byId.size - kept} unchanged${failures.length ? `; ${failures.join("; ")}` : ""}`.slice(0, 1900));
     if (failures.length) console.log("bills-ncsl failures:", failures);
   } catch (e) { await endRun(runId, false, kept, String(e)); throw e; }
   return kept;

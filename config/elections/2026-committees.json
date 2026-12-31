@@ -1,0 +1,1649 @@
+{
+ "tag": "committees-2026-12",
+ "races": [],
+ "about": "Committee seats of the candidates the site follows. 120 is the Congress that starts January 3, 2027; 119 is the outgoing one, used where the new rosters are not out.",
+ "committees": {
+  "lawmaker-abdul-el-sayed": {
+   "congress": 120,
+   "seats": [
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Commerce, Science, and Transportation"},
+    {"name": "Health, Education, Labor, and Pensions"},
+    {"name": "Small Business and Entrepreneurship"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-adam-schiff": {
+   "congress": 120,
+   "seats": [
+    {"name": "Agriculture, Nutrition, and Forestry"},
+    {"name": "Intelligence"},
+    {"name": "Judiciary"},
+    {"name": "Indian Affairs"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-adam-smith": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services", "role": "Ranking Member"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-adrian-smith": {
+   "congress": 119,
+   "seats": [
+    {"name": "Joint Taxation"},
+    {"name": "Ways and Means"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-al-green": {
+   "congress": 119,
+   "seats": [
+    {"name": "Homeland Security"},
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-alex-padilla": {
+   "congress": 120,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Energy and Natural Resources"},
+    {"name": "Judiciary"},
+    {"name": "Budget"},
+    {"name": "Rules and Administration", "role": "Chair"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-andy-barr": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"},
+    {"name": "Foreign Affairs"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-april-mcclain-delaney": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Agriculture"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-ashley-hinson": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"},
+    {"name": "Ethics"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-ashley-moody": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Health, Education, Labor, and Pensions"},
+    {"name": "Homeland Security and Governmental Affairs"},
+    {"name": "Judiciary"},
+    {"name": "Joint Economic"},
+    {"name": "Aging"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-august-pfluger": {
+   "congress": 119,
+   "seats": [
+    {"name": "Homeland Security"},
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-austin-scott": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture", "role": "Vice Chair"},
+    {"name": "Armed Services"},
+    {"name": "Intelligence"},
+    {"name": "Rules"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-barry-moore": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture"},
+    {"name": "Judiciary"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-ben-cline": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Appropriations"},
+    {"name": "Intelligence"},
+    {"name": "Budget"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-ben-ray-lujan": {
+   "congress": 120,
+   "seats": [
+    {"name": "Agriculture, Nutrition, and Forestry"},
+    {"name": "Commerce, Science, and Transportation"},
+    {"name": "Finance"},
+    {"name": "Budget"},
+    {"name": "Indian Affairs"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-bernie-moreno": {
+   "congress": 119,
+   "seats": [
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Commerce, Science, and Transportation"},
+    {"name": "Homeland Security and Governmental Affairs"},
+    {"name": "Budget"},
+    {"name": "International Narcotics Control"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-bill-hagerty": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Foreign Relations"},
+    {"name": "Rules and Administration"},
+    {"name": "Joint Printing"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-bill-huizenga": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"},
+    {"name": "Foreign Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-blake-moore": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"},
+    {"name": "Budget"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-bob-onder": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Judiciary"},
+    {"name": "Education and Workforce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-brad-knott": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Judiciary"},
+    {"name": "Homeland Security"},
+    {"name": "Ethics"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-brendan-boyle": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"},
+    {"name": "Budget", "role": "Ranking Member"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-brett-guthrie": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce", "role": "Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-brian-jack": {
+   "congress": 119,
+   "seats": [
+    {"name": "Oversight and Government Reform"},
+    {"name": "Small Business"},
+    {"name": "Rules"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-brian-mast": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Foreign Affairs", "role": "Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-brian-schatz": {
+   "congress": 120,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Commerce, Science, and Transportation"},
+    {"name": "Indian Affairs"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-bryan-steil": {
+   "congress": 119,
+   "seats": [
+    {"name": "Joint Printing", "role": "Vice Chair"},
+    {"name": "Joint Library", "role": "Chair"},
+    {"name": "Financial Services"},
+    {"name": "House Administration", "role": "Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-celeste-maloy": {
+   "congress": 119,
+   "seats": [
+    {"name": "Natural Resources"},
+    {"name": "Appropriations"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-chris-coons": {
+   "congress": 120,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Foreign Relations", "role": "Chair"},
+    {"name": "Judiciary"},
+    {"name": "Small Business and Entrepreneurship"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-chris-pappas": {
+   "congress": 120,
+   "seats": [
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Environment and Public Works"},
+    {"name": "Foreign Relations"},
+    {"name": "Veterans’ Affairs"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-christian-menefee": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Oversight and Government Reform"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-chuck-schumer": {
+   "congress": 120,
+   "seats": [
+    {"name": "Rules and Administration"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-cindy-hyde-smith": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture, Nutrition, and Forestry"},
+    {"name": "Appropriations"},
+    {"name": "Energy and Natural Resources"},
+    {"name": "Rules and Administration"},
+    {"name": "Joint Library"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-clay-fuller": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Small Business"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-darin-lahood": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"},
+    {"name": "Intelligence"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-dave-mccormick": {
+   "congress": 119,
+   "seats": [
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Energy and Natural Resources"},
+    {"name": "Foreign Relations"},
+    {"name": "Joint Economic"},
+    {"name": "Aging"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-dave-min": {
+   "congress": 119,
+   "seats": [
+    {"name": "Joint Economic"},
+    {"name": "Natural Resources"},
+    {"name": "Oversight and Government Reform"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-david-rouzer": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Science, Space, and Technology"},
+    {"name": "Agriculture"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-derek-tran": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Small Business"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-derrick-van-orden": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture"},
+    {"name": "Armed Services"},
+    {"name": "Veterans' Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-don-davis": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture"},
+    {"name": "Armed Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-emilia-sykes": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Science, Space, and Technology"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-erin-houchin": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"},
+    {"name": "Rules"},
+    {"name": "Budget"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-frank-lucas": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture"},
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-frank-pallone": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce", "role": "Ranking Member"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-french-hill": {
+   "congress": 119,
+   "seats": [
+    {"name": "Intelligence"},
+    {"name": "Financial Services", "role": "Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-gabe-evans": {
+   "congress": 119,
+   "seats": [
+    {"name": "Homeland Security"},
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-gabe-vasquez": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture"},
+    {"name": "Armed Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-george-whitesides": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Armed Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-glenn-thompson": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture", "role": "Chair"},
+    {"name": "Education and Workforce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-greg-stanton": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Foreign Affairs"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-gregory-meeks": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"},
+    {"name": "Foreign Affairs", "role": "Ranking Member"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-gus-bilirakis": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-guy-reschenthaler": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-harriet-hageman": {
+   "congress": 119,
+   "seats": [
+    {"name": "Natural Resources"},
+    {"name": "Judiciary"},
+    {"name": "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-henry-cuellar": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-herb-conaway": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Veterans' Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-hillary-scholten": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Small Business"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jack-reed": {
+   "congress": 120,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Armed Services", "role": "Chair"},
+    {"name": "Banking, Housing, and Urban Affairs"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-jake-auchincloss": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-james-baird": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Agriculture"},
+    {"name": "Foreign Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-james-walkinshaw": {
+   "congress": 119,
+   "seats": [
+    {"name": "Homeland Security"},
+    {"name": "Oversight and Government Reform"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-janelle-bynum": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jared-moskowitz": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Foreign Affairs"},
+    {"name": "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jason-smith": {
+   "congress": 119,
+   "seats": [
+    {"name": "Joint Taxation", "role": "Vice Chairman"},
+    {"name": "Ways and Means", "role": "Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jay-obernolte": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Energy and Commerce"},
+    {"name": "Budget"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jim-banks": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Health, Education, Labor, and Pensions"},
+    {"name": "Veterans' Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jim-himes": {
+   "congress": 119,
+   "seats": [
+    {"name": "Intelligence", "role": "Ranking Member"},
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jim-risch": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Natural Resources"},
+    {"name": "Foreign Relations", "role": "Chair"},
+    {"name": "Small Business and Entrepreneurship"},
+    {"name": "Ethics"},
+    {"name": "Intelligence"},
+    {"name": "International Narcotics Control"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jimmy-panetta": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"},
+    {"name": "Budget"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jimmy-patronis-jr": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Small Business"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-joe-morelle": {
+   "congress": 119,
+   "seats": [
+    {"name": "Joint Printing"},
+    {"name": "Joint Library"},
+    {"name": "Appropriations"},
+    {"name": "House Administration", "role": "Ranking Member"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-john-joyce": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-jonathan-jackson": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture"},
+    {"name": "Foreign Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-josh-gottheimer": {
+   "congress": 119,
+   "seats": [
+    {"name": "Intelligence"},
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-juan-ciscomani": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Veterans' Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-julia-letlow": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Education and Workforce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-juliana-stratton": {
+   "congress": 120,
+   "seats": [
+    {"name": "Agriculture, Nutrition, and Forestry"},
+    {"name": "Environment and Public Works"},
+    {"name": "Judiciary"},
+    {"name": "Aging"},
+    {"name": "Rules and Administration"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-kevin-cramer": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Environment and Public Works"},
+    {"name": "Veterans' Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-kevin-hern": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-kevin-mullin": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-kim-schrier": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-kristen-mcdonald-rivet": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Agriculture"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-lance-gooden": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Armed Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-lateefah-simon": {
+   "congress": 119,
+   "seats": [
+    {"name": "Oversight and Government Reform"},
+    {"name": "Small Business"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-laurel-lee": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Energy and Commerce"},
+    {"name": "House Administration", "role": "Vice Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-lisa-blunt-rochester": {
+   "congress": 120,
+   "seats": [
+    {"name": "Commerce, Science, and Transportation"},
+    {"name": "Finance"},
+    {"name": "Health, Education, Labor, and Pensions"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-lisa-mcclain": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"},
+    {"name": "Education and Workforce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-lois-frankel": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-lou-correa": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Homeland Security"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-lucy-mcbath": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Education and Workforce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-marcy-kaptur": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Budget"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-maria-cantwell": {
+   "congress": 120,
+   "seats": [
+    {"name": "Commerce, Science, and Transportation", "role": "Chair"},
+    {"name": "Energy and Natural Resources"},
+    {"name": "Finance"},
+    {"name": "Small Business and Entrepreneurship"},
+    {"name": "Indian Affairs"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-marilyn-strickland": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Armed Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-mark-kelly": {
+   "congress": 120,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Environment and Public Works"},
+    {"name": "Intelligence"},
+    {"name": "Aging"},
+    {"name": "Joint Economic", "role": "Chair"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-mark-warner": {
+   "congress": 120,
+   "seats": [
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Finance"},
+    {"name": "Intelligence", "role": "Chair"},
+    {"name": "Budget"},
+    {"name": "Rules and Administration"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-martin-heinrich": {
+   "congress": 120,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Energy and Natural Resources", "role": "Chair"},
+    {"name": "Environment and Public Works"},
+    {"name": "Joint Economic"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-michael-baumgartner": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Foreign Affairs"},
+    {"name": "Education and Workforce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-michelle-fischbach": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"},
+    {"name": "Rules"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-mike-haridopolos": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-mike-rogers": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services", "role": "Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-mike-rounds": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Armed Services"},
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Indian Affairs"},
+    {"name": "Intelligence"},
+    {"name": "Commission on Security and Cooperation in Europe"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-nathaniel-moran": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"},
+    {"name": "Ethics"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-nick-begich": {
+   "congress": 119,
+   "seats": [
+    {"name": "Natural Resources"},
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Science, Space, and Technology"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-nikki-budzinski": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture"},
+    {"name": "Veterans' Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-pat-harrigan": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Armed Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-patty-murray": {
+   "congress": 120,
+   "seats": [
+    {"name": "Appropriations", "role": "Chair"},
+    {"name": "Health, Education, Labor, and Pensions"},
+    {"name": "Budget"},
+    {"name": "Veterans’ Affairs"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-pete-aguilar": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-pete-ricketts": {
+   "congress": 119,
+   "seats": [
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Environment and Public Works"},
+    {"name": "Foreign Relations"},
+    {"name": "Budget"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-raja-krishnamoorthi": {
+   "congress": 119,
+   "seats": [
+    {"name": "Oversight and Government Reform"},
+    {"name": "Intelligence"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-randy-fine": {
+   "congress": 119,
+   "seats": [
+    {"name": "Foreign Affairs"},
+    {"name": "Education and Workforce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-raphael-warnock": {
+   "congress": 120,
+   "seats": [
+    {"name": "Agriculture, Nutrition, and Forestry"},
+    {"name": "Finance"},
+    {"name": "Foreign Relations"},
+    {"name": "Aging"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-raul-ruiz": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-rich-mccormick": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Armed Services"},
+    {"name": "Oversight and Government Reform"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-richard-blumenthal": {
+   "congress": 120,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Homeland Security and Governmental Affairs"},
+    {"name": "Judiciary"},
+    {"name": "Veterans’ Affairs", "role": "Chair"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-richard-hudson": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-rick-crawford": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure", "role": "Vice Chair"},
+    {"name": "Agriculture"},
+    {"name": "Intelligence", "role": "Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-rick-scott": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Foreign Relations"},
+    {"name": "Homeland Security and Governmental Affairs"},
+    {"name": "Budget"},
+    {"name": "Aging", "role": "Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-ritchie-torres": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-rob-bresnahan": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Agriculture"},
+    {"name": "Small Business"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-rob-menendez": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-rob-wittman": {
+   "congress": 119,
+   "seats": [
+    {"name": "Natural Resources", "role": "Vice Chair"},
+    {"name": "Armed Services"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-robin-kelly": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-roger-marshall": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture, Nutrition, and Forestry"},
+    {"name": "Finance"},
+    {"name": "Health, Education, Labor, and Pensions"},
+    {"name": "Budget"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-rudy-yakym": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-russell-fry": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-sam-liccardo": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-scott-fitzgerald": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-scott-franklin": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Appropriations"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-shelley-moore-capito": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations"},
+    {"name": "Commerce, Science, and Transportation"},
+    {"name": "Environment and Public Works", "role": "Chair"},
+    {"name": "Rules and Administration"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-sherrod-brown": {
+   "congress": 120,
+   "seats": [
+    {"name": "Agriculture, Nutrition, and Forestry", "role": "Chair"},
+    {"name": "Banking, Housing, and Urban Affairs"},
+    {"name": "Finance"}
+   ],
+   "as_of": "2026-12-29",
+   "source_name": "Senate Democratic Caucus, committee assignments for the 120th Congress",
+   "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-unveils-democratic-committee-assignments-for-the-120th-congress-as-senate-democratic-majority-prepares-to-hit-the-ground-running"
+  },
+  "lawmaker-shri-thanedar": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture"},
+    {"name": "Homeland Security"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-steven-horsford": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-suhas-subramanyam": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology"},
+    {"name": "Oversight and Government Reform"},
+    {"name": "Ethics"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-susan-collins": {
+   "congress": 119,
+   "seats": [
+    {"name": "Appropriations", "role": "Chair"},
+    {"name": "Health, Education, Labor, and Pensions"},
+    {"name": "Intelligence"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-suzan-delbene": {
+   "congress": 119,
+   "seats": [
+    {"name": "Ways and Means"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-ted-budd": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Commerce, Science, and Transportation"},
+    {"name": "Small Business and Entrepreneurship"},
+    {"name": "Joint Economic"},
+    {"name": "Intelligence"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-ted-lieu": {
+   "congress": 119,
+   "seats": [
+    {"name": "Judiciary"},
+    {"name": "Foreign Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-terri-sewell": {
+   "congress": 119,
+   "seats": [
+    {"name": "Joint Printing"},
+    {"name": "Ways and Means"},
+    {"name": "House Administration"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-tim-moore": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"},
+    {"name": "Budget"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-tim-sheehy": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Commerce, Science, and Transportation"},
+    {"name": "Veterans' Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-tom-barrett": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Veterans' Affairs"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-tom-cotton": {
+   "congress": 119,
+   "seats": [
+    {"name": "Armed Services"},
+    {"name": "Energy and Natural Resources"},
+    {"name": "Joint Economic"},
+    {"name": "Intelligence", "role": "Chair"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-tom-emmer": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-trever-nehls": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Judiciary"},
+    {"name": "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-troy-balderson": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-troy-carter": {
+   "congress": 119,
+   "seats": [
+    {"name": "Homeland Security"},
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-troy-downing": {
+   "congress": 119,
+   "seats": [
+    {"name": "Natural Resources"},
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-val-hoyle": {
+   "congress": 119,
+   "seats": [
+    {"name": "Natural Resources"},
+    {"name": "Transportation and Infrastructure"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-valerie-foushee": {
+   "congress": 119,
+   "seats": [
+    {"name": "Transportation and Infrastructure"},
+    {"name": "Science, Space, and Technology"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-vicente-gonzalez": {
+   "congress": 119,
+   "seats": [
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-william-timmons": {
+   "congress": 119,
+   "seats": [
+    {"name": "Oversight and Government Reform"},
+    {"name": "Financial Services"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-yvette-clarke": {
+   "congress": 119,
+   "seats": [
+    {"name": "Energy and Commerce"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-zach-nunn": {
+   "congress": 119,
+   "seats": [
+    {"name": "Agriculture"},
+    {"name": "Financial Services"},
+    {"name": "Strategic Competition Between the United States and the Chinese Communist Party"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  },
+  "lawmaker-zoe-lofgren": {
+   "congress": 119,
+   "seats": [
+    {"name": "Science, Space, and Technology", "role": "Ranking Member"},
+    {"name": "Judiciary"}
+   ],
+   "as_of": "2026-12-22",
+   "source_name": "congress-legislators, committee rosters of the 119th Congress",
+   "source_url": "https://github.com/unitedstates/congress-legislators"
+  }
+ }
+}

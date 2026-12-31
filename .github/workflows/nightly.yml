@@ -1,5 +1,5 @@
-# Nightly refresh in the cloud: official records, writing to the hosted database. FEC donor backfill, then lobbying, 990s,
-# rulemaking comments, and bills, then the source check, the search table, and a refresh of the hosted site.
+# Nightly refresh in the cloud: official records, writing to the hosted database. Lobbying, 990s, rulemaking
+# comments, and bills, then the source check, the search table, and a refresh of the hosted site.
 # Two other workflows run through the day: reader.yml (news, posts, blogs, and labeling) and watch.yml (new bills).
 # See docs/deploy.md for the secrets it reads and for the caps.
 #
@@ -9,9 +9,10 @@
 # PAC spending and the bills named in lobbying reports run in a second job, `follow`, once the first is done: GitHub's
 # 6-hour limit is per job, and both read what the first job just imported.
 #
-# Without DATA_GOV_KEY, DEMO_KEY (FEC, Regulations.gov) allows about 10 calls a day per IP, and runner IPs are shared, so both importers stop
-# cleanly at the first 429 and resume the next night from where they were. That cap is why they stay once a day here and
-# out of the other workflows. Their progress lives in data/cache, carried from night to night with actions/cache.
+# Without DATA_GOV_KEY, DEMO_KEY allows about 10 calls a day per IP, and runner IPs are shared, so Regulations.gov stops
+# cleanly at the first 429 and resumes the next night from where it was. Its progress lives in data/cache, carried from
+# night to night with actions/cache. The FEC's own API (importers/fec.ts) shares that cap and is run by hand only: it
+# added nothing in 28 nights, and the bulk files in the second job cover the same gifts and spending without a key.
 name: nightly
 
 on:
@@ -67,7 +68,7 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         run: pnpm install --frozen-lockfile
 
-      # Resume state: FEC donor progress and the Regulations.gov cursor. Restored from the newest earlier night, saved under a new key at the end.
+      # Resume state: the Regulations.gov cursor and the comments already read. Restored from the newest earlier night, saved under a new key at the end.
       - name: Restore importer state
         if: steps.gate.outputs.go == 'true'
         uses: actions/cache/restore@v4
@@ -80,18 +81,11 @@ jobs:
         id: start
         run: echo "at=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
 
-      - name: FEC donor backfill
-        id: fec
-        if: steps.gate.outputs.go == 'true'
-        continue-on-error: true
-        timeout-minutes: 25
-        run: pnpm exec tsx scripts/importers/fec.ts
-
       - name: Official records (LDA, 990s, Regulations.gov, bills, state lobbying)
         id: records
         if: steps.gate.outputs.go == 'true'
         continue-on-error: true
-        timeout-minutes: 140
+        timeout-minutes: 180
         # State lobbying skips without the CAL-ACCESS bulk file, as it does on the Mac unless run with --ca-download.
         run: pnpm run import --skip=fec,news,social,blogs,transcripts
 
@@ -130,7 +124,7 @@ jobs:
         env:
           SINCE: ${{ steps.start.outputs.at }}
           STEPS: >-
-            fec=${{ steps.fec.outcome }} records=${{ steps.records.outcome }} sources=${{ steps.sources.outcome }}
+            records=${{ steps.records.outcome }} sources=${{ steps.sources.outcome }}
             search=${{ steps.search.outcome }}
           IGNORE: news,social,blogs   # the reader workflow reports on its own
         run: pnpm exec tsx scripts/run-report.ts
