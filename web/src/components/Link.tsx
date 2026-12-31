@@ -2,7 +2,7 @@
 // The site's link. Next's default fetches a visible link's destination ahead of time: for a profile that is one small shell
 // every profile shares, but /map, /targets, /statements, /money, and / are each one prebuilt page, so the default would
 // download and parse all of them, megabytes, on every visit to any page. Those wait for intent: once the reader rests on,
-// focuses, or touches a link, the router fetches that exact page, so the click swaps it in with no loading state.
+// focuses, or touches a link, the router fetches that exact page. The top bar's pages get a longer head start (components/WarmNav).
 import NextLink from "next/link";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";

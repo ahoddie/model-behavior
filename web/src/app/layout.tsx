@@ -7,6 +7,7 @@ import PageNames from "@/components/PageNames";
 import MainNav, { NavLinks } from "@/components/MainNav";
 import HeaderSearch from "@/components/HeaderSearch";
 import Motion from "@/components/Motion";
+import WarmNav from "@/components/WarmNav";
 import { VT_SCRIPT } from "@/lib/motion";
 import ThemeToggle from "@/components/ThemeToggle";
 import { THEME_SCRIPT } from "@/lib/theme";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             "page" view transition in globals.css). Plain state changes, like the map's, never start one. */}
         <main id="main"><ViewTransition default="page">{children}</ViewTransition></main>
         <Motion />
+        <WarmNav />
         <Suspense fallback={null}><PageNames /></Suspense>
         <footer className="sitefoot mono">
           <Suspense fallback={null}><LastUpdated /></Suspense>
