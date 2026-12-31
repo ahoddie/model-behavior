@@ -296,10 +296,10 @@ button.linkish:hover { text-decoration-color: var(--ink); }
 .review-item label { display: flex; flex-direction: column; gap: 4px; font-family: var(--f-body); font-size: 11px; }
 .review-item .filters label { flex-direction: row; align-items: center; }
 .flowwrap { position: relative; margin: var(--s4) 0; background: var(--panel); border: 1px solid var(--ink); padding: var(--s3); }
-/* On Nodes the chart can be short, so the panel may run past its bottom edge over the notes below. */
-/* On Funding the panel sits inside the trace box, inset by the box's own padding on the top, right, and bottom, and its
-   content scrolls inside it. The box clips the slide-in so the panel never crosses the border. */
-.flowwrap:has(> .nodepanel) { overflow: clip; }
+/* The panel sits inside the trace box, inset by the box's own padding on the top, right, and bottom, and its content
+   scrolls inside it. The box clips the slide-in so the panel never crosses the border. A trace can be one short row,
+   so while a panel is open the box grows to a readable height instead of squeezing the panel to the chart's size. */
+.flowwrap:has(> .nodepanel) { overflow: clip; min-height: max(444px, min(640px, calc(100dvh - var(--mast-h) - var(--tools-h, 0px) - 48px))); }
 .flowwrap .nodepanel { top: var(--s3); right: var(--s3); height: auto; max-height: calc(100% - 2 * var(--s3)); background: var(--paper); border: 1px solid var(--ink); }
 .flowwrap.panel-left .nodepanel { right: auto; left: var(--s3); animation-name: mo-slide-r; }
 .filters a[aria-current="page"] { color: var(--ink); font-weight: 700; text-decoration: underline; }

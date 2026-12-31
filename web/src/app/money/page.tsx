@@ -54,7 +54,6 @@ async function Trace({ sp: spP }: { sp: PageProps<"/money">["searchParams"] }) {
   const starts = await loadStarts();
   const start: string | undefined = typeof sp.from === "string" ? sp.from : starts[0]?.id;
   const flows = start ? await flowsFrom(start) : [];
-  const name = starts.find((s) => s.id === start)?.name ?? start;
   return (
     <>
       <form className="filters" action="/money">
@@ -65,7 +64,6 @@ async function Trace({ sp: spP }: { sp: PageProps<"/money">["searchParams"] }) {
       {start && !isUndisclosed(start) ? <ActorSummary id={start} /> : null}
       {flows.length === 0 ? <p className="muted">No sourced money leaves this starting point.</p> : <>
         <MoneyFlow start={start!} flows={flows} />
-        <p className="muted">Read later steps as everything the next committee spent, which runs past {name}&apos;s share because money mixes inside a committee and the filings leave open whose dollar paid for which ad.</p>
       </>}
     </>
   );
