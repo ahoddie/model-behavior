@@ -1,14 +1,29 @@
 "use client";
 // Mobile view of the map: pick a node, see where it goes, keep tapping.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "@/components/Link";
 import type { GNode, GLink } from "@/lib/data";
+import { GRAPH_SOURCES_URL, type GraphSources } from "@/lib/graph";
 import { clusterName, fmtMoney, fmtDate, TYPE_LABEL } from "@/lib/format";
 
 const COLUMN: Record<string, number> = { lab: 0, person: 0, investor: 0, funder: 0, pac: 1, nonprofit: 1, think_tank: 1, bill: 2, race: 2, rule: 2, lawmaker: 2, agency: 2 };
 const COLS = ["The Valley", "Through", "Lands on"];
 
+// Source addresses come separately from the map's data (lib/graph): the list is usable at once and its links follow.
+let sources: Promise<GraphSources> | null = null;
+function useSources() {
+  const [s, setS] = useState<GraphSources | null>(null);
+  useEffect(() => {
+    let live = true;
+    sources ??= fetch(GRAPH_SOURCES_URL).then((r) => { if (!r.ok) throw new Error(`sources: ${r.status}`); return r.json(); });
+    sources.then((d) => { if (live) setS(d); }, () => { sources = null; });
+    return () => { live = false; };
+  }, []);
+  return s;
+}
+
 export default function SteppedList({ nodes, links, initial }: { nodes: GNode[]; links: GLink[]; initial: string | null }) {
+  const src = useSources();
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const [trail, setTrail] = useState<string[]>(initial ? [initial] : []);
   const [col, setCol] = useState(0);
@@ -39,7 +54,7 @@ export default function SteppedList({ nodes, links, initial }: { nodes: GNode[];
         {trail.map((t, i) => <span key={t + i}> → <button className="linkish" onClick={() => setTrail(trail.slice(0, i + 1))}>{byId.get(t)?.name}</button></span>)}
       </nav>
       <h2>{n.name}</h2>
-      <p className="mono muted">{TYPE_LABEL[n.type]}{n.descriptor ? <> · <a href={n.source_url}>{n.descriptor}</a></> : null}</p>
+      <p className="mono muted">{TYPE_LABEL[n.type]}{n.descriptor ? <> · <a href={src?.nodes[n.id]}>{n.descriptor}</a></> : null}</p>
       <p><Link href={`/node/${n.id}`}>Profile →</Link></p>
       <ul className="steplist">
         {mine.map((l) => {
@@ -48,7 +63,7 @@ export default function SteppedList({ nodes, links, initial }: { nodes: GNode[];
             <li key={l.id}>
               <span className={`tag ${l.type}`}>{l.subtype ?? l.type}</span> {l.from === current ? "→" : "←"}{" "}
               <button className="linkish" onClick={() => setTrail([...trail, o.id])}>{o.name}</button>
-              <br /><a href={l.source_url} className="mono">{[fmtMoney(l.amount), l.stance, fmtDate(l.date_start) || "source"].filter(Boolean).join(" · ")}</a>
+              <br /><a href={src?.links[l.id]} className="mono">{[fmtMoney(l.amount), l.stance, fmtDate(l.date_start) || "source"].filter(Boolean).join(" · ")}</a>
             </li>
           );
         })}
