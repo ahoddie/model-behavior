@@ -10,7 +10,7 @@ export default function SectionNav({ items, label = "On this page", className = 
     const el = document.getElementById(id);
     if (!el || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    history.pushState(null, "", `#${id}`);
+    history.replaceState(null, "", `#${id}`); // Back leaves the page; it does not step through its sections
     setActive(id);
     const from = window.scrollY, to = el.getBoundingClientRect().top + from - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { window.scrollTo({ top: to, behavior: "instant" }); return; }

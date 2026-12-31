@@ -9,7 +9,7 @@ export default function RandomStart({ ids, current }: { ids: string[]; current?:
   const pick = () => {
     setRoll((r) => r + 1);
     const pool = ids.filter((i) => i !== current);
-    if (pool.length) router.push(`/money?from=${encodeURIComponent(pool[Math.floor(Math.random() * pool.length)])}`);
+    if (pool.length) router.replace(`/money?from=${encodeURIComponent(pool[Math.floor(Math.random() * pool.length)])}`);
   };
   return (
     <button type="button" className="rand-btn" onClick={pick} aria-label="Start from a random giver">
