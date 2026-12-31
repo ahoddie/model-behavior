@@ -1,3 +1,4 @@
+import CityLoading from "@/components/CityLoading";
 import { Suspense } from "react";
 import { sourceName } from "@/lib/format";
 import Link from "@/components/Link";
@@ -92,7 +93,7 @@ export default async function NodePage(props: PageProps<"/node/[id]">) {
         </div>
         {noRecords && <KnownRecord node={p.node} />}
         <div id="record" className="item-sec" tabIndex={-1}>
-          <Suspense fallback={<p className="mono muted" role="status">Loading the record…</p>}>
+          <Suspense fallback={<CityLoading />}>
             <Tabs sp={props.searchParams} id={id} />
           </Suspense>
         </div>

@@ -1,3 +1,4 @@
+import CityLoading from "@/components/CityLoading";
 import { Suspense } from "react";
 import PrefetchTabs from "@/components/PrefetchTabs";
 import Link from "@/components/Link";
@@ -12,7 +13,7 @@ export default async function OpenData(props: PageProps<"/data">) {
   return (
     <div className="page">
       <h1>Open data</h1>
-      <Suspense fallback={<p className="mono muted" role="status">Loading the record…</p>}>
+      <Suspense fallback={<CityLoading />}>
         <Sections sp={props.searchParams} />
       </Suspense>
     </div>

@@ -1,3 +1,4 @@
+import CityLoading from "@/components/CityLoading";
 import { Suspense } from "react";
 import PrefetchTabs from "@/components/PrefetchTabs";
 import Link from "@/components/Link";
@@ -84,7 +85,7 @@ export default async function Targets({ searchParams }: PageProps<"/targets">) {
     <div className="page pol-page">
       <h1>Policy</h1>
       <p className="lede">Browse the bills, rules, elections, and agencies that the money, lobbying, and positions reach.</p>
-      <Suspense fallback={<p className="mono muted" role="status">Loading the record…</p>}>
+      <Suspense fallback={<CityLoading />}>
         <Listing sp={searchParams} />
       </Suspense>
     </div>

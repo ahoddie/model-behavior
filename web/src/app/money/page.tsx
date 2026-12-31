@@ -1,3 +1,4 @@
+import CityLoading from "@/components/CityLoading";
 import { Suspense } from "react";
 import { moneyFlows, moneyStarts, moneyChainFlows, moneyChainStarts, getNodeSummary } from "@/lib/data";
 import { fmtMoney } from "@/lib/format";
@@ -42,7 +43,7 @@ export default async function Money(props: PageProps<"/money">) {
     <div className="page wide">
       <h1>Nodes</h1>
       <p className="lede">Pick a giver to follow its spending and contributions on record step by step.</p>
-      <Suspense fallback={<p className="mono muted" role="status">Loading the record…</p>}>
+      <Suspense fallback={<CityLoading />}>
         <Trace sp={props.searchParams} />
       </Suspense>
     </div>
