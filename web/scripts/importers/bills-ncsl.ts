@@ -78,7 +78,8 @@ async function search(st: string, year: string): Promise<string> {
   // Some visits get the page without its search form, so ask again after a minute, twice.
   let cookie = "", page = "", got = "", idx: string | undefined;
   for (let i = 0; idx === undefined; i++) {
-    if (i === 3) throw new Error(`no state box for ${st} (${got})`);
+    // A refusal is an answer: NCSL not wanting this read is not something to try again.
+    if (i === 3 || /^HTTP 4/.test(got)) throw new Error(`no state box for ${st} (${got})`);
     if (i) await sleep(60_000);
     const r0 = await politeFetch(URL_DB, { signal: AbortSignal.timeout(90_000) });
     cookie = (r0.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]).join("; ");
@@ -174,6 +175,10 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const states = process.argv.slice(2).filter((a) => /^[a-z]{2}$/.test(a));
-  console.log("bills-ncsl kept", await run(states.length ? { states } : {}));
+  // --if-missed: only when tonight's run failed because the page came without its search form. That lasts for a whole run
+  // and is gone by a later one, so the nightly job's second half tries once more.
+  const [last] = (await pool.query(`SELECT ok, message FROM import_runs WHERE importer='bills-ncsl' ORDER BY started_at DESC LIMIT 1`)).rows;
+  if (process.argv.includes("--if-missed") && (last?.ok || /HTTP 4\d\d/.test(last?.message ?? ""))) console.log("bills-ncsl: nothing to make up");
+  else console.log("bills-ncsl kept", await run(states.length ? { states } : {}));
   await pool.end();
 }

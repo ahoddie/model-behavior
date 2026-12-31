@@ -79,7 +79,7 @@ export async function run() {
     if (next !== undefined) writeFileSync(cursorFile, JSON.stringify({ next }));
   };
   const t0 = Date.now();
-  const spent = () => BUDGET_MS > 0 && Date.now() - t0 > BUDGET_MS;
+  const spent = (share = 1) => BUDGET_MS > 0 && Date.now() - t0 > BUDGET_MS * share;
   let found = 0, read = 0; // articles not seen before, and those the model read
   // Fetch one article and read it if it qualifies. Reading takes the runner's CPU a minute or more, so callers check the
   // budget before each one.
@@ -95,16 +95,16 @@ export async function run() {
     if (n === null) seen.delete(art.url); else added += n; // a failed article is tried again next time
   };
   try {
-    // 1. Publishers' feeds.
+    // 1. Publishers' feeds, for at most two thirds of the time.
     let feedsRead = 0, same = 0;
     for (const url of feeds) {
-      if (spent()) break;
+      if (spent(2 / 3)) break;
       let items: Art[] | null, cut = false;
       try { items = await feedItems(url); feedsRead++; } catch (e) { console.warn(`feed ${url}: ${(e as Error).message}`); continue; }
       if (!items) { same++; continue; }
       for (const art of items) {
         if (seen.has(art.url)) continue;
-        if (spent()) { cut = true; break; }
+        if (spent(2 / 3)) { cut = true; break; }
         await take(art);
         if (!seen.has(art.url)) cut = true; // failed: read this feed again next time
         await sleep(1000);

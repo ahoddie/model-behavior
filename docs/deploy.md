@@ -138,7 +138,7 @@ three jobs. About links to it. Search engines are told to stay out, but anyone w
 |---|---|
 | Lobbying | One search for everything filed since the last good run, matched here. Goes name by name only for new groups, after a gap of 30 days, or when a quarterly deadline makes the one search longer. `--full` forces it, `--dry-run` writes nothing |
 | Congress | File list first, then only files with a newer date |
-| Other states | Each bill carries a fingerprint; a bill that matches is not saved again |
+| Other states | Each bill carries a fingerprint; a bill that matches is not saved again. NCSL's page sometimes comes without its search form for a whole run, so the second job tries once more if the first try failed |
 | FEC bulk files, New York lobbying | The date the file changed is checked first |
 | California lobbying | Once a week, and only the one table needed: 53 MB out of a 1.6 GB archive |
 | News feeds, blogs | ETag and Last-Modified (`scripts/lib/if-changed.ts`, kept in `data/cache/http-seen.json`) |
