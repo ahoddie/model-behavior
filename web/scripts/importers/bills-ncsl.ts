@@ -76,13 +76,14 @@ export function stageFor(b: NcslBill): { stage: Stage; date: string | null } {
 
 async function search(st: string, year: string): Promise<string> {
   // Some visits get the page without its search form, so ask again after a minute, twice.
-  let cookie = "", page = "", idx: string | undefined;
+  let cookie = "", page = "", got = "", idx: string | undefined;
   for (let i = 0; idx === undefined; i++) {
-    if (i === 3) throw new Error(`no state box for ${st}`);
+    if (i === 3) throw new Error(`no state box for ${st} (${got})`);
     if (i) await sleep(60_000);
     const r0 = await politeFetch(URL_DB, { signal: AbortSignal.timeout(90_000) });
     cookie = (r0.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]).join("; ");
     page = await r0.text();
+    got = `HTTP ${r0.status}, ${page.length} characters, "${clean(page.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "no title").slice(0, 80)}"`;
     idx = page.match(new RegExp(`name="${P.replace(/\$/g, "\\$")}ckBxStates\\$(\\d+)" value="${st.toUpperCase()}"`))?.[1];
   }
   const f = new URLSearchParams();

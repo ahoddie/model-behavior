@@ -12,12 +12,12 @@ export const SOURCES: Source[] = [
   { key: "bills-ncsl", name: "NCSL", url: "https://www.ncsl.org/financial-services/artificial-intelligence-legislation-database", what: "AI bills in the other states", how: "Searches each state, then saves only the bills that differ.", every: "Every night", hours: 54 },
   { key: "lda", name: "Senate lobbying reports", url: "https://lda.gov", what: "Federal lobbying by the groups on the map", how: "Asks once for everything filed since the last run, then looks for the groups on the map.", every: "Every night", hours: 54 },
   { key: "fec-bulk-2026", name: "Federal Election Commission", url: "https://www.fec.gov/data/browse-data/?tab=bulk-data", what: "PAC spending, transfers, and gifts", how: "Reads a bulk file only when the FEC has replaced it.", every: "Every night", hours: 54 },
-  { key: "regulations", name: "Regulations.gov", url: "https://www.regulations.gov", what: "Comments on federal rules", how: "Works through the groups a few at a time, and never opens a comment twice.", every: "Every night", hours: 54 },
-  { key: "state-lobbying", name: "New York lobbying reports", url: "https://data.ny.gov/d/8bmh-tuz3", what: "State lobbying", how: "Checks whether New York has updated its file. Its open file stops in 2018.", every: "Every night", hours: 54 },
+  { key: "regulations", name: "Regulations.gov", url: "https://www.regulations.gov", what: "Comments on federal rules", how: "Asks for every new comment on AI, then checks who sent each in a public copy.", every: "Every night", hours: 54 },
+  { key: "state-lobbying", name: "State lobbying reports", url: "https://data.ny.gov/d/qym9-xzj6", what: "Lobbying in California and New York", how: "Reads California's file once a week, and New York's when it has been updated.", every: "Every night", hours: 54 },
   { key: "propublica", name: "ProPublica Nonprofit Explorer", url: "https://projects.propublica.org/nonprofits/", what: "Nonprofits' 990 tax forms", how: "Looks once a week, since these come out a few times a year.", every: "Weekly", hours: 24 * 9 },
-  { key: "news", name: "News", url: "https://www.gdeltproject.org", what: "Quotes on AI policy", how: "Skips feeds that have not changed, then reads each new article once.", every: "4 times a day", hours: 30 },
-  { key: "blogs", name: "Company blogs", url: "https://github.com/ahoddie/model-behavior/blob/master/config/feeds.json", what: "What labs and investors publish", how: "Skips pages that have not changed.", every: "4 times a day", hours: 30 },
-  { key: "social", name: "Bluesky", url: "https://bsky.app", what: "Posts on AI policy", how: "Reads the public feed of each account on the map.", every: "4 times a day", hours: 30 },
+  { key: "news", name: "News", url: "https://www.gdeltproject.org", what: "Quotes on AI policy", how: "Reads publishers' feeds, then looks for everyone on the map in the quotations GDELT collects worldwide.", every: "4 times a day", hours: 30 },
+  { key: "blogs", name: "Company blogs", url: "https://github.com/ahoddie/model-behavior/blob/master/config/feeds.json", what: "What labs and investors publish", how: "Skips pages that have not changed, and reads each post once.", every: "4 times a day", hours: 30 },
+  { key: "social", name: "Bluesky", url: "https://bsky.app", what: "Posts on AI policy", how: "Reads the accounts that groups link to from their own websites.", every: "4 times a day", hours: 30 },
 ];
 
 export type Day = { date: string; state: "ok" | "failed" | "none"; runs: number; added: number };

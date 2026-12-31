@@ -21,7 +21,7 @@ function Row({ s }: { s: SourceHealth }) {
         {s.days.map((d) => <i key={d.date} className={`win ${d.state === "ok" ? "s" : d.state === "failed" ? "o" : "none"}`} title={dayText(d)} />)}
       </div>
       <div className="hl-now"><b className={s.state === "ok" ? undefined : "off"}>{STATE[s.state]}</b><span>{s.last ? `Last good run ${when(s.last)}` : "No good run in 30 days"}</span></div>
-      <p className="hl-how">{s.how} {s.every}{s.minutes ? `, about ${s.minutes} min` : ""}.{s.problem && <> {s.problem}</>}</p>
+      <p className="hl-how">{s.how} {s.every}{s.minutes ? `, about ${s.minutes} min` : ""}.{s.last && !s.added && " Nothing new in 30 days."}{s.problem && <> {s.problem}</>}</p>
     </li>
   );
 }
