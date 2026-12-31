@@ -38,7 +38,8 @@ stops).
 ## 2. Create the Neon database
 
 The simplest route is through Vercel (step 4): on the Vercel project, open **Storage**, choose **Neon**, and create a
-database in **US East (Washington, D.C.)**, which is where `web/vercel.json` runs the site. Choose **Postgres 16** if it
+database in **US East (Ohio)**, `us-east-2`. `web/vercel.json` runs the site in `cle1` (Cleveland), which is that same
+region; if the database is ever anywhere else, change `regions` to match, since every query crosses that gap. Choose **Postgres 16** if it
 asks, to match the local one. Vercel then adds `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct) to the
 project for you.
 
