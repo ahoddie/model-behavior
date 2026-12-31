@@ -86,15 +86,18 @@ export default function MoneyCity({ data, direct }: { data: CityData; direct: nu
 
   // One line over the rooftops for each payment between the picked tower and a tower on the other side.
   useEffect(() => {
-    if (!pick || stacked) { setArcs([]); return; }
-    const b = box.current!.getBoundingClientRect();
-    const at = (k: string) => { const r = tops.current.get(k)?.getBoundingClientRect(); return r ? [r.left + r.width / 2 - b.left, r.top - b.top - 4] : null; };
-    setArcs(mine.flatMap((p) => {
-      const a = at(`sf:${p.f}`), z = at(`dc:${p.t}`);
-      if (!a || !z) return [];
-      const top = Math.max(4, Math.min(a[1], z[1]) - 40);
-      return [`M${a[0]} ${a[1]}C${a[0] + (z[0] - a[0]) * 0.25} ${top} ${a[0] + (z[0] - a[0]) * 0.75} ${top} ${z[0]} ${z[1]}`];
-    }));
+    if (!pick || stacked) return;
+    const frame = requestAnimationFrame(() => {
+      const b = box.current!.getBoundingClientRect();
+      const at = (k: string) => { const r = tops.current.get(k)?.getBoundingClientRect(); return r ? [r.left + r.width / 2 - b.left, r.top - b.top - 4] : null; };
+      setArcs(mine.flatMap((p) => {
+        const a = at(`sf:${p.f}`), z = at(`dc:${p.t}`);
+        if (!a || !z) return [];
+        const top = Math.max(4, Math.min(a[1], z[1]) - 40);
+        return [`M${a[0]} ${a[1]}C${a[0] + (z[0] - a[0]) * 0.25} ${top} ${a[0] + (z[0] - a[0]) * 0.75} ${top} ${z[0]} ${z[1]}`];
+      }));
+    });
+    return () => cancelAnimationFrame(frame);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pick, width, stacked]);
 
@@ -118,7 +121,7 @@ export default function MoneyCity({ data, direct }: { data: CityData; direct: nu
         ) : <p>{fmtMoney(direct)} in direct giving. Every window is $1 million.</p>}
       </figcaption>
       <div className="mc-city" ref={box}>
-        <svg className="mc-arcs" aria-hidden>{arcs.map((d) => <path key={d} d={d} pathLength={1} />)}</svg>
+        <svg className="mc-arcs" aria-hidden>{(pick && !stacked ? arcs : []).map((d) => <path key={d} d={d} pathLength={1} />)}</svg>
         {city("sf", givers)}
         {city("dc", recipients)}
       </div>
