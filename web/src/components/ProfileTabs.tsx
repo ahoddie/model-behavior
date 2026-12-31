@@ -1,8 +1,9 @@
 "use client";
 // Profile tabs that switch in the browser. Every tab's content arrives with the page, but a panel is only built the first
 // time its tab is opened: building all six up front made a large profile freeze for seconds. After that, choosing a tab only
-// changes which panel shows and rewrites the address, so there is no request and nothing to wait for. Back and forward, and a link
-// straight to ?tab=…, land on the same panel. The address is read directly (not through the router's useSearchParams,
+// changes which panel shows and rewrites the address, so there is no request and nothing to wait for. The address is replaced,
+// not added to history: Back leaves the profile, and returning to it, or a link straight to ?tab=…, lands on the same panel.
+// The address is read directly (not through the router's useSearchParams,
 // which updates as a low-priority transition) so the panel changes in the same frame as the click.
 // The statements panel is rendered for one filter (?kind, ?issue). While a filter is on, a tab link is an ordinary
 // navigation, so the server clears the filter instead of this showing a filtered list under an unfiltered address.
@@ -21,10 +22,10 @@ export function TabLink({ href, current, children }: { href: string; current?: b
     const q = new URLSearchParams(window.location.search);
     if (q.has("kind") || q.has("issue") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    window.history.pushState(null, "", href);
+    window.history.replaceState(null, "", href);
     window.dispatchEvent(new Event(CHANGED));
   };
-  return <NextLink href={href} prefetch={false} scroll={false} onClick={go} aria-current={current ? "page" : undefined}>{children}</NextLink>;
+  return <NextLink href={href} replace prefetch={false} scroll={false} onClick={go} aria-current={current ? "page" : undefined}>{children}</NextLink>;
 }
 
 // `search` is the query string the server rendered for, so the first paint and hydration agree with it.

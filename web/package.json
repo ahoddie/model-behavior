@@ -23,6 +23,7 @@
     "analyze-topics": "tsx scripts/analyze-topics.ts",
     "find-thin": "tsx scripts/find-thin.ts",
     "test:stance": "tsx --test scripts/test-stance.ts",
+    "test:speaker": "tsx --test scripts/test-speaker.ts",
     "statements:run": "tsx scripts/importers/statements/run.ts",
     "statements:watchlist": "tsx scripts/importers/statements/watchlist.ts",
     "statements:handles": "tsx scripts/importers/statements/handles.ts",

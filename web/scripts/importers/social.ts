@@ -2,32 +2,52 @@
 //  Bluesky: daily pull of each tracked handle's feed via the public AppView; `--firehose` subscribes to Jetstream
 //           (the filtered Bluesky firehose) for live posts from the tracked DIDs.
 //  X: only if X_BEARER_TOKEN is set (API v2 user timelines).
-// Handles live on nodes: external_ids.bluesky = "handle.bsky.social", external_ids.x = "username".
+// Bluesky handles come from stmt_handles (only those verified against the account holder's own site or domain; see
+// scripts/group-accounts.ts and statements/handles.ts) and from external_ids.bluesky. X: external_ids.x = "username".
 // Posts are kept only when they touch AI policy; quotes come from the post text itself.
 import "../env.ts";
 import { q } from "../../src/lib/db.ts";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { REPO } from "../env.ts";
 import { startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
 import { ingestDocument, tryIngest, POLICY_TERMS } from "../lib/text.ts";
 
 const BSKY = "https://public.api.bsky.app/xrpc";
 const postUrl = (handle: string, uri: string) => `https://bsky.app/profile/${handle}/post/${uri.split("/").pop()}`;
 
+// Posts already read, so the model reads each once. SOCIAL_BUDGET_MIN stops a run; the posts left are read next time.
+const readFile_ = join(REPO, "data/cache/social-read.json");
+const BUDGET_MS = Number(process.env.SOCIAL_BUDGET_MIN ?? 0) * 60_000;
+let summary = "";
 async function bluesky(nodes: { id: string; external_ids: any }[]) {
-  let added = 0;
+  let added = 0, answered = 0, posts = 0, about = 0, left = 0;
+  const read = new Set<string>(existsSync(readFile_) ? JSON.parse(readFileSync(readFile_, "utf8")) : []), t0 = Date.now();
   for (const n of nodes) {
     const handle = n.external_ids.bluesky;
     const res = await politeFetch(`${BSKY}/app.bsky.feed.getAuthorFeed?actor=${encodeURIComponent(handle)}&limit=50&filter=posts_no_replies`);
-    if (!res.ok) continue;
+    if (!res.ok) { console.warn(`bluesky ${handle}: ${res.status}`); continue; }
+    answered++;
     for (const item of (await res.json()).feed ?? []) {
       const p = item.post;
       if (p.author?.handle !== handle) continue; // skip reposts
+      posts++;
       const text: string = p.record?.text ?? "";
-      if (!POLICY_TERMS.test(text) || !/\bAI\b|artificial intelligence|model|compute|chip/i.test(text)) continue;
-      added += await tryIngest({ text, url: postUrl(handle, p.uri), date: (p.record?.createdAt ?? p.indexedAt).slice(0, 10), platform: "Bluesky",
-        kind: "post", only: [n.id], origin: "importer:bluesky" }) ?? 0;
+      if (!POLICY_TERMS.test(text) || !/\bAI\b|artificial intelligence|\bcompute\b|\bchips?\b/i.test(text)) continue;
+      const date = String(p.record?.createdAt ?? p.indexedAt).slice(0, 10);
+      if (read.has(p.uri) || Date.parse(date) < Date.now() - 30 * 864e5) continue;
+      if (BUDGET_MS && Date.now() - t0 > BUDGET_MS) { left++; continue; }
+      about++;
+      const got = await tryIngest({ text, url: postUrl(handle, p.uri), date, platform: "Bluesky", kind: "post", only: [n.id], origin: "importer:bluesky" });
+      if (got === null) continue; // the model failed on it: tried again next time
+      added += got; read.add(p.uri);
+      mkdirSync(join(REPO, "data/cache"), { recursive: true });
+      writeFileSync(readFile_, JSON.stringify([...read].slice(-10000)));
     }
     await sleep(500);
   }
+  summary = `${answered} of ${nodes.length} accounts read, ${posts} posts, ${about} new on AI policy${left ? `, ${left} left for next time` : ""}`;
+  if (nodes.length && !answered) throw new Error("no Bluesky account answered");
   return added;
 }
 
@@ -74,14 +94,18 @@ async function x(nodes: { id: string; external_ids: any }[]) {
 }
 
 export async function run() {
-  const bs = await q<{ id: string; external_ids: any }>(`SELECT id, external_ids FROM nodes WHERE external_ids ? 'bluesky'`);
+  const bs = await q<{ id: string; external_ids: any }>(
+    `SELECT DISTINCT ON (h) id, jsonb_build_object('bluesky', h) AS external_ids FROM (
+       SELECT id, external_ids->>'bluesky' AS h FROM nodes WHERE external_ids ? 'bluesky'
+       UNION ALL SELECT node_id, handle FROM stmt_handles WHERE platform='bluesky' AND status='verified') a ORDER BY h, id`);
   if (process.argv.includes("--firehose")) return firehose(bs);
   const runId = await startRun("social");
   let added = 0;
   try {
     added += await bluesky(bs);
     added += await x(await q(`SELECT id, external_ids FROM nodes WHERE external_ids ? 'x'`));
-    await endRun(runId, true, added);
+    console.log(`social: ${summary}`);
+    await endRun(runId, true, added, summary);
   } catch (e) { await endRun(runId, false, added, String(e)); throw e; }
   return added;
 }

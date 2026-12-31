@@ -9,7 +9,7 @@ export async function GET(req: Request) {
   const p = new URL(req.url).searchParams;
   const notes = [
     `stage is one of ${BILL_STAGES.join(", ")}. It is derived from the official status and action record; status_text is the latest action verbatim.`,
-    "Federal records come from GovInfo BILLSTATUS, California from LegInfo's public database, other states from Open States. Records with source 'research' are drafts or provisions no feed covers.",
+    "Federal records come from GovInfo BILLSTATUS, California from LegInfo's public database, other states from NCSL and Open States. Records with source 'research' are drafts or provisions no feed covers.",
     "A bill is included when its title or the source's subject terms name AI, or when it is on the map (node_id).",
   ];
   if (p.get("counts") === "jurisdiction") return envelope("bill_jurisdiction_counts", await billJurisdictionCounts(), notes);

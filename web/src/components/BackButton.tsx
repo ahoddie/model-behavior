@@ -3,23 +3,26 @@
 // ("Anthropic", "Policy"); opened from elsewhere (a shared link, a new tab), it goes to the item's list ("All bills").
 // Page names come from PageNames (in the layout), which notes each page's title as the reader moves through the site.
 import { useSyncExternalStore } from "react";
-import { useRouter } from "next/navigation";
 import { NAV } from "./MainNav";
 
-// The previous history entry, when it is a page of this site. The Navigation API sees in-app moves too; the referrer only
-// sees full loads.
+// The last history entry that is a different page, when that page is on this site: "<steps> <path>". Entries for other tabs or
+// sections of this same page are passed over. The Navigation API sees in-app moves too; the referrer only sees full loads.
 function previousOnSite(): string | null {
   try {
     const nav = (window as any).navigation;
     if (nav?.entries && nav.currentEntry) {
-      const prev = nav.entries()[nav.currentEntry.index - 1];
-      if (!prev?.url) return null;
-      const u = new URL(prev.url);
-      return u.origin === location.origin ? u.pathname + u.search : null;
+      const entries = nav.entries(), here = nav.currentEntry.index;
+      for (let i = here - 1; i >= 0; i--) {
+        if (!entries[i].url) return null;
+        const u = new URL(entries[i].url);
+        if (u.origin !== location.origin) return null;
+        if (u.pathname !== location.pathname) return `${here - i} ${u.pathname}${u.search}`;
+      }
+      return null;
     }
     if (document.referrer && history.length > 1) {
       const u = new URL(document.referrer);
-      return u.origin === location.origin ? u.pathname + u.search : null;
+      return u.origin === location.origin && u.pathname !== location.pathname ? `1 ${u.pathname}${u.search}` : null;
     }
   } catch {}
   return null;
@@ -41,16 +44,16 @@ function nameFor(path: string): string | null {
 const noSubscribe = () => () => {};
 
 export default function BackButton({ fallback, fallbackLabel, icon }: { fallback: string; fallbackLabel: string; icon?: boolean }) {
-  const router = useRouter();
   // Server render and first paint say where the fallback goes; once the browser knows the history, the name follows it.
-  const path = useSyncExternalStore(noSubscribe, previousOnSite, () => null);
-  const prev = path ? { path, name: nameFor(path) } : null;
+  const found = useSyncExternalStore(noSubscribe, previousOnSite, () => null);
+  const [steps, path] = found?.split(" ") ?? [];
+  const prev = path ? { steps: Number(steps), name: nameFor(path) } : null;
   const label = prev ? prev.name ?? "Back" : fallbackLabel;
   return (
     <a className={`back${icon ? " icon" : ""}`} href={fallback} aria-label={icon ? `Back to ${label === "Back" ? "the previous page" : label}` : undefined}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-        if (prev) { e.preventDefault(); router.back(); }
+        if (prev) { e.preventDefault(); history.go(-prev.steps); }
       }}>
       <span className="arr" aria-hidden>←</span>{!icon && <span>{label}</span>}
     </a>

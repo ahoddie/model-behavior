@@ -17,12 +17,15 @@ const all = await pool.query(
    FROM import_runs WHERE started_at >= $1 ORDER BY started_at`, [since]);
 const rows = all.rows.filter((r) => (!only.length || only.includes(r.importer)) && !ignore.includes(r.importer));
 
+// A site that turns a visit away (HTTP 403) is its own choice, not a fault to fix, so it doesn't turn the run red. /health
+// shows it, and calls the source late once it has gone too long without a good run.
+const refused = (r: { ok: boolean | null; message: string | null }) => !r.ok && /turned this visit away/.test(r.message ?? "");
 const problems = [
   ...steps.filter(([, o]) => o !== "success").map(([n, o]) => `step ${n}: ${o || "did not run"}`),
-  ...rows.filter((r) => r.cut || !r.ok).map((r) => `${r.importer}: ${r.cut ? "cut off before it finished" : (r.message || "failed").replace(/\s+/g, " ").slice(0, 200)}`),
+  ...rows.filter((r) => r.cut || (!r.ok && !refused(r))).map((r) => `${r.importer}: ${r.cut ? "cut off before it finished" : (r.message || "failed").replace(/\s+/g, " ").slice(0, 200)}`),
 ];
 const table = ["| Importer | Result | Added | Minutes |", "| --- | --- | ---: | ---: |",
-  ...rows.map((r) => `| ${r.importer} | ${r.cut ? "cut off" : r.ok ? "ok" : "failed"} | ${r.added ?? 0} | ${r.min} |`)].join("\n");
+  ...rows.map((r) => `| ${r.importer} | ${r.cut ? "cut off" : r.ok ? "ok" : refused(r) ? "turned away" : "failed"} | ${r.added ?? 0} | ${r.min} |`)].join("\n");
 const text = `${table}\n\n${problems.length ? `**Problems**\n\n${problems.map((p) => `- ${p}`).join("\n")}` : "No problems."}\n`;
 console.log(text);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);

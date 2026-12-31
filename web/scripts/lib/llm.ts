@@ -8,9 +8,13 @@
 //   LLM_MAX_WAIT_S  default 90: on a rate limit (429, or 503 with Retry-After), wait and retry if the server asks for at
 //                   most this long; past that, or after 5 waits, throw LlmRateLimited so the caller can stop cleanly
 //                   and pick up next run (the disk cache keeps what is done).
+//   LLM_TIMEOUT_S   default 300: how long one answer may take. A GitHub runner reads about 13 tokens a second, so a first
+//                   prompt (the target list plus an article) takes over 6 minutes there; reader.yml allows 15.
 // Every call: temperature 0, fixed seed, JSON-schema-constrained output, validated against the schema, retried on
 // malformed or invalid JSON, cached on disk by (prompt version, input hash). Every result carries extraction meta.
 import { createHash } from "node:crypto";
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,10 +42,26 @@ function retryAfter(r: Response): number {
   }
   return 20;
 }
+const TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_S ?? 300) * 1000;
+// node:http and not fetch: Node's fetch gives up when no headers arrive for 300 seconds, whatever signal it is given, and
+// the server sends none until the model has read the whole prompt.
+function send(url: string, body: string): Promise<Response> {
+  return new Promise((ok, fail) => {
+    const req = (url.startsWith("https:") ? httpsRequest : httpRequest)(url, { method: "POST", headers: { ...headers(), "Content-Length": String(Buffer.byteLength(body)) }, signal: AbortSignal.timeout(TIMEOUT_MS) }, (res) => {
+      const parts: Buffer[] = [];
+      res.on("data", (d) => parts.push(d)).on("error", fail).on("end", () => {
+        const h = new Headers();
+        for (const [k, v] of Object.entries(res.headers)) if (v !== undefined) h.set(k, [v].flat().join(", "));
+        ok(new Response(Buffer.concat(parts), { status: res.statusCode ?? 502, headers: h }));
+      });
+    });
+    req.on("error", fail).end(body);
+  });
+}
 // One HTTP call with rate-limit backoff.
 async function post(path: string, body: unknown): Promise<Response> {
   for (let wait = 0; ; wait++) {
-    const r = await fetch(`${LLM_BASE_URL}${path}`, { method: "POST", headers: headers(), body: JSON.stringify(body), signal: AbortSignal.timeout(300_000) });
+    const r = await send(`${LLM_BASE_URL}${path}`, JSON.stringify(body));
     if (r.status !== 429 && !(r.status === 503 && r.headers.has("retry-after"))) return r;
     const s = retryAfter(r);
     const detail = `${r.status} ${(await r.text()).slice(0, 160)}`;

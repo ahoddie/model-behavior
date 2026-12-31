@@ -139,10 +139,13 @@ three jobs. About links to it. Search engines are told to stay out, but anyone w
 |---|---|
 | Lobbying | One search for everything filed since the last good run, matched here. Goes name by name only for new groups, after a gap of 30 days, or when a quarterly deadline makes the one search longer. `--full` forces it, `--dry-run` writes nothing |
 | Congress | File list first, then only files with a newer date |
-| Other states | Each bill carries a fingerprint; a bill that matches is not saved again |
+| Other states (NCSL) | Each bill carries a fingerprint; a bill that matches is not saved again. NCSL turns some visits away with a security check (HTTP 403), mostly ones from GitHub's servers. The run stops at the first one and asks again the next night; don't retry it or work around it |
+| Other states (Open States) | A public copy of its database, new on the first of each month: 11 GB, of which only the bill tables are read, about 1.3 GB (`scripts/lib/pgdump.ts`). Other nights it only checks for a new copy. It takes over a bill's history when it has newer actions than NCSL |
 | FEC bulk files, New York lobbying | The date the file changed is checked first |
+| California lobbying | Once a week, and only the one table needed: 53 MB out of a 1.6 GB archive |
 | News feeds, blogs | ETag and Last-Modified (`scripts/lib/if-changed.ts`, kept in `data/cache/http-seen.json`) |
-| Regulations.gov | Comments already read are remembered (`data/cache/regulations-read.json`) |
+| Regulations.gov | One search for new comments on AI; who sent each comes from [Mirrulations](https://registry.opendata.aws/mirrulations/), a public copy with no daily limit. Comments already read are remembered (`data/cache/regulations-read.json`) |
+| Blogs, Bluesky | Posts already read are remembered (`blogs-read.json`, `social-read.json`) |
 | 990s | Once a week |
 
 What limits each one is the source or the database, not GitHub's minutes:
@@ -151,15 +154,19 @@ What limits each one is the source or the database, not GitHub's minutes:
   model, so the database sleeps through most of it. A job that queried around the clock would use up the month in about
   17 days at the smallest size, and the site would go down with it. Check usage in the Neon console after changing a schedule.
 - **DEMO_KEY** (Regulations.gov) allows about 10 calls a day **per IP**, and runner IPs are shared, so the allowance may
-  already be gone when the job starts. The importer stops at the first 429 without failing and continues the next night,
-  and it never opens the same comment twice. A free key from api.data.gov (`DATA_GOV_KEY`) avoids the limit. The FEC's
-  own API shares it, so `importers/fec.ts` is run by hand only; the FEC's bulk files need no key.
+  already be gone when the job starts. A night needs one or two for the comments on AI; the rest go to searching for
+  groups by name, in rotation. The run is marked failed only when not even the first search got through. The FEC's own API
+  shares the limit, so `importers/fec.ts` is run by hand only; the FEC's bulk files need no key.
 - **News.** `NEWS_BUDGET_MIN: 180` per run. It reads the publishers' feeds in `config/feeds.json` ("news") first, checking
-  each article against everyone on the site, then searches GDELT name by name from where it stopped
-  (`data/cache/news-cursor.json`). GDELT allows one request every 5 seconds and often refuses shared IPs; the run then
-  stops there and says so. To add an outlet, add its feed. Leave out ones that answer 403: they don't want to be read this way.
+  each article against everyone on the site, then GDELT's [quotation files](https://blog.gdeltproject.org/announcing-the-global-quotation-graph/)
+  from where it stopped (`data/cache/news-gdelt.json`), at most 3 days back. Those are plain downloads with no request
+  limit, unlike GDELT's search. To add an outlet, add its feed. Leave out ones that answer 403: they don't want to be read this way.
+- **The model.** The runner's CPU reads about 13 tokens a second, so it is given the passages around quotations and policy
+  terms and not whole pages, and `LLM_TIMEOUT_S: 900` lets the long first prompt finish.
+- **Bluesky.** `scripts/group-accounts.ts --apply` looks for accounts that groups' own websites prove are theirs. Run it by
+  hand after adding groups.
 - `ANALYZE_BUDGET_MIN: 45` per run. A statement takes a minute or two on the runner's CPU.
-- `REGULATIONS_BUDGET_MIN: 20`, resuming at the org where it stopped.
+- `REGULATIONS_BUDGET_MIN: 20`, resuming where it stopped.
 - Every step has its own timeout, and every job stops before GitHub's 6 hours.
 - GitHub's terms ask that Actions be used for the project in the repository and not put an outsized load on its servers.
   Collecting this site's data fits that. Running it harder than the sources can supply would not.
@@ -167,5 +174,5 @@ What limits each one is the source or the database, not GitHub's minutes:
 Resume state (`data/cache`) is carried between runs with the Actions cache, one copy for the nightly job and one for the
 reader. If it's ever lost, the importers start over from the top, which only costs time.
 
-Not run in the cloud: podcast and YouTube transcripts (they need yt-dlp and Whisper) and the CAL-ACCESS bulk download
-for California lobbying (about 1.5 GB; `--ca-download`). Both still run on the Mac if you ask for them.
+Not run in the cloud: podcast and YouTube transcripts, which need yt-dlp and Whisper. They still run on the Mac if you ask
+for them.

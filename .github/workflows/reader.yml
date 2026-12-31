@@ -1,4 +1,4 @@
-# Reads the news (publishers' feeds in config/feeds.json, then GDELT), Bluesky, and company blogs through the day, then labels newly approved quotes. New quotes wait as
+# Reads the news (publishers' feeds in config/feeds.json, then GDELT's quotation files), Bluesky, and company blogs through the day, then labels newly approved quotes. New quotes wait as
 # "pending" until a person approves them on the review screen; nothing here publishes one.
 #
 # Each run reads for NEWS_BUDGET_MIN minutes and saves its place, and the next picks up there. To read for more or less of
@@ -33,6 +33,9 @@ jobs:
       REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
       NEWS_BUDGET_MIN: "180"
       ANALYZE_BUDGET_MIN: "45"
+      SOCIAL_BUDGET_MIN: "25"
+      BLOGS_BUDGET_MIN: "30"
+      LLM_TIMEOUT_S: "900"   # the runner's CPU needs over 6 minutes for the first prompt, and a minute or two after that
       OLLAMA_HOST: http://localhost:11434
       LLM_BASE_URL: http://localhost:11434/v1
     services:
@@ -63,7 +66,7 @@ jobs:
         id: start
         run: echo "at=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
 
-      # The place in the news rotation, the articles already read, and the model's answers. The first run starts from the
+      # The place in the GDELT files, the articles already read, and the model's answers. The first run starts from the
       # nightly job's copy, which held these until this workflow took over.
       - name: Restore reading state
         uses: actions/cache/restore@v4
@@ -84,14 +87,18 @@ jobs:
       - name: Bluesky and blogs
         id: posts
         continue-on-error: true
-        timeout-minutes: 60
-        run: pnpm exec tsx scripts/importers/social.ts && pnpm exec tsx scripts/importers/blogs.ts
+        timeout-minutes: 90
+        run: |
+          a=0
+          pnpm exec tsx scripts/importers/social.ts || a=1   # blogs run either way
+          pnpm exec tsx scripts/importers/blogs.ts || a=1
+          exit $a
 
       - name: News
         id: news
         continue-on-error: true
         timeout-minutes: 200
-        run: pnpm exec tsx scripts/importers/news.ts --timespan=7d
+        run: pnpm exec tsx scripts/importers/news.ts --days=3
 
       # Refreshes the site itself when it labels anything.
       - name: Label newly approved quotes
