@@ -672,7 +672,7 @@ export async function getNameIndex() {
 }
 
 // ── Public bill records (table bills) ──
-// Every AI-relevant bill found in an official source: Congress (GovInfo), California (LegInfo), other states (Open States).
+// Every AI-relevant bill found in an official source: Congress (GovInfo), California (LegInfo), other states (NCSL and Open States).
 // Bills on the map carry node_id. Sorted federal first, then states by name, then most recent action first.
 export type BillRecord = { id: string; jurisdiction: string; jurisdiction_name: string; jurisdiction_sort: number; level: "federal" | "state";
   session: string; identifier: string; chamber: string | null; title: string; introduced_date: string | null; stage: BillStage; stage_date: string | null;

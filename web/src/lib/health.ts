@@ -9,7 +9,8 @@ type Source = { key: string; name: string; url: string; what: string; how: strin
 export const SOURCES: Source[] = [
   { key: "bills-federal", name: "Congress", url: "https://www.govinfo.gov/bulkdata/BILLSTATUS", what: "AI bills in the House and Senate", how: "Reads the list of bill files and opens only those changed since the last look.", every: "8 times a day", hours: 30 },
   { key: "bills-ca", name: "California Legislature", url: "https://downloads.leginfo.legislature.ca.gov", what: "AI bills in California", how: "Reads 3 MB of a 1 GB file.", every: "8 times a day", hours: 30 },
-  { key: "bills-ncsl", name: "NCSL", url: "https://www.ncsl.org/financial-services/artificial-intelligence-legislation-database", what: "AI bills in the other states", how: "Searches each state, then saves only the bills that differ.", every: "Every night", hours: 54 },
+  { key: "bills-ncsl", name: "NCSL", url: "https://www.ncsl.org/financial-services/artificial-intelligence-legislation-database", what: "AI bills in the other states", how: "Asks once a night, and stops if NCSL turns the visit away.", every: "Every night", hours: 54 },
+  { key: "bills-openstates", name: "Open States", url: "https://open.pluralpolicy.com/data/", what: "AI bills in the other states", how: "Reads three tables of an 11 GB public file when a new one comes out, on the first of each month.", every: "Checked every night", hours: 54 },
   { key: "lda", name: "Senate lobbying reports", url: "https://lda.gov", what: "Federal lobbying by the groups on the map", how: "Asks once for everything filed since the last run, then looks for the groups on the map.", every: "Every night", hours: 54 },
   { key: "fec-bulk-2026", name: "Federal Election Commission", url: "https://www.fec.gov/data/browse-data/?tab=bulk-data", what: "PAC spending, transfers, and gifts", how: "Reads a bulk file only when the FEC has replaced it.", every: "Every night", hours: 54 },
   { key: "regulations", name: "Regulations.gov", url: "https://www.regulations.gov", what: "Comments on federal rules", how: "Asks for every new comment on AI, then checks who sent each in a public copy.", every: "Every night", hours: 54 },
@@ -26,9 +27,12 @@ export type SourceHealth = Omit<Source, "hours"> & {
 };
 export type Health = { at: string; sources: SourceHealth[]; waiting: number; lastChange: string | null };
 
+// A site can turn a visit away (403), as NCSL does some nights. What it gave last time still stands, so the source counts
+// as late only once it has gone too long without a good run.
+const turnedAway = (m: string | null) => /HTTP 403/.test(m ?? "");
 const problem = (m: string | null, cut: boolean) => {
   const code = m?.match(/\b(?:HTTP |[a-z]+ )([45]\d\d)\b/)?.[1];
-  return cut ? "The last run was cut off." : code === "429" ? "The source asked for fewer requests." : code ? `The source answered with error ${code}.`
+  return cut ? "The last run was cut off." : code === "403" ? "It turned the last visit away, and will be asked again next time." : code === "429" ? "The source asked for fewer requests." : code ? `The source answered with error ${code}.`
     : /^Error: LLM|model '/.test(m ?? "") ? "The model that reads articles was not available." : /no state box/.test(m ?? "") ? "The source's search form was missing."
     : /: read \d+ of \d+ bills/.test(m ?? "") ? "Some bills could not be read, so the source may have changed its pages."
     : /time.?out|no response|stalled|aborted/i.test(m ?? "") ? "The source took too long to answer." : /fetch failed|ENOTFOUND|ECONN/i.test(m ?? "") ? "The source could not be reached."
@@ -57,7 +61,7 @@ export async function getHealth(): Promise<Health> {
     });
     return {
       ...s, days, last: good?.finished_at ? new Date(good.finished_at).toISOString() : null,
-      state: !latest ? "never" : !latest.ok ? "failing" : now - +new Date(good!.finished_at!) > hours * 36e5 ? "late" : "ok",
+      state: !latest ? "never" : !latest.ok && !(good && turnedAway(latest.message)) ? "failing" : now - +new Date(good!.finished_at!) > hours * 36e5 ? "late" : "ok",
       minutes: good?.finished_at ? Math.max(1, Math.round((+new Date(good.finished_at) - +new Date(good.started_at)) / 6e4)) : null,
       added: days.reduce((n, d) => n + d.added, 0), note: good?.message?.trim().slice(0, 160) || null, problem: latest && !latest.ok ? problem(latest.message, !latest.finished_at) : null,
     };

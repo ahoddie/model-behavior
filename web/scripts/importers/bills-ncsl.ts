@@ -4,11 +4,12 @@
 // NCSL's summaries or topic tags. One search per state and year, a few seconds apart.
 //
 // California's bills come from LegInfo, so here NCSL's California list only widens which LegInfo bills count as AI
-// (bill_scan source 'ncsl-ca'). When OPENSTATES_API_KEY is set, bills-states refreshes these same rows.
+// (bill_scan source 'ncsl-ca'). bills-openstates refreshes these same rows when its copy is newer.
 import "../env.ts";
 import { createHash } from "node:crypto";
 import { pool } from "../../src/lib/db.ts";
 import { startRun, endRun, politeFetch, sleep } from "../lib/ingest.ts";
+import { billKey, bestMatch, yearsOf, type BillFace } from "../lib/same-bill.ts";
 import { upsertBill, saveHistory, linkCuratedBills, actionKind, type Stage, type BillAction } from "../lib/bills.ts";
 
 const URL_DB = "https://www.ncsl.org/financial-services/artificial-intelligence-legislation-database";
@@ -74,19 +75,18 @@ export function stageFor(b: NcslBill): { stage: Stage; date: string | null } {
   return { stage: "introduced", date: b.history[0]?.date ?? null };
 }
 
+// Some visits, mostly from GitHub's servers, get "Security verification required" (HTTP 403) in place of the page. That is
+// NCSL turning an automated reader away, so the run stops at the first one and asks again the next night. It is not
+// retried or worked around; bills-openstates keeps the same bills current from a source that is open to programs.
+class Refused extends Error { constructor() { super("NCSL turned this visit away (HTTP 403)"); } }
+
 async function search(st: string, year: string): Promise<string> {
-  // Some visits get the page without its search form, so ask again after a minute, twice.
-  let cookie = "", page = "", got = "", idx: string | undefined;
-  for (let i = 0; idx === undefined; i++) {
-    // A refusal is an answer: NCSL not wanting this read is not something to try again.
-    if (i === 3 || /^HTTP 4/.test(got)) throw new Error(`no state box for ${st} (${got})`);
-    if (i) await sleep(60_000);
-    const r0 = await politeFetch(URL_DB, { signal: AbortSignal.timeout(90_000) });
-    cookie = (r0.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]).join("; ");
-    page = await r0.text();
-    got = `HTTP ${r0.status}, ${page.length} characters, "${clean(page.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "no title").slice(0, 80)}"`;
-    idx = page.match(new RegExp(`name="${P.replace(/\$/g, "\\$")}ckBxStates\\$(\\d+)" value="${st.toUpperCase()}"`))?.[1];
-  }
+  const r0 = await politeFetch(URL_DB, { signal: AbortSignal.timeout(90_000) });
+  const cookie = (r0.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]).join("; ");
+  const page = await r0.text();
+  if (r0.status === 403) throw new Refused();
+  const idx = page.match(new RegExp(`name="${P.replace(/\$/g, "\\$")}ckBxStates\\$(\\d+)" value="${st.toUpperCase()}"`))?.[1];
+  if (idx === undefined) throw new Error(`no state box for ${st} (HTTP ${r0.status}, ${page.length} characters, "${clean(page.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "no title").slice(0, 80)}")`);
   const f = new URLSearchParams();
   for (const m of page.matchAll(/name="(__[A-Z]+)"[^>]*value="([^"]*)"/g)) f.set(m[1], m[2]);
   f.set(`${P}ckBxStates$${idx}`, st.toUpperCase());
@@ -96,6 +96,7 @@ async function search(st: string, year: string): Promise<string> {
   await sleep(1500);
   const r = await politeFetch(URL_DB, { method: "POST", body: f, signal: AbortSignal.timeout(180_000),
     headers: { cookie, "Content-Type": "application/x-www-form-urlencoded" } });
+  if (r.status === 403) throw new Refused();
   if (!r.ok) throw new Error(`NCSL ${st} ${year}: HTTP ${r.status}`);
   return r.text();
 }
@@ -107,12 +108,13 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
   const states = opts.states ?? (await pool.query(`SELECT code FROM jurisdictions WHERE level='state' ORDER BY sort`)).rows.map((r: any) => r.code);
   let kept = 0, added = 0, missed = 0;
   const failures: string[] = [], unread: string[] = [];
-  let same = 0;
+  let same = 0, refused = false;
   try {
     const byId = new Map<string, NcslBill & { years: Set<string> }>();
     states: for (const st of states) for (const year of years) {
       let html: string;
       try { html = await search(st, year); missed = 0; } catch (e) {
+        if (e instanceof Refused) { refused = true; failures.push(e.message); break states; }
         failures.push(`${st} ${year}: ${(e as Error).message}`);
         // The page itself is down or changed: stop asking after five in a row instead of trying every state.
         if (++missed >= 5) { failures.push("stopped after five misses in a row"); break states; }
@@ -132,8 +134,15 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
       console.log(`bills-ncsl ${st} ${year}: ${found.length}`);
       await sleep(GAP_MS);
     }
-    // A fingerprint of everything saved for a bill. A bill whose fingerprint is already on file is not written again.
-    const onFile = new Map((await pool.query(`SELECT id, external_ids->>'sig' AS sig FROM bills WHERE source='ncsl'`)).rows.map((r: any) => [r.id, r.sig]));
+    // A fingerprint of everything saved for a bill. A bill whose fingerprint is already on file is not written again, and
+    // neither is one whose history from Open States is as new as NCSL's.
+    const rows = (await pool.query(`SELECT id, jurisdiction, session, identifier, title, source, status_date::text, introduced_date::text, external_ids FROM bills WHERE source IN ('ncsl','openstates')`)).rows;
+    const onFile = new Map<string, any>(rows.map((r: any) => [r.id, r]));
+    const theirs = new Map<string, (BillFace & { id: string })[]>(); // bills Open States listed first, under its own session names
+    for (const r of rows) if (r.source === "openstates") {
+      const k = billKey(r.jurisdiction, r.identifier);
+      theirs.set(k, [...(theirs.get(k) ?? []), { id: r.id, st: r.jurisdiction, identifier: r.identifier, title: r.title, introduced: r.introduced_date, special: /special/.test(r.session), years: yearsOf(r.session, r.external_ids?.years ?? []) }]);
+    }
     const caIndex: string[] = [];
     for (const b of byId.values()) {
       if (b.st === "ca") {
@@ -145,15 +154,18 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
       const ident = identifierFor(b.st, b.type, b.num, b.year, b.code);
       if (!ident || !b.title) continue;
       const session = b.code === "000" ? b.year : `${b.year}-special-${Number(b.code)}`;
-      const id = `${b.st}-${session}-${ident.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+      const introduced = b.history.find((h) => /introduc|prefiled|filed/i.test(h.text))?.date ?? b.history[0]?.date ?? null;
+      let id = `${b.st}-${session}-${ident.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+      if (!onFile.has(id)) id = bestMatch({ st: b.st, identifier: ident, title: b.title, introduced, special: b.code !== "000", years: yearsOf(b.year, [...b.years]) }, theirs.get(billKey(b.st, ident)) ?? [])?.id ?? id;
+      const was = onFile.get(id);
       const { stage, date } = stageFor(b);
       const sig = createHash("sha1").update(JSON.stringify([b.title, b.status, b.lastAction, b.author, b.link, b.history, [...b.years].sort(), stage, date])).digest("hex").slice(0, 16);
-      if (onFile.get(id) === sig) { same++; continue; }
       const lastH = b.history.at(-1);
+      if (was?.source === "openstates" ? (was.status_date ?? "") >= (lastH?.date ?? b.lastAction ?? "") : was?.external_ids?.sig === sig) { same++; continue; }
       if (await upsertBill({
         id, jurisdiction: b.st, session, identifier: ident, bill_type: ident.replace(/[\s\d-].*$/, "").toLowerCase(), number: String(Number(b.num)),
         chamber: b.st === "ne" ? "joint" : b.type.startsWith("H") || b.type === "A" ? "lower" : "upper", title: b.title,
-        introduced_date: b.history.find((h) => /introduc|prefiled|filed/i.test(h.text))?.date ?? b.history[0]?.date ?? null,
+        introduced_date: introduced,
         stage, stage_date: date, status_text: lastH?.text ?? b.status, status_date: lastH?.date ?? b.lastAction,
         sponsor: b.author, ai_match: "ncsl", source: "ncsl", source_url: b.link, data_url: URL_DB,
         external_ids: { statenet: b.sid, years: [...new Set([b.year, ...b.years])], ncsl_status: b.status },
@@ -168,17 +180,13 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
       await pool.query(`INSERT INTO bill_scan (source, key, modified, relevant) SELECT 'ncsl-ca', k, now(), true FROM unnest($1::text[]) k ON CONFLICT DO NOTHING`, [caIndex]);
     }
     await linkCuratedBills();
-    await endRun(runId, failures.length < states.length && missed < 5 && !unread.length, added, `${kept} bills new or changed, ${same} unchanged${[...unread, ...failures].map((f) => `; ${f}`).join("")}`.slice(0, 1900));
+    await endRun(runId, !refused && failures.length < states.length && missed < 5 && !unread.length, added, `${kept} bills new or changed, ${same} unchanged${[...unread, ...failures].map((f) => `; ${f}`).join("")}`.slice(0, 1900));
     if (failures.length) console.log("bills-ncsl failures:", failures);
   } catch (e) { await endRun(runId, false, kept, String(e)); throw e; }
   return kept;
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const states = process.argv.slice(2).filter((a) => /^[a-z]{2}$/.test(a));
-  // --if-missed: only when tonight's run failed because the page came without its search form. That lasts for a whole run
-  // and is gone by a later one, so the nightly job's second half tries once more.
-  const [last] = (await pool.query(`SELECT ok, message FROM import_runs WHERE importer='bills-ncsl' ORDER BY started_at DESC LIMIT 1`)).rows;
-  if (process.argv.includes("--if-missed") && (last?.ok || /HTTP 4\d\d/.test(last?.message ?? ""))) console.log("bills-ncsl: nothing to make up");
-  else console.log("bills-ncsl kept", await run(states.length ? { states } : {}));
+  console.log("bills-ncsl kept", await run(states.length ? { states } : {}));
   await pool.end();
 }

@@ -133,7 +133,7 @@ jobs:
     needs: refresh
     if: ${{ !cancelled() }}   # also after a night when an importer failed
     runs-on: ubuntu-latest
-    timeout-minutes: 160
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: web
@@ -166,13 +166,6 @@ jobs:
         if: env.DATABASE_URL != ''
         timeout-minutes: 60
         run: pnpm exec tsx scripts/importers/fec-bulk.ts
-
-      # NCSL's page sometimes comes without its search form for a whole run. Tried once more here, if that happened tonight.
-      - name: Bills in the other states, if the first try failed
-        if: ${{ !cancelled() && env.DATABASE_URL != '' }}
-        continue-on-error: true
-        timeout-minutes: 40
-        run: pnpm exec tsx scripts/importers/bills-ncsl.ts --if-missed
 
       # Reads only bill numbers not seen before, and open bills not checked for a week.
       - name: Bills named in lobbying reports

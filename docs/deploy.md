@@ -138,7 +138,8 @@ three jobs. About links to it. Search engines are told to stay out, but anyone w
 |---|---|
 | Lobbying | One search for everything filed since the last good run, matched here. Goes name by name only for new groups, after a gap of 30 days, or when a quarterly deadline makes the one search longer. `--full` forces it, `--dry-run` writes nothing |
 | Congress | File list first, then only files with a newer date |
-| Other states | Each bill carries a fingerprint; a bill that matches is not saved again. NCSL's page sometimes comes without its search form for a whole run, so the second job tries once more if the first try failed |
+| Other states (NCSL) | Each bill carries a fingerprint; a bill that matches is not saved again. NCSL turns some visits away with a security check (HTTP 403), mostly ones from GitHub's servers. The run stops at the first one and asks again the next night; don't retry it or work around it |
+| Other states (Open States) | A public copy of its database, new on the first of each month: 11 GB, of which only the bill tables are read, about 1.3 GB (`scripts/lib/pgdump.ts`). Other nights it only checks for a new copy. It takes over a bill's history when it has newer actions than NCSL |
 | FEC bulk files, New York lobbying | The date the file changed is checked first |
 | California lobbying | Once a week, and only the one table needed: 53 MB out of a 1.6 GB archive |
 | News feeds, blogs | ETag and Last-Modified (`scripts/lib/if-changed.ts`, kept in `data/cache/http-seen.json`) |
