@@ -36,7 +36,7 @@ export type NcslBill = { sid: string; st: string; year: string; code: string; ty
   lastAction: string | null; author: string | null; history: { date: string; text: string }[]; link: string };
 
 export function parseResults(html: string): NcslBill[] {
-  const parts = html.split(/<a href='(?=http:\/\/custom\.statenet\.com\/public\/resources\.cgi\?id=ID:bill:)/).slice(1);
+  const parts = html.split(/<a href='(?=https?:\/\/custom\.statenet\.com\/public\/resources\.cgi\?id=ID:bill:)/).slice(1);
   const out: NcslBill[] = [];
   for (const p of parts) {
     const link = p.slice(0, p.indexOf("'"));
@@ -104,7 +104,8 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
   const years = opts.years ?? [String(now - 1), String(now)].filter((y) => Number(y) >= 2025);
   const states = opts.states ?? (await pool.query(`SELECT code FROM jurisdictions WHERE level='state' ORDER BY sort`)).rows.map((r: any) => r.code);
   let kept = 0, added = 0, missed = 0;
-  const failures: string[] = [];
+  const failures: string[] = [], unread: string[] = [];
+  let same = 0;
   try {
     const byId = new Map<string, NcslBill & { years: Set<string> }>();
     states: for (const st of states) for (const year of years) {
@@ -116,6 +117,10 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
         await sleep(GAP_MS); continue;
       }
       const found = parseResults(html);
+      // Bills on the page that the reader above cannot make out mean NCSL changed how it writes them. In December 2026 its
+      // 2026 links went from http to https, and every 2026 bill was dropped for a month on nights that looked fine.
+      const listed = new Set(html.match(/ID:bill:[A-Z0-9]+/g) ?? []).size;
+      if (listed > found.length) unread.push(`${st} ${year}: read ${found.length} of ${listed} bills`);
       for (const b of found) {
         const prev = byId.get(b.sid);
         // The same bill shows in both years of a two-year session; the later listing has the newer history.
@@ -141,7 +146,7 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
       const id = `${b.st}-${session}-${ident.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
       const { stage, date } = stageFor(b);
       const sig = createHash("sha1").update(JSON.stringify([b.title, b.status, b.lastAction, b.author, b.link, b.history, [...b.years].sort(), stage, date])).digest("hex").slice(0, 16);
-      if (onFile.get(id) === sig) continue;
+      if (onFile.get(id) === sig) { same++; continue; }
       const lastH = b.history.at(-1);
       if (await upsertBill({
         id, jurisdiction: b.st, session, identifier: ident, bill_type: ident.replace(/[\s\d-].*$/, "").toLowerCase(), number: String(Number(b.num)),
@@ -156,12 +161,12 @@ export async function run(opts: { states?: string[]; years?: string[] } = {}) {
       kept++;
     }
     // Only a full pass replaces the California list; a run cut short would shorten it.
-    if (caIndex.length && !failures.length) {
+    if (caIndex.length && !failures.length && !unread.length) {
       await pool.query(`DELETE FROM bill_scan WHERE source='ncsl-ca'`);
       await pool.query(`INSERT INTO bill_scan (source, key, modified, relevant) SELECT 'ncsl-ca', k, now(), true FROM unnest($1::text[]) k ON CONFLICT DO NOTHING`, [caIndex]);
     }
     await linkCuratedBills();
-    await endRun(runId, failures.length < states.length && missed < 5, added, `${kept} bills new or changed, ${byId.size - kept} unchanged${failures.length ? `; ${failures.join("; ")}` : ""}`.slice(0, 1900));
+    await endRun(runId, failures.length < states.length && missed < 5 && !unread.length, added, `${kept} bills new or changed, ${same} unchanged${[...unread, ...failures].map((f) => `; ${f}`).join("")}`.slice(0, 1900));
     if (failures.length) console.log("bills-ncsl failures:", failures);
   } catch (e) { await endRun(runId, false, kept, String(e)); throw e; }
   return kept;

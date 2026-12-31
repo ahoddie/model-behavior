@@ -30,6 +30,7 @@ const problem = (m: string | null, cut: boolean) => {
   const code = m?.match(/\b(?:HTTP |[a-z]+ )([45]\d\d)\b/)?.[1];
   return cut ? "The last run was cut off." : code === "429" ? "The source asked for fewer requests." : code ? `The source answered with error ${code}.`
     : /^Error: LLM|model '/.test(m ?? "") ? "The model that reads articles was not available." : /no state box/.test(m ?? "") ? "The source's search form was missing."
+    : /: read \d+ of \d+ bills/.test(m ?? "") ? "Some bills could not be read, so the source may have changed its pages."
     : /time.?out|no response|stalled|aborted/i.test(m ?? "") ? "The source took too long to answer." : /fetch failed|ENOTFOUND|ECONN/i.test(m ?? "") ? "The source could not be reached."
     : "The last run stopped with an error.";
 };
