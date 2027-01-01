@@ -4,6 +4,7 @@ import { q } from "./db";
 import { buildLinker, type Part } from "./linkify";
 import { placeActor, countSharedQuotesOnce, newestFirst, type Side } from "./stance";
 import { BILL_STAGES, type BillStage } from "./format";
+import { positionCounts, type PositionCount } from "./bill-positions";
 
 // Every public read is cached under one tag with the "record" profile (next.config.ts): served from cache, refreshed in
 // the background once it is a minute old. Writes clear it: review actions call updateTag("record"); importers and the
@@ -229,23 +230,25 @@ const SOURCE_TYPES = `('lab','person','investor','funder')`;
 export async function getHome() {
   "use cache";
   cached();
-  const [counts] = await q<any>(`SELECT
+  // None of these reads depends on another, so they run together.
+  const [[counts], givers, recipients, stances, byYear, quotes] = await Promise.all([
+  q<any>(`SELECT
       (SELECT count(DISTINCT n.id)::int FROM nodes n WHERE n.type NOT IN ('bill','race','rule','lawmaker','agency')) AS actors,
       (SELECT count(*)::int FROM feed_items WHERE status='approved' AND excerpt IS NOT NULL) AS quotes,
       (SELECT count(*)::int FROM links WHERE type='position') + (SELECT count(*)::int FROM feed_items WHERE status='approved' AND stance IS NOT NULL) AS stances,
       (SELECT coalesce(sum(l.amount),0)::float8 FROM links_shown l JOIN nodes f ON f.id=l.from_id WHERE l.type='money' AND l.amount > 0 AND f.type IN ${SOURCE_TYPES}) AS direct,
       (SELECT count(*)::int FROM filings WHERE filing_type IN ('LDA','state lobbying')) AS filings,
-      (SELECT count(DISTINCT u)::int FROM (SELECT source_url u FROM links UNION SELECT url FROM feed_items UNION SELECT url FROM filings UNION SELECT url FROM facts) x) AS sources`);
-  const givers = await q<any>(`SELECT f.id, f.name, f.type, sum(l.amount)::float8 AS total, count(*)::int AS n, count(DISTINCT l.to_id)::int AS recipients
+      (SELECT count(DISTINCT u)::int FROM (SELECT source_url u FROM links UNION SELECT url FROM feed_items UNION SELECT url FROM filings UNION SELECT url FROM facts) x) AS sources`),
+  q<any>(`SELECT f.id, f.name, f.type, sum(l.amount)::float8 AS total, count(*)::int AS n, count(DISTINCT l.to_id)::int AS recipients
     FROM links_shown l JOIN nodes f ON f.id=l.from_id WHERE l.type='money' AND l.amount > 0 AND f.type IN ${SOURCE_TYPES}
-    GROUP BY f.id ORDER BY total DESC LIMIT 10`);
-  const recipients = await q<any>(`SELECT t.id, t.name, t.type, t.descriptor, sum(l.amount)::float8 AS total, count(DISTINCT l.from_id)::int AS givers,
+    GROUP BY f.id ORDER BY total DESC LIMIT 10`),
+  q<any>(`SELECT t.id, t.name, t.type, t.descriptor, sum(l.amount)::float8 AS total, count(DISTINCT l.from_id)::int AS givers,
       (SELECT string_agg(name, ', ') FROM (SELECT f2.name FROM links_shown l2 JOIN nodes f2 ON f2.id=l2.from_id WHERE l2.to_id=t.id AND l2.type='money' AND f2.type IN ${SOURCE_TYPES}
         GROUP BY f2.name ORDER BY sum(l2.amount) DESC NULLS LAST LIMIT 3) g) AS top_givers
     FROM links l JOIN nodes f ON f.id=l.from_id JOIN nodes t ON t.id=l.to_id
-    WHERE l.type='money' AND l.amount > 0 AND f.type IN ${SOURCE_TYPES} GROUP BY t.id ORDER BY total DESC LIMIT 10`);
+    WHERE l.type='money' AND l.amount > 0 AND f.type IN ${SOURCE_TYPES} GROUP BY t.id ORDER BY total DESC LIMIT 10`),
   // Stances toward a named bill or rule, from position links and from quotes with a stance. One row per actor and target: the latest.
-  const stances = await q<any>(`
+  q<any>(`
     WITH s AS (
       SELECT l.from_id AS actor, l.to_id AS target, l.stance, l.date_start AS d, pdate(l.date_start, l.date_start_prec) AS date, l.source_url AS url
         FROM links l JOIN nodes t ON t.id=l.to_id WHERE l.type='position' AND l.stance IS NOT NULL AND t.type IN ('bill','rule')
@@ -256,17 +259,17 @@ export async function getHome() {
     SELECT t.id, t.name, t.descriptor, json_agg(json_build_object('id', a.id, 'name', a.name, 'type', a.type, 'logo_url', a.logo_url, 'stance', latest.stance, 'date', latest.date, 'url', latest.url) ORDER BY a.name) AS actors
     FROM latest JOIN nodes t ON t.id=latest.target JOIN nodes a ON a.id=latest.actor
     WHERE a.type NOT IN ('lawmaker','agency')
-    GROUP BY t.id HAVING count(*) FILTER (WHERE latest.stance IN ('support','oppose')) >= 3 ORDER BY count(*) DESC, t.name LIMIT 8`);
-  const byYear = await q<any>(`SELECT extract(year FROM d)::int AS y,
+    GROUP BY t.id HAVING count(*) FILTER (WHERE latest.stance IN ('support','oppose')) >= 3 ORDER BY count(*) DESC, t.name LIMIT 8`),
+  q<any>(`SELECT extract(year FROM d)::int AS y,
       count(*) FILTER (WHERE st='support')::int AS support, count(*) FILTER (WHERE st='support_if_amended' OR st='mixed' OR st='neutral')::int AS mixed,
       count(*) FILTER (WHERE st='oppose')::int AS oppose
     FROM (SELECT l.date_start d, l.stance st FROM links l JOIN nodes a ON a.id=l.from_id WHERE l.type='position' AND l.stance IS NOT NULL AND a.type NOT IN ('lawmaker','agency')
           UNION ALL SELECT fi.date, fi.stance FROM feed_items fi JOIN nodes a ON a.id=fi.node_id WHERE fi.status='approved' AND fi.stance IS NOT NULL AND a.type NOT IN ('lawmaker','agency')) x
-    WHERE d IS NOT NULL AND d >= '2019-01-01' GROUP BY 1 ORDER BY 1`);
-  const quotes = await q<any>(`SELECT fi.id, fi.excerpt, pdate(fi.date, fi.date_prec) AS date, fi.url, fi.archive_url, fi.platform, n.id AS node_id, n.name, t.id AS target_id, coalesce(t.name, fi.context) AS target_name
+    WHERE d IS NOT NULL AND d >= '2019-01-01' GROUP BY 1 ORDER BY 1`),
+  q<any>(`SELECT fi.id, fi.excerpt, pdate(fi.date, fi.date_prec) AS date, fi.url, fi.archive_url, fi.platform, n.id AS node_id, n.name, t.id AS target_id, coalesce(t.name, fi.context) AS target_name
     FROM feed_items fi JOIN nodes n ON n.id=fi.node_id LEFT JOIN nodes t ON t.id=fi.target_id
     WHERE fi.status='approved' AND fi.excerpt IS NOT NULL AND fi.kind NOT IN ('donation','policy change','filing') AND n.type NOT IN ('lawmaker','agency') AND fi.date IS NOT NULL
-    ORDER BY fi.date DESC, fi.id DESC LIMIT 40`);
+    ORDER BY fi.date DESC, fi.id DESC LIMIT 40`)]);
   // The date this overview was computed, read inside the cache so the page itself has no clock to wait on.
   const today = new Date().toISOString().slice(0, 10);
   return { counts, givers, recipients, stances, byYear, quotes, today };
@@ -562,8 +565,9 @@ export async function getStanceQueue(): Promise<StanceQueueItem[]> {
 export async function getTopics(): Promise<TopicRow[]> {
   "use cache";
   cached();
-  const topics = await q<any>(`SELECT id, label, description, positive, issue_id FROM topics WHERE shown ORDER BY sort`);
-  const rows = await q<any>(`
+  const [topics, rows, checkRows, foundRows] = await Promise.all([
+    q<any>(`SELECT id, label, description, positive, issue_id FROM topics WHERE shown ORDER BY sort`),
+    q<any>(`
     SELECT c.topic_id AS topic, fi.node_id, c.answer::int AS v, 'quote' AS kind, fi.excerpt AS text, fi.url, fi.archive_url, pdate(fi.date, fi.date_prec)::text AS date, NULL AS doc,
            NULL AS speaker_name, NULL AS role, false AS mixed, false AS machine, NULL::boolean AS implied, NULL::real AS confidence, NULL AS source_kind
       FROM stance_checks c JOIN feed_items fi ON fi.id=c.feed_id
@@ -575,7 +579,9 @@ export async function getTopics(): Promise<TopicRow[]> {
     SELECT s.topic_id, s.node_id, coalesce(s.review_answer, s.answer)::int, 'quote', s.quote, s.url, NULL, s.date, NULL, s.speaker_name, s.speaker_role,
            coalesce(s.review_side, s.side)='mixed', s.status='auto', s.implied, s.confidence, s.source_kind
       FROM stance_findings s WHERE s.status IN ('auto','confirmed')
-       AND NOT EXISTS (SELECT 1 FROM stance_checks c WHERE c.feed_id=s.feed_id AND c.topic_id=s.topic_id)`);
+       AND NOT EXISTS (SELECT 1 FROM stance_checks c WHERE c.feed_id=s.feed_id AND c.topic_id=s.topic_id)`),
+    q<any>(`SELECT topic_id, count(*)::int AS checked, count(*) FILTER (WHERE verdict='confirmed')::int AS confirmed FROM stance_checks GROUP BY 1`),
+    q<any>(`SELECT topic_id, count(*)::int AS found, count(*) FILTER (WHERE status IN ('auto','confirmed'))::int AS shown, count(*) FILTER (WHERE status='auto')::int AS machine FROM stance_findings GROUP BY 1`)]);
   const nodes = new Map<string, any>((await q<any>(`SELECT id, name, type, logo_url, descriptor FROM nodes WHERE id = ANY($1)`, [[...new Set(rows.map((r: any) => r.node_id).filter(Boolean))]])).map((n: any) => [n.id, n]));
   // A speaker who is not on the site yet is grouped by name and shown without a profile link.
   const keyOf = (r: any) => r.node_id && nodes.has(r.node_id) ? r.node_id : r.speaker_name ? `ext:${String(r.speaker_name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : null;
@@ -583,8 +589,8 @@ export async function getTopics(): Promise<TopicRow[]> {
     [...nodes.values()].map((n: any) => [n.id, { name: n.name, type: n.type, logo_url: n.logo_url, onSite: true, role: n.descriptor }]));
   for (const r of rows) { const k = keyOf(r); if (k?.startsWith("ext:") && !who.has(k)) who.set(k, { name: r.speaker_name, type: "other", logo_url: null, onSite: false, role: r.role }); }
   for (const r of rows) r.node_id = keyOf(r);
-  const checks = new Map((await q<any>(`SELECT topic_id, count(*)::int AS checked, count(*) FILTER (WHERE verdict='confirmed')::int AS confirmed FROM stance_checks GROUP BY 1`)).map((c: any) => [c.topic_id, c]));
-  const found = new Map((await q<any>(`SELECT topic_id, count(*)::int AS found, count(*) FILTER (WHERE status IN ('auto','confirmed'))::int AS shown, count(*) FILTER (WHERE status='auto')::int AS machine FROM stance_findings GROUP BY 1`)).map((c: any) => [c.topic_id, c]));
+  const checks = new Map(checkRows.map((c: any) => [c.topic_id, c]));
+  const found = new Map(foundRows.map((c: any) => [c.topic_id, c]));
   return topics.map((t: any) => {
     const mine = countSharedQuotesOnce(rows.filter((r: any) => r.topic === t.id && r.node_id && who.has(r.node_id)), who);
     const by = new Map<string, TopicEvidence[]>();
@@ -611,18 +617,17 @@ export async function viewIssueQuarterly(issue?: string) {
   "use cache";
   cached();
   const args = issue ? [issue] : [];
-  const st = await q<any>(`
+  const [st, fl] = await Promise.all([q<any>(`
     WITH s AS (SELECT e.key AS issue, e.value::int AS v, fi.id, fi.node_id, fi.excerpt, fi.url, fi.archive_url, fi.date
       FROM ${LABELS} l JOIN feed_items fi ON fi.id=l.feed_id, jsonb_each_text(l.issues_ok) e
       WHERE ${GOOD} AND fi.status='approved' AND fi.date IS NOT NULL ${issue ? "AND e.key=$1" : ""})
     SELECT issue, to_char(date_trunc('quarter', date), 'YYYY"Q"Q') AS quarter,
       count(*) FILTER (WHERE v>0)::int AS agree, count(*) FILTER (WHERE v<0)::int AS disagree, count(*) FILTER (WHERE v=0)::int AS neutral,
       (array_agg(json_build_object('feed_id', id, 'node_id', node_id, 'quote', excerpt, 'reading', v, 'machine_label', true, 'date', date::text, 'source_url', url, 'archive_url', archive_url) ORDER BY date DESC))[1:3] AS examples
-    FROM s GROUP BY 1, 2`, args);
-  const fl = await q<any>(`
+    FROM s GROUP BY 1, 2`, args), q<any>(`
     SELECT i AS issue, coalesce(replace(f.period, ' ', ''), to_char(date_trunc('quarter', f.filed_date), 'YYYY"Q"Q')) AS quarter, count(DISTINCT f.id)::int AS n
     FROM ${FILING_TAGS} t JOIN filings f ON t.source_kind='filing' AND f.id=t.source_id, unnest(t.issues) i
-    WHERE f.filing_type='LDA' ${issue ? "AND i=$1" : ""} GROUP BY 1, 2`, args);
+    WHERE f.filing_type='LDA' ${issue ? "AND i=$1" : ""} GROUP BY 1, 2`, args)]);
   const key = (r: any) => `${r.issue}|${r.quarter}`;
   const m = new Map<string, any>();
   for (const r of st) m.set(key(r), { issue: r.issue, quarter: r.quarter, statements: { agree: r.agree, disagree: r.disagree, neutral: r.neutral }, lobbying_filings: 0,
@@ -647,16 +652,19 @@ export async function allNodeIds(): Promise<string[]> {
   // Best-connected first: the build prebuilds the head of this list, and the background refresh works down it.
   return (await q<{ id: string }>(`SELECT n.id FROM nodes n ORDER BY (SELECT count(*) FROM links l WHERE l.from_id=n.id OR l.to_id=n.id) DESC, n.id`)).map((r) => r.id);
 }
+// The profiles built with the site. The rest are built on their first visit, which costs that reader up to a second or so.
+const PREBUILT_PROFILES = 200;
+export const prebuiltNodeIds = async () => (await allNodeIds()).slice(0, PREBUILT_PROFILES);
 
 export async function getOpenData() {
   "use cache";
   cached();
-  const [counts] = await q<any>(`SELECT (SELECT count(*) FROM nodes)::int nodes, (SELECT count(*) FROM links)::int links, (SELECT count(*) FROM feed_items WHERE status='approved')::int feed_items,
+  const [[counts], changes, corrections, runs] = await Promise.all([q<any>(`SELECT (SELECT count(*) FROM nodes)::int nodes, (SELECT count(*) FROM links)::int links, (SELECT count(*) FROM feed_items WHERE status='approved')::int feed_items,
     (SELECT count(*) FROM filings)::int filings, (SELECT count(*) FROM facts)::int facts,
-    (SELECT count(*) FROM archives WHERE archive_url IS NOT NULL)::int archived, (SELECT count(DISTINCT url) FROM url_checks)::int checked`);
-  const changes = await q<any>(`SELECT id, at::text, action, table_name, row_ref, actor FROM changelog ORDER BY id DESC LIMIT 300`);
-  const corrections = await q<any>(`SELECT id, at::text, what_changed, url FROM corrections ORDER BY id DESC LIMIT 500`);
-  const runs = await q<any>(`SELECT DISTINCT ON (importer) importer, started_at::text, ok, added, message FROM import_runs ORDER BY importer, started_at DESC`);
+    (SELECT count(*) FROM archives WHERE archive_url IS NOT NULL)::int archived, (SELECT count(DISTINCT url) FROM url_checks)::int checked`),
+  q<any>(`SELECT id, at::text, action, table_name, row_ref, actor FROM changelog ORDER BY id DESC LIMIT 300`),
+  q<any>(`SELECT id, at::text, what_changed, url FROM corrections ORDER BY id DESC LIMIT 500`),
+  q<any>(`SELECT DISTINCT ON (importer) importer, started_at::text, ok, added, message FROM import_runs ORDER BY importer, started_at DESC`)]);
   return { counts, changes, corrections, runs };
 }
 
@@ -664,10 +672,10 @@ export async function getOpenData() {
 export async function getNameIndex() {
   "use cache";
   cached();
-  const nodes = await q<{ id: string; name: string; type: string; descriptor: string | null; weight: number }>(
-    `SELECT id, name, type, descriptor, (SELECT count(*)::int FROM links l WHERE l.from_id=n.id OR l.to_id=n.id) AS weight FROM nodes n`);
-  const aliases = await q<{ node_id: string; alias: string }>(`SELECT node_id, alias FROM entity_aliases`);
-  const merged = await q<{ merged_id: string; kept_id: string }>(`SELECT merged_id, kept_id FROM merge_log WHERE action='merge' AND status='applied' AND reverted_at IS NULL`);
+  const [nodes, aliases, merged] = await Promise.all([q<{ id: string; name: string; type: string; descriptor: string | null; weight: number }>(
+    `SELECT id, name, type, descriptor, (SELECT count(*)::int FROM links l WHERE l.from_id=n.id OR l.to_id=n.id) AS weight FROM nodes n`),
+  q<{ node_id: string; alias: string }>(`SELECT node_id, alias FROM entity_aliases`),
+  q<{ merged_id: string; kept_id: string }>(`SELECT merged_id, kept_id FROM merge_log WHERE action='merge' AND status='applied' AND reverted_at IS NULL`)]);
   return { nodes, aliases, merged };
 }
 
@@ -700,6 +708,22 @@ export async function listBills(f: { jurisdiction?: string; stage?: string | str
     (!f.jurisdiction || b.jurisdiction === f.jurisdiction || b.level === f.jurisdiction)
     && (!stages || stages.has(b.stage)) && (!f.session || b.session === f.session) && (f.onMap === undefined || !!b.node_id === f.onMap)
     && words.every((w) => `${b.identifier} ${b.title} ${b.sponsor ?? ""}`.toLowerCase().includes(w)));
+}
+
+// What a bill's tile on the Policy page shows, and nothing else (components/BillRecords).
+export type BillRow = [id: string, stage: string, identifier: string, title: string, sponsor: string | null, date: string | null, url: string,
+  sides?: PositionCount];
+export const billRow = (b: BillRecord, sides?: PositionCount): BillRow => {
+  const row: BillRow = [b.id, b.stage, b.identifier, b.title, b.sponsor, b.status_date, b.source_url];
+  if (sides) row.push(sides);
+  return row;
+};
+
+/** Bills not on the map in one place (a jurisdiction code), as tile rows, most recent action first. */
+export async function unmappedBills(place: string): Promise<BillRow[]> {
+  const [bills, filed] = await Promise.all([listBills({ jurisdiction: place, onMap: false }), positionCounts()]);
+  return bills.filter((b) => b.jurisdiction === place)
+    .sort((a, b) => (b.status_date ?? "").localeCompare(a.status_date ?? "")).map((b) => billRow(b, filed[b.id]));
 }
 
 /** Counts by jurisdiction and stage, for filters: [{ jurisdiction, jurisdiction_name, stage, n }]. */

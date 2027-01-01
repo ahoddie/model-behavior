@@ -30,4 +30,22 @@ export function proxy(req: NextRequest) {
   return NextResponse.rewrite(url);
 }
 
-export const config = { matcher: ["/money", "/targets", "/data", "/node/:id"] };
+// Only an address that sets one of those keys comes through here. The plain address of each page, which is nearly every
+// visit, is matched to its prebuilt copy by the rewrites in next.config.ts instead: running this function first took longer
+// than sending the page. Next reads the matcher at build time, so it is written out; keep it in step with KEYS.
+export const config = {
+  matcher: [
+    { source: "/money", has: [{ type: "query", key: "from" }] },
+    { source: "/data", has: [{ type: "query", key: "view" }] },
+    { source: "/targets", has: [{ type: "query", key: "kind" }] },
+    { source: "/targets", has: [{ type: "query", key: "cycle" }] },
+    { source: "/targets", has: [{ type: "query", key: "stage" }] },
+    { source: "/targets", has: [{ type: "query", key: "show" }] },
+    { source: "/targets", has: [{ type: "query", key: "state" }] },
+    { source: "/targets", has: [{ type: "query", key: "office" }] },
+    { source: "/targets", has: [{ type: "query", key: "money" }] },
+    { source: "/node/:id", has: [{ type: "query", key: "tab" }] },
+    { source: "/node/:id", has: [{ type: "query", key: "kind" }] },
+    { source: "/node/:id", has: [{ type: "query", key: "issue" }] },
+  ],
+};

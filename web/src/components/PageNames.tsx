@@ -15,6 +15,8 @@ export default function PageNames() {
   useEffect(() => {
     const key = search ? `${path}?${search}` : path;
     const note = () => {
+      // Still watching after a tab change, when the reader opens another page: its heading is not this page's name.
+      if (location.pathname !== path) return true;
       const el = document.querySelector("main h1");
       const h1 = el?.textContent?.trim();
       if (!el || !h1 || el === last) return false;

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { sourceName } from "@/lib/format";
 import Link from "@/components/Link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getProfile, getTarget, getNodeSummary, getCoverage, getActorIssues, getActorLobbyingIssues, getMergedInto, allNodeIds, TARGET_TYPES } from "@/lib/data";
+import { getProfile, getTarget, getNodeSummary, getCoverage, getActorIssues, getActorLobbyingIssues, getMergedInto, prebuiltNodeIds, TARGET_TYPES } from "@/lib/data";
 import StanceBar from "@/components/StanceBar";
 import CoverageLine from "@/components/CoverageLine";
 import { fmtMoney, fmtDate, TYPE_LABEL, clusterName } from "@/lib/format";
@@ -30,11 +30,11 @@ const byDate = (a: any, b: any) => String(b.date ?? "").localeCompare(String(a.d
 
 const ANSWER_WORDS = ["disagrees strongly", "disagrees", "mentions it without taking a side", "agrees", "agrees strongly"];
 
-// The build prebuilds only the two dozen best-connected profiles, so it takes seconds. Every other profile is built the
+// The build prebuilds only the best-connected profiles (PREBUILT_PROFILES), so it stays short. Every other profile is built the
 // first time it is asked for, by a reader or by the background refresh (lib/warm) that runs when the site starts on a new
 // build, and Next keeps it on disk from then on (.next/server/route-cache), so it survives restarts.
 export async function generateStaticParams() {
-  return (await allNodeIds()).slice(0, 24).map((id) => ({ id }));
+  return (await prebuiltNodeIds()).map((id) => ({ id }));
 }
 
 const loadActor = (id: string) => Promise.all([getProfile(id), getActorIssues(id), getActorLobbyingIssues(id), getLobbiedBills(id)]);

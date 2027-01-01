@@ -20,8 +20,9 @@ export async function getBillPositions(id: string): Promise<BillPositionsData | 
   return list.length ? { source: list[0].source, groups: standings(list) } : null;
 }
 
+export type PositionCount = [support: number, oppose: number, all: number];
 /** For each bill with positions: groups in support, groups opposed, and groups on record in any way. */
-export async function positionCounts(): Promise<Record<string, [support: number, oppose: number, all: number]>> {
+export async function positionCounts(): Promise<Record<string, PositionCount>> {
   "use cache";
   cacheLife("record");
   cacheTag("record");
