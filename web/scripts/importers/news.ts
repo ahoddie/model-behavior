@@ -23,7 +23,15 @@ import { REPO } from "../env.ts";
 const DAYS = Number(process.argv.find((a) => a.startsWith("--days="))?.slice(7) ?? 3);
 const BUDGET_MS = Number(process.env.NEWS_BUDGET_MIN ?? 0) * 60_000;
 const parser = new Parser();
-const feeds: string[] = JSON.parse(readFileSync(join(REPO, "config/feeds.json"), "utf8")).news;
+const cfg = JSON.parse(readFileSync(join(REPO, "config/feeds.json"), "utf8"));
+// "news_general" holds outlets that cover everything, mostly statehouse newsrooms. Their feeds carry the article or a
+// summary, so only items that mention AI there are opened. The list starts at a different place each run, so the outlets at
+// the end still get read when time runs out.
+const general: string[] = cfg.news_general ?? [], turn = general.length ? (Math.floor(Date.now() / (6 * 36e5)) * 17) % general.length : 0;
+const feeds: string[] = [...cfg.news, ...general.slice(turn), ...general.slice(0, turn)];
+
+/** Whether a feed item's own text mentions AI: its title, summary, tags, or, where the feed carries it, the article. */
+export const mentionsAI = (i: Record<string, any>) => AI_TERMS.test([i.title, i["content:encoded"], i.content, i.summary, ...(i.categories ?? []).map((c: any) => c?._ ?? c)].filter(Boolean).join(" ").replace(/<[^>]+>/g, " "));
 
 type Art = { url: string; date: string };
 type Quoted = Art & { key: string };
@@ -60,7 +68,7 @@ async function feedItems(url: string): Promise<Art[] | null> {
   if (!res) return null;
   if (!res.ok) throw new Error(String(res.status));
   const feed = await parser.parseString(await res.text());
-  return feed.items.map((i) => ({ url: i.link ?? "", t: Date.parse(i.isoDate ?? i.pubDate ?? "") }))
+  return feed.items.filter((i) => !general.includes(url) || mentionsAI(i)).map((i) => ({ url: i.link ?? "", t: Date.parse(i.isoDate ?? i.pubDate ?? "") }))
     .filter((i) => /^https?:/.test(i.url) && i.t > Date.now() - 7 * 864e5)
     .map((i) => ({ url: i.url, date: new Date(i.t).toISOString().slice(0, 10) }));
 }

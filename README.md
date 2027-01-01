@@ -46,8 +46,12 @@ Everything comes from public records, mostly primary sources. This repository ho
 | California bills | [California LegInfo](https://leginfo.legislature.ca.gov/) public database exports | `bills-ca.ts` |
 | AI bills in every other state | [NCSL](https://www.ncsl.org/) AI legislation database and [Open States](https://open.pluralpolicy.com/) | `bills-ncsl.ts`, `bills-states.ts` |
 | State lobbying | [CAL-ACCESS](https://cal-access.sos.ca.gov/) (California) and [data.ny.gov](https://data.ny.gov/) (New York) | `state-lobbying.ts` |
+| More state and city lobbying | Open data from Washington, Colorado, Illinois, Chicago, Los Angeles, and New York City | `state-disclosures.ts` |
+| Who took a side on state AI bills | Official records in Colorado, Iowa, Nebraska, Texas, and New York | `state-positions.ts` |
 | What people and groups say | Their own blogs and newsrooms, Bluesky posts, and news coverage via [GDELT](https://www.gdeltproject.org/) | `blogs.ts`, `social.ts`, `news.ts` |
 | Boards, grants, and background | Hand research from primary sources | entered by hand |
+
+How a source gets in is written down in [`docs/source-rubric.md`](docs/source-rubric.md), and every source considered is scored in [`config/sources.json`](config/sources.json).
 
 A few ground rules hold everywhere:
 

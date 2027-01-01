@@ -4,6 +4,7 @@ import { q } from "./db";
 import { buildLinker, type Part } from "./linkify";
 import { placeActor, countSharedQuotesOnce, newestFirst, type Side } from "./stance";
 import { BILL_STAGES, type BillStage } from "./format";
+import { positionCounts, type PositionCount } from "./bill-positions";
 
 // Every public read is cached under one tag with the "record" profile (next.config.ts): served from cache, refreshed in
 // the background once it is a minute old. Writes clear it: review actions call updateTag("record"); importers and the
@@ -710,13 +711,19 @@ export async function listBills(f: { jurisdiction?: string; stage?: string | str
 }
 
 // What a bill's tile on the Policy page shows, and nothing else (components/BillRecords).
-export type BillRow = [id: string, stage: string, identifier: string, title: string, sponsor: string | null, date: string | null, url: string];
+export type BillRow = [id: string, stage: string, identifier: string, title: string, sponsor: string | null, date: string | null, url: string,
+  sides?: PositionCount];
+export const billRow = (b: BillRecord, sides?: PositionCount): BillRow => {
+  const row: BillRow = [b.id, b.stage, b.identifier, b.title, b.sponsor, b.status_date, b.source_url];
+  if (sides) row.push(sides);
+  return row;
+};
 
 /** Bills not on the map in one place (a jurisdiction code), as tile rows, most recent action first. */
 export async function unmappedBills(place: string): Promise<BillRow[]> {
-  return (await listBills({ jurisdiction: place, onMap: false })).filter((b) => b.jurisdiction === place)
-    .sort((a, b) => (b.status_date ?? "").localeCompare(a.status_date ?? ""))
-    .map((b) => [b.id, b.stage, b.identifier, b.title, b.sponsor, b.status_date, b.source_url]);
+  const [bills, filed] = await Promise.all([listBills({ jurisdiction: place, onMap: false }), positionCounts()]);
+  return bills.filter((b) => b.jurisdiction === place)
+    .sort((a, b) => (b.status_date ?? "").localeCompare(a.status_date ?? "")).map((b) => billRow(b, filed[b.id]));
 }
 
 /** Counts by jurisdiction and stage, for filters: [{ jurisdiction, jurisdiction_name, stage, n }]. */

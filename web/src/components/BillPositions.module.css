@@ -1,0 +1,10 @@
+.note { font-size: 15px; color: var(--muted); margin: 0 0 28px; max-width: 68ch; }
+.side { margin-top: 28px; }
+.side h3 { font-size: 16px; margin: 0 0 8px; }
+.side h3 :global(.n) { margin-left: 6px; font-weight: 400; color: var(--muted); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 32px; }
+.list li { padding: 10px 0; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.list li > a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.list li > a:hover { text-decoration-color: var(--carbon); }
+.list small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.more > summary { cursor: pointer; padding: 12px 0; font-size: 15px; color: var(--carbon); }

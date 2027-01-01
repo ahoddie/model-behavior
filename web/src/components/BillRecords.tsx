@@ -1,18 +1,20 @@
 "use client";
 import { useRef, useState } from "react";
+import Link from "./Link";
 import { fmtDate, STAGE_LABEL } from "@/lib/format";
 import type { BillRow } from "@/lib/data";
 
 // Public bill records not yet on the map: a smaller tile with the stage, number, title, sponsor, and latest action,
 // opening the official record. A long list shows its first dozen; the rest, about 2,500 bills across all places and most of
 // what the page used to weigh, are fetched when a reader opens the list (or points at it, so they are usually there already).
-function RecordTile({ b: [, stage, identifier, title, sponsor, date, url] }: { b: BillRow }) {
+function RecordTile({ b: [id, stage, identifier, title, sponsor, date, url, sides] }: { b: BillRow }) {
   return (
     <li className="prec">
       <p className={`pcard-stage stage-${stage}`}>{STAGE_LABEL[stage] ?? stage}</p>
       <h3><a className="no-ext" href={url} target="_blank" rel="noreferrer">{identifier}<span className="prec-ext" aria-hidden>↗</span><span className="vh"> (official record, leaves this site)</span></a></h3>
       <p className="prec-title">{title}</p>
       <p className="prec-meta">{[sponsor, date && `Last action ${fmtDate(date)}`].filter(Boolean).join(" · ")}</p>
+      {sides && <p className="prec-sides"><Link href={`/bill/${id}`}>{sides[0] + sides[1] ? `Support ${sides[0]} · Oppose ${sides[1]}` : `${sides[2]} ${sides[2] === 1 ? "group" : "groups"} on record`}<span className="vh"> on {identifier}: see who</span></Link></p>}
     </li>
   );
 }
