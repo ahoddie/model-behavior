@@ -5,8 +5,8 @@
 type Who = { name: string; type: string };
 
 const VERB = String.raw`(?:said|says|told|tells|wrote|writes|added|adds|posted|posts|tweeted|warned|warns|argued|argues|stated|states|explained|explains|noted|notes|continued|testified|announced|declared|commented|responded|replied|asked|urged|insisted|concluded|acknowledged|according to|makes? [\w ]{0,30}point)`;
-const LEADS = "spokes\\w+|CEO|C\\.E\\.O\\.|chief|president|chair\\w*|head|VP|director|counsel|co-?founder|founder|executive|policy";
-const STAFF = `${LEADS}|researcher|fellow|analyst|attorney|lawyer|manager|organizer|advocate|scholar|economist|professor|senior|member|leader`;
+const LEADS = "spokes\\w+|CEO|C\\.E\\.O\\.|chief|president|chair\\w*|head|VP|director|counsel|executive|policy";
+const STAFF = `${LEADS}|co-?founder|founder|researcher|fellow|analyst|attorney|lawyer|manager|organizer|advocate|scholar|economist|professor|senior|member|leader`;
 const TITLE_WORD = /^(CEO|Chair\w*|President|Senator|Secretary|Governor|Representative|Congress\w+|Pope|Professor|Director|Minister|Judge|Justice|Mayor|Founder|Chief|Officer|Leader|Commissioner|Attorney|General|Speaker|Sir|Dame|Chancellor)$/;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -40,8 +40,9 @@ function namesGroup(part: string, who: Who, side: "before" | "after"): boolean {
   if (!new RegExp(name).test(p)) return false;
   if (new RegExp(side === "before" ? String.raw`${name}\s*(?:(?:also|has|had|later|then)\s+)?$` : String.raw`^\s*(?:the\s+)?${name}(?!\s*(?:’s|'s))`).test(p)) return true;
   // Someone may speak for a group if they hold a post there. At a company that means one of its leaders or spokespeople:
-  // what an engineer posts, or someone who has left, is their own view.
-  return !/\b(former|formerly|ex-|previously|resigned|quit|left|critic)/i.test(p) && new RegExp(`\\b(?:${who.type === "lab" || who.type === "company" ? LEADS : STAFF})\\b`, "i").test(p);
+  // what an engineer posts, or someone who has left, is their own view. A founder may have left long ago (Bill Gates and
+  // Microsoft), so at a company founding it is not enough without a post held now.
+  return !/\b(former|formerly|ex-|previously|resigned|quit|left|critic)/i.test(p) && new RegExp(`\\b(?:${who.type === "lab" || who.type === "investor" ? LEADS : STAFF})\\b`, "i").test(p);
 }
 
 export function saidBy(text: string, quote: string, who: Who): boolean {

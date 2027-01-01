@@ -35,6 +35,10 @@ test("a group speaks through its name, its leaders, and its spokespeople", () =>
   yes(`“${Q},” Northlight said in a statement.`, lab("Northlight"));
   yes(`“${Q},” said Ben Cole, a spokesman for Northlight.`, lab("Northlight"));
   yes(`“${Q},” Ben Cole, a senior fellow at the Rivers Institute, told the paper.`, group("Rivers Institute (RI)"));
+  yes(`“${Q},” said Ben Cole, co-founder and CEO of Northlight.`, lab("Northlight"));
+  yes(`“${Q},” said Ben Cole, founder of the Rivers Institute.`, group("Rivers Institute (RI)"));
+  no(`Northlight co-founder Ben Cole recently said: “${Q}.”`, lab("Northlight"));
+  no(`“${Q},” said Ben Cole, a founder of Northlight Capital.`, { name: "Northlight Capital", type: "investor" });
   no(`“${Q},” Ben Cole, who works on training at Northlight, wrote in a post.`, lab("Northlight"));
   no(`“${Q},” said Ben Cole, who formerly held a director role at Northlight.`, lab("Northlight"));
   no(`“${Q},” Cole said, noting the Northlight executive who said otherwise.`, lab("Northlight"));
