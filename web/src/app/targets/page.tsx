@@ -6,6 +6,7 @@ import { listTargets, targetSides, billStages, raceSpending, listBills, type Sid
 import RacePanels, { seatsOf } from "@/components/RacePanels";
 import { fmtMoney, clusterName, landsRank, billPlace, STATE_NAMES, STAGE_LABEL } from "@/lib/format";
 import BillRecords, { type BillRow } from "@/components/BillRecords";
+import { positionCounts } from "@/lib/bill-positions";
 import Select from "@/components/Select";
 import SectionNav from "@/components/SectionNav";
 import { Named } from "@/components/ProfileHead";
@@ -48,10 +49,14 @@ function Balance({ sd }: { sd: Sides }) {
 }
 
 // What a bill's tile shows, and nothing else: the row is sent to the browser once per bill (components/BillRecords).
-const billRow = (b: BillRecord): BillRow => [b.id, b.stage, b.identifier, b.title, b.sponsor, b.status_date, b.source_url];
+const billRow = (b: BillRecord, sides?: [number, number, number]): BillRow => {
+  const row: BillRow = [b.id, b.stage, b.identifier, b.title, b.sponsor, b.status_date, b.source_url];
+  if (sides) row.push(sides);
+  return row;
+};
 
 type Sp = PageProps<"/targets">["searchParams"];
-const load = () => Promise.all([listTargets(), targetSides(), billStages(), raceSpending(), listBills()]);
+const load = () => Promise.all([listTargets(), targetSides(), billStages(), raceSpending(), listBills(), positionCounts()]);
 
 // Only the choice of tab and cycle waits for the URL. Awaited here, outside the boundary, the cached list is stored with the
 // prebuilt page; the same call inside the boundary is answered from that copy, so no tab runs a query.
@@ -70,7 +75,7 @@ export default async function Targets({ searchParams }: PageProps<"/targets">) {
 
 async function Listing({ sp: spP }: { sp: Sp }) {
   const sp = await spP;
-  const [ts, sides, stages, spend, records] = await load();
+  const [ts, sides, stages, spend, records, filed] = await load();
   const seats = seatsOf(ts.filter((t) => t.grp.startsWith("e-")), spend);
   const kind = (KINDS.find(([k]) => k === sp.kind) ?? KINDS[0]);
   // Bills are grouped by where they sit: Congress first, then each state on its own, A to Z.
@@ -163,7 +168,7 @@ async function Listing({ sp: spP }: { sp: Sp }) {
                       </li>
                     );
                   })}</ul>}
-                  {rows.some((t: any) => t.rec) && <BillRecords list={rows.filter((t: any) => t.rec).map((t: any) => billRow(t.rec))} lead={rows.some((t: any) => !t.rec)} />}
+                  {rows.some((t: any) => t.rec) && <BillRecords list={rows.filter((t: any) => t.rec).map((t: any) => billRow(t.rec, filed[t.rec.id]))} lead={rows.some((t: any) => !t.rec)} />}
                 </>) : (
                   // One lobbying report covers many agencies, so no dollar figure is split out per agency.
                   <table className="data-table ptable">

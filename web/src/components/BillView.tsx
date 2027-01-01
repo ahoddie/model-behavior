@@ -11,6 +11,8 @@ import { actorSpending, nodeCards, billAuthor } from "@/lib/data";
 import { getProfileText } from "@/lib/profile-text";
 import { getBillLobbyists } from "@/lib/lobbying";
 import { BillLobbyists } from "./LobbiedBills";
+import BillPositions from "./BillPositions";
+import { getBillPositions } from "@/lib/bill-positions";
 import { billStops } from "@/lib/bill-stops";
 import { fmtMoney, sourceName, STAGE_LABEL } from "@/lib/format";
 import type { Part } from "@/lib/linkify";
@@ -109,7 +111,7 @@ export default async function BillView({ t }: { t: any }) {
   const bill = t.bill;
   const year = (bill?.introduced_date ?? n.first_date ?? "").slice(0, 4);
   const actors = collect(t);
-  const [text, cards, author, lobbyists] = await Promise.all([getProfileText(n.id), nodeCards([...actors.keys()]), billAuthor(bill?.sponsor ?? null), getBillLobbyists(n.id)]);
+  const [text, cards, author, lobbyists, filed] = await Promise.all([getProfileText(n.id), nodeCards([...actors.keys()]), billAuthor(bill?.sponsor ?? null), getBillLobbyists(n.id), getBillPositions(n.id)]);
   const isPerson = (id: string) => ["person", "lawmaker"].includes(cards[id]?.type ?? "");
   const orgIds = [...actors.keys()].filter((id) => cards[id] && !isPerson(id));
   const personIds = [...actors.keys()].filter((id) => cards[id] && isPerson(id) && id !== author?.id);
@@ -163,10 +165,12 @@ export default async function BillView({ t }: { t: any }) {
   const sides = (["support", "conditional", "oppose"] as Side[]).map((s) => [s, orgCards.filter((o) => o.side === s).map((o) => number_(o, "pos"))] as const).filter(([, l]) => l.length);
   const peopleRows = personIds.map(cardOf).sort((x, y) => x.c.name.localeCompare(y.c.name)).map((o) => number_(o, "ppl"));
 
+  const filedLobbying = filed?.groups.every((g) => g.standing === "lobbied");
   const counts: Record<string, number> = {};
   for (const r of t.pushes) counts[r.type] = (counts[r.type] ?? 0) + 1;
   const sections = [{ id: "overview", label: "Overview" }, ...(stops.length > 1 ? [{ id: "trajectory", label: "Trajectory" }] : []),
     ...(sides.length ? [{ id: "positions", label: "Positions" }] : []), ...(peopleRows.length ? [{ id: "people", label: "People" }] : []),
+    ...(filed ? [{ id: "record", label: filedLobbying ? "State lobbying" : "State record" }] : []),
     ...(lobbyists.length ? [{ id: "lobbying", label: "Lobbying" }] : []),
     ...(cites.list.length ? [{ id: "sources", label: "Sources" }] : [])];
   const rail: RailProps = {
@@ -244,6 +248,11 @@ export default async function BillView({ t }: { t: any }) {
               <span className={`lean ${p.side}`}>{p.label === "Co-sponsor" ? "Support" : SIDE_LABEL[p.side]}</span>
             </li>
           ))}</ul>
+        </section>}
+
+        {filed && <section id="record" tabIndex={-1}>
+          <h2 className="sec">{filedLobbying ? "Who lobbied on this in the state" : "Everyone on the state's record"}</h2>
+          <BillPositions data={filed} />
         </section>}
 
         {lobbyists.length > 0 && <section id="lobbying" tabIndex={-1}>
